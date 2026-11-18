@@ -1,5 +1,7 @@
 # Phase 0 progress (foundation)
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Phase 0 (foundation) is complete and superseded: scripts are split into RB.Core / RB.Game / RB.UI, SaveService replaces PlayerPrefs.
+
 Rule: move and split, do not redesign. Classic must play identically. Updated by replacing entries,
 not appending history. Plan: `REDESIGN_PLAN.md`.
 

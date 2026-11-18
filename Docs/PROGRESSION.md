@@ -1,5 +1,7 @@
 # Progression and economy (blueprint section D) - current logic
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Economy median-earnings profile is invented and needs telemetry; hub UI played in Editor only.
+
 Code: `Assets/Scripts/Game/Progression/`. Tests: `Assets/Tests/EditMode/ProgressionTests.cs`. Spec: `Docs/design/BLUEPRINT_C_D.md` section D, `Docs/design/economy.md` section 15.
 
 - **Data (ScriptableObjects, loaded from `Resources/Progression/`, code defaults when the asset is absent):** `UpgradeTreeSO` (costs 500/900/1500/2500/4000, +6% of the base per level, base per branch, per-vehicle overrides), `WorldGateSO`, `VehicleGateSO`, `ProgressionTuningSO` (scrap, mastery table, goal stubs, daily, weekly stub, ad limits, first-hour schedule). Assets exist in `Assets/Resources/Progression/` (menu `Road Builder/Progression/Create Data Assets`, never overwrites); code defaults apply when an asset is missing. `WorldGateSO`/`VehicleGateSO` live in their own files (Unity needs file name = class).

@@ -1,4 +1,7 @@
 # Blueprint gap list (honest status, 2026-11-16). Source: the pasted blueprint. Built = code exists; Runtime = actually driven in a run; Played = verified in Play mode.
+
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Since 2026-11-16 QA4-QA13 passes were played in the Editor and fixed (see git log f1f4042 back to 3c2de50). Items above marked 'not played' were exercised in those passes but never on a device.
+
 ## A Stage ladder
 - Built+Runtime (Countryside slice, 5 of 40 events before A1): Ice Sheet, Mud Pit, Meteor Storm, Glass Bridge (zone only, no break), Ring Gauntlet. Road-Eater (#1) and RO-B0 boss.
 - DONE in batch A1 (2026-11-16, Played in Play mode with logged before/during/after values, see Docs/GAMEPLAY_RULES.md "Mutation events"): #2 Gravity Shift, #3 Heavy Gravity, #5 Speed Tunnel, #6 Ink Storm (regen -50% + seeded gusts), #11 Boost Drain, #12 Coin Vacuum, #15 Wind Canyon, #18 Low Ink, #21 Road Tax (+ coin gates), #22 Fragile Vehicle, #37 Tiny Mode, #38 Giant Mode. Each: data in StageEventDefinition, one registered behaviour, 3-signal warning, sign word, zone colour token, voice cue ids, preview-once counter, counterplay text, matrix entries.

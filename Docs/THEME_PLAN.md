@@ -1,5 +1,7 @@
 # Theme plan: real assets, endless scroll
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Art plan largely executed: 24 worlds have smooth skins, 21 generic ones are placeholder quality (see ASSET_STATUS.md).
+
 Status: PROPOSED, nothing downloaded or built yet. Replaces the earlier "pure procedural" plan: themes now
 come from **downloaded free art**, and code only arranges it so the world never ends.
 Licences below were read on the creators' own pages on 2026-11-14; re-check before shipping.

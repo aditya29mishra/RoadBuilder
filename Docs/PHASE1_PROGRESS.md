@@ -1,5 +1,7 @@
 # Phase 1 progress (UI system)
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Phase 1 (UI) is complete; since then pause, rewards, collection, cheat and portrait screens were added (see `Docs/UI/QA1_UI_FIXES.md`, ARCHITECTURE_AND_HANDOFF).
+
 Goal: TextMeshPro everywhere, one theme drives the whole look, screens are prefabs on a stack.
 Plan: `REDESIGN_PLAN.md` section 5. This file is replaced, not appended, as things change.
 

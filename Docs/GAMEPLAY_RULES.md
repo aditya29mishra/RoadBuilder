@@ -1,5 +1,7 @@
 # Gameplay rules: boost, ink, coins, power-ups, rewards
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Latest change: QA13 (global 1.5 s hit i-frames, flappy gates, fence timing). Verified by EditMode tests and Editor play; not on device.
+
 Status: built and tested (EditMode tests in `GameplayLogicTests`, `StageDirectorTests`, `StageWiringTests`, Play mode run of Home, Garage, Rewards, HUD, Result).
 All numbers live in `Assets/Resources/Gameplay/GameplayTuning.asset` (class `GameplayTuning`); change them there, not in code.
 

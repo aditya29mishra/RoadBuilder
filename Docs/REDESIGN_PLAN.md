@@ -1,5 +1,7 @@
 # Redesign Plan: Base Game + Mode Packs
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Phases 0-1 are done; mode packs (Moon, Void Run, Cargo, Rhythm) are NOT built yet, only the stage-event ladder and worlds.
+
 Status: PROPOSED (not started). Replaces the single-scene prototype described in
 `ARCHITECTURE_AND_HANDOFF.md`. That document stays valid for the road/car tech, which we keep.
 

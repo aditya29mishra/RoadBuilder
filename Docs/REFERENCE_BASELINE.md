@@ -1,5 +1,7 @@
 # Reference Baseline: mentor game and architecture inspirations
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Baseline is the Phase 0 Classic reference; later phases intentionally changed visuals and rules.
+
 Purpose: a shared starting point for design and architecture so our own idea is built on a
 proven base, not guessed. Written from research on 2026-11-13.
 

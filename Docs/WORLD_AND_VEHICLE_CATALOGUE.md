@@ -1,5 +1,7 @@
 # Worlds, surfaces and vehicles: possibilities and what we have
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Counts: 24 worlds, 32 vehicles planned; Snowboard/Snowmobile still lack smooth art.
+
 Status: research plus downloads done on 2026-11-14. Licences were read on each creator's own page (and in the
 licence files shipped with the art) before anything was downloaded. Anything not marked "have" is a candidate only.
 

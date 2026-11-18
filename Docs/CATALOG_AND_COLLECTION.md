@@ -1,5 +1,7 @@
 # Asset catalogue and the Collection screen
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Unchanged logic; asset counts live in ASSET_STATUS.md (111 items).
+
 Status: vehicles, surfaces and worlds are wired into gameplay and verified in Play mode.
 
 ## What it is

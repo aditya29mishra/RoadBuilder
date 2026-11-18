@@ -1,5 +1,7 @@
 # Play Store readiness (living checklist, owner: unity-implementer + qa-playtester + store-marketer)
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). No release build or device test has been done; every row above is still open except what is marked OK. Cheats must be off for release.
+
 ## Audit of current ProjectSettings (2026-11-15)
 | Item | Current | Status |
 |---|---|---|

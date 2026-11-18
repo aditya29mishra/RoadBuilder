@@ -1,5 +1,7 @@
 # Asset Ledger
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Ledger coverage is enforced by AssetLedgerCoverageTests (not re-run on 2026-11-18, Editor closed).
+
 Every third-party asset (art, audio, fonts, icons, plugins) is logged here. No row, no merge.
 The in-game Credits screen is generated from this file. See `.claude/skills/rb-asset-pipeline`.
 

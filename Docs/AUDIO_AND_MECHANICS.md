@@ -1,5 +1,7 @@
 # Audio, robot announcer, frenzy, rings, meteors
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). Voice lines are subtitles + tell SFX only; real recordings not produced.
+
 ## Audio
 - `Core/SoundManager`: SFX by name (`PlaySfx`), engine loop, crossfading music (`PlayMusic(worldId|"menu")`), announcer (`Say(key)`).
   Clips load lazily from `Resources/RoadBuilder/Audio/{Sfx,Music,VO}`; a missing clip is skipped silently.

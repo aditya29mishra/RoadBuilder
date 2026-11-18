@@ -1,5 +1,7 @@
 # Road Builder Racer — Architecture & Developer Handoff Document
 
+> **Status 2026-11-18:** see `Docs/Handoff.md` for the current state, remaining work and test coverage (268 EditMode tests, no PlayMode, no device run). This file is the long-form architecture reference; absolute file links inside it point at an old machine path and are historical. `SampleScene` is now `Main`.
+
 > **Platform:** Mobile (Android & iOS) / Unity 6 (6000.3.20f1)  
 > **Render Pipeline:** Universal Render Pipeline (URP 2D)  
 > **Active Scene:** [`SampleScene.unity`](file:///Users/bsw-mm-036/Unity%20projects/New%20Game/Assets/Scenes/SampleScene.unity)  
