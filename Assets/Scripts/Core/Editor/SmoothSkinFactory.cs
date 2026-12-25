@@ -84,11 +84,13 @@ namespace RoadBuilderGame.Editor
         public static void Build()
         {
             BuildRoads();
+            BuildPaintedRoads();
             BuildBackground();
             BuildDesertBackground();
             BuildNightCityBackground();
             BuildThemeSwitch();
             BuildSliceArt();
+            PaintedWorldFactory.Link();   // painted worlds win over the earlier sets
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[SmoothSkinFactory] Smooth skins built (Countryside, Desert, Night City, " + Roads.Length + " roads).");
@@ -103,7 +105,7 @@ namespace RoadBuilderGame.Editor
 
         /// <summary>Only the road skins (all strips, with animation frames).</summary>
         [MenuItem("Road Builder/Smooth/Build Road Skins Only")]
-        public static void BuildRoadSkinsOnly() { BuildRoads(); AssetDatabase.SaveAssets(); AssetDatabase.Refresh(); }
+        public static void BuildRoadSkinsOnly() { BuildRoads(); BuildPaintedRoads(); AssetDatabase.SaveAssets(); AssetDatabase.Refresh(); }
 
         private static void BuildRoads()
         {
@@ -127,6 +129,39 @@ namespace RoadBuilderGame.Editor
                 skin.frames = fr.ToArray();
                 EditorUtility.SetDirty(skin);
             }
+        }
+
+        // Painted road sets (lane and deck), cut by tools/art/roads_painted/cut_kits.py. They replace the look of a surface in every world.
+        private const string KitArt = RoadArt + "Kits/";
+        private const float KitTyreRow = 20f;                 // the tyres roll this far below the lane's far edge, so the car stands in the road
+        [System.Serializable] private class KitFile { public Kit[] kits; }
+        [System.Serializable] private class Kit { public string id; public float h, top, lane; }
+
+        // Conveyor, electric rail and fragile paper warn the player with a second picture; it must exist for them.
+        private static Texture2D[] SecondPicture(string id)
+        {
+            var b = AssetDatabase.LoadAssetAtPath<Texture2D>(KitArt + "kit_" + id + "_strip_b.png");
+            bool needed = System.Array.Exists(Frames, f => f.id == "surface-" + id);
+            if (needed && b == null) Debug.LogError("[SmoothSkinFactory] warning picture missing: " + id);
+            return b != null ? new[] { b } : new Texture2D[0];
+        }
+
+        [MenuItem("Road Builder/Smooth/Link Painted Road Sets")]
+        public static void BuildPaintedRoads()
+        {
+            if (!System.IO.File.Exists(KitArt + "kits.json")) return;
+            int n = 0;
+            foreach (var k in JsonUtility.FromJson<KitFile>(System.IO.File.ReadAllText(KitArt + "kits.json")).kits)
+            {
+                var strip = AssetDatabase.LoadAssetAtPath<Texture2D>(KitArt + "kit_" + k.id + "_strip.png");
+                var skin = AssetDatabase.LoadAssetAtPath<RoadSkin>($"{RoadDir}/surface-{k.id}.asset");
+                if (strip == null || skin == null) { Debug.LogError("[SmoothSkinFactory] road set incomplete: " + k.id); continue; }
+                skin.atlas = strip; skin.texelWorld = 1f / SmoothArt.GameplayPpu; skin.tint = Color.white; skin.lipPx = k.top + KitTyreRow; skin.laneRows = k.lane;
+                skin.skirtColor = new Color(0f, 0f, 0f, 0f); skin.frames = SecondPicture(k.id);
+                EditorUtility.SetDirty(skin); n++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[SmoothSkinFactory] painted road sets linked: " + n);
         }
 
         // Mean colour of the opaque pixels a few rows above the slab bottom (row lip + 0.38 m * 128 ppu): what the shadow skirt fades out of.

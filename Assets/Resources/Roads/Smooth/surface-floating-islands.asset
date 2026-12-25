@@ -19,13 +19,14 @@ MonoBehaviour:
   roadColor: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   underColor: {r: 0.46, g: 0.36, b: 0.26, a: 0.95}
   fadeColor: {r: 0.28, g: 0.2, b: 0.12, a: 0}
-  atlas: {fileID: 2800000, guid: cdd0db7e7bfd54b4c87cf934feb61b2e, type: 3}
+  atlas: {fileID: 2800000, guid: d96130afa95d740dc89f729861fedb56, type: 3}
   curbRows: 2
   bodyRows: 4
   skirtRows: 20
   texelWorld: 0.0078125
   tint: {r: 1, g: 1, b: 1, a: 1}
-  lipPx: 3.5
+  lipPx: 21.7
   surfaceId: surface-floating-islands
-  skirtColor: {r: 0.49968842, g: 0.40427172, b: 0.32968524, a: 1}
+  skirtColor: {r: 0, g: 0, b: 0, a: 0}
+  laneRows: 47.1
   frames: []

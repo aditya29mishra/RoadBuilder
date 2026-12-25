@@ -66,6 +66,7 @@ namespace RoadBuilderGame.Editor
             foreach (var e in catalog.entries) FillPlayData(e);
             LinkWheels(catalog);
             SmoothVehicleLinker.Link(catalog);
+            PaintedWorldCards.Link(catalog);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             Debug.Log($"[CatalogBuilder] {catalog.entries.Count} entries ({missing} missing sprites) -> {AssetPath}");

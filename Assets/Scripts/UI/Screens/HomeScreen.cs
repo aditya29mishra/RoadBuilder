@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace RoadBuilderGame.UI
 {
-    /// <summary>Home (hero screen of the Retro Arcade Workshop look): play, garage, worlds, settings, coins and best distance.</summary>
+    /// <summary>Home (hero screen, Clear Sky look over the live world): play, garage, worlds, settings, coins and best distance.</summary>
     public class HomeScreen : AnimatedScreen
     {
         [SerializeField] private TMP_Text coinsText;
@@ -87,7 +87,7 @@ namespace RoadBuilderGame.UI
             KillTweens();
         }
 
-        // The plate drops on its chains, the controls pop in one after another. Rest poses are restored on kill.
+        // The logo drops in, the controls pop in one after another. Rest poses are restored on kill.
         private void PlayEntrance()
         {
             KillTweens();

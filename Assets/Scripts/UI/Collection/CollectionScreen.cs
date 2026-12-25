@@ -216,9 +216,10 @@ namespace RoadBuilderGame.UI
                        "Remembered. Worlds are not on the track yet.";
             }
             selectLabel.SetText(label);
-            // Art buttons: orange arcade to act, steel plate when already selected, dull arcade when blocked.
-            selectButtonImage.sprite = theme.GetSprite(colour == ColorToken.Success ? SpriteSlot.ButtonPlate : (colour == ColorToken.TextSecondary ? SpriteSlot.ButtonArcadeDisabled : SpriteSlot.ButtonArcade));
+            // Coral to act, calm cream when already selected, grey when blocked.
+            selectButtonImage.sprite = theme.GetSprite(colour == ColorToken.Success ? SpriteSlot.SkyButtonCalm : (colour == ColorToken.TextSecondary ? SpriteSlot.SkyButtonOff : SpriteSlot.SkyButtonCoral));
             selectButtonImage.color = Color.white;
+            selectLabel.color = theme.GetColor(colour == ColorToken.Success || colour == ColorToken.TextSecondary ? ColorToken.TextPrimary : ColorToken.TextOnAccent);
             selectButton.interactable = true;
             _selectEnabled = enabled;
             footnote.SetText(foot);

@@ -44,6 +44,7 @@ namespace RoadBuilderGame.Editor
             }
             AssetDatabase.SaveAssets();
             Debug.Log("[SmoothWorldFactory] built " + n + " generic smooth world skins");
+            PaintedWorldFactory.Link();   // painted worlds win over the generic set
         }
     }
 }

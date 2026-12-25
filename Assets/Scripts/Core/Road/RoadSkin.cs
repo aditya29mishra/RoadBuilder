@@ -41,6 +41,11 @@ namespace RoadBuilderGame
         [Tooltip("Smooth strips: colour of the slab just above the shadow skirt (alpha 0 = none). The renderer draws a short opaque-to-clear backing in this colour under the slab so background props never show through the skirt gradient. Set by SmoothSkinFactory.")]
         public Color skirtColor = new Color(0f, 0f, 0f, 0f);
 
+        [Header("Painted roads with a deck")]
+        [Tooltip("Rows of the strip from its top to the lower edge of the driving lane; the rows below it are the deck, drawn only where the road is off the ground. 0 = an old strip without a deck.")]
+        public float laneRows;
+        public bool HasDeck => SmoothStrip && laneRows > 0f;
+
         [Header("Animation frames (smooth strips): the strip repeated in another state, swapped on the shared material (no rebuild)")]
         [Tooltip("Frame 0 is the atlas; frame i is frames[i-1]. Conveyor belt B, electric rail off, fragile paper torn.")]
         public Texture2D[] frames = new Texture2D[0];

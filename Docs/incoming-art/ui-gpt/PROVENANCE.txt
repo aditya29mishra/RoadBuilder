@@ -1,0 +1,207 @@
+File: home_concept_v1.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References (in order):
+- Docs/incoming-art/backgrounds-gpt/00_style_master.png
+- Docs/ui-art-brief/current_home.png
+- Docs/ui-art-brief/current_garage.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME.md (verbatim)
+
+# Concept picture: Home screen (new look)
+
+One finished game-screen concept, landscape 16:9, for the mobile game "Road Builder Racer" (the player draws the road, a car drives on it).
+
+References (look at all of them first):
+- `Docs/incoming-art/backgrounds-gpt/00_style_master.png`: the painted world. The screen must feel like it belongs to this world.
+- `Docs/ui-art-brief/current_home.png`: today's Home screen. Keep its functions and wording. Do NOT keep its dark garage wall.
+- `Docs/ui-art-brief/current_garage.png`: shows the race car (blue and yellow open-wheel car with driver). Use this car.
+
+## Idea
+The painted summer world fills the whole screen, edge to edge. No dark wall, no garage window. In the middle, the race car stands large on a piece of
+asphalt road that is still being drawn: the road's right end is unfinished, with a glowing orange drawing line and a big orange marker pen tip continuing it
+upward into the sky. That shows the game's idea in one look. Trees, hills and sky stay calm behind the controls.
+
+## Controls (real game UI, crisp and flat to the screen, no perspective)
+- Top centre: logo "ROAD BUILDER RACER" on a compact painted road-sign plate.
+- Top left: coin counter "36440" with a gold star coin.
+- Top right: round gear button (settings).
+- Left edge, one tidy column: "DAILY" (small calendar icon, "+104") and "REWARDS" (gift icon).
+- Right edge: "PROGRESS" (star medal icon), and under it a small plate "BEST 2736 m".
+- Bottom centre: one very large orange button "RACE!", clearly the main action.
+- Bottom left of it: medium button "GARAGE" with a wrench icon. Bottom right of it: medium button "WORLDS" with a globe icon.
+Nothing else. No "CHEAT" button, no scrap counter, no other text, no phone frame, no watermark.
+
+## Look of the controls
+- Painted arcade style like the world art: chunky, friendly, slightly glossy enamel road-sign plates with a warm cream rim, soft top light and a soft
+  shadow. Rounded but designed shapes (road signs, number plates), not plain web rectangles. No black outlines, no grey steel panels, no rivets everywhere.
+- Colours: race orange #F4A340 for the main action only; deep teal-blue for the other buttons; warm cream #E7E0CF plates with dark ink #18202A text;
+  red #D94B40 only for small "new" dots.
+- Lettering: heavy rounded display face like Lilita One, very easy to read. Spell every word exactly as above.
+- Generous space, everything aligned, at most three sizes of button. Keep a safe margin of 4 percent on all sides. Nothing covers the car.
+- Original design; do not copy any existing game.
+
+home_concept_A.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/ui-art-brief/current_garage.png, Docs/incoming-art/ui-gpt/home_concept_v1.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_3_LOOKS.md — Look A
+Create ONE single 16:9 landscape concept image for Look A only. Follow the shared rules and the Look A description below. Do not display the look name, heading, filename or extra text.
+
+# Three other looks for the Home screen
+
+Make three separate concept pictures, 16:9 landscape, clearly different from each other and from `Docs/incoming-art/ui-gpt/home_concept_v1.png`.
+The owner likes the idea of a pen that draws the road, but NOT the fat orange marker of v1. Each look has its own new pen.
+
+Same in all three:
+- References: `Docs/incoming-art/backgrounds-gpt/00_style_master.png` (world), `Docs/ui-art-brief/current_garage.png` (the blue and yellow race car with driver;
+  use this car), and v1 only for the list of controls.
+- The painted summer world fills the whole screen. The car stands large in the middle on an asphalt road whose right end is still being drawn.
+- The drawn line continues from the END of the road at the right, never through or under the car. The pen is slim, elegant and much smaller than in v1
+  (about one fifth of the screen height), tilted as if an invisible hand holds it. The line it draws visibly turns into real road.
+- Controls and exact wording: "ROAD BUILDER RACER" logo top centre; coin counter "36440" top left; gear button top right; "DAILY" with "+104" and "REWARDS"
+  on the left; "PROGRESS" and "BEST 2736 m" on the right; at the bottom "GARAGE", a very large "RACE!", "WORLDS". Nothing else, no other text.
+- Easy to read, tidy, aligned, 4 percent safe margin, nothing covers the car. Controls are flat to the screen. Original design, no copied game, no watermark.
+
+## Look A: "Race Day" -> `home_concept_A.png`
+Motorsport stickers and racing numbers. Slanted, dynamic shapes like decals on a race car: white, royal blue #1F4FC4 and sun yellow #FFC72C, matching the
+car, with one checkered edge as an accent. RACE! is a big slanted yellow decal with dark blue italic lettering. Glossy vinyl sticker edges.
+Pen: a slim aerodynamic racing stylus in the car's blue and yellow, like a tiny race car part, with a glowing yellow tip. It leaves a crisp yellow
+dashed guide line that fills up with asphalt behind it.
+
+
+
+home_concept_B.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/ui-art-brief/current_garage.png, Docs/incoming-art/ui-gpt/home_concept_v1.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_3_LOOKS.md — Look B
+Create ONE single 16:9 landscape concept image for Look B only. Follow the shared rules and the Look B description below. Do not display the look name, heading, filename or extra text.
+
+# Three other looks for the Home screen
+
+Make three separate concept pictures, 16:9 landscape, clearly different from each other and from `Docs/incoming-art/ui-gpt/home_concept_v1.png`.
+The owner likes the idea of a pen that draws the road, but NOT the fat orange marker of v1. Each look has its own new pen.
+
+Same in all three:
+- References: `Docs/incoming-art/backgrounds-gpt/00_style_master.png` (world), `Docs/ui-art-brief/current_garage.png` (the blue and yellow race car with driver;
+  use this car), and v1 only for the list of controls.
+- The painted summer world fills the whole screen. The car stands large in the middle on an asphalt road whose right end is still being drawn.
+- The drawn line continues from the END of the road at the right, never through or under the car. The pen is slim, elegant and much smaller than in v1
+  (about one fifth of the screen height), tilted as if an invisible hand holds it. The line it draws visibly turns into real road.
+- Controls and exact wording: "ROAD BUILDER RACER" logo top centre; coin counter "36440" top left; gear button top right; "DAILY" with "+104" and "REWARDS"
+  on the left; "PROGRESS" and "BEST 2736 m" on the right; at the bottom "GARAGE", a very large "RACE!", "WORLDS". Nothing else, no other text.
+- Easy to read, tidy, aligned, 4 percent safe margin, nothing covers the car. Controls are flat to the screen. Original design, no copied game, no watermark.
+
+## Look B: "Road Works" -> `home_concept_B.png`
+A cheerful building site. Buttons are wooden boards and painted road-construction signs: warm timber, sunny yellow with dark ink lettering, a few black and
+yellow stripes, small traffic cones as decoration. RACE! is a big yellow construction sign on a wooden board. Friendly, hand-made, slightly uneven.
+Pen: a slim wooden carpenter's pencil, yellow-painted with a sharpened natural tip. It leaves a white chalk sketch of the road (two edges and a
+dashed middle), like a builder's drawing, that turns into asphalt.
+
+
+
+home_concept_C.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/ui-art-brief/current_garage.png, Docs/incoming-art/ui-gpt/home_concept_v1.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_3_LOOKS.md — Look C
+Create ONE single 16:9 landscape concept image for Look C only. Follow the shared rules and the Look C description below. Do not display the look name, heading, filename or extra text.
+
+# Three other looks for the Home screen
+
+Make three separate concept pictures, 16:9 landscape, clearly different from each other and from `Docs/incoming-art/ui-gpt/home_concept_v1.png`.
+The owner likes the idea of a pen that draws the road, but NOT the fat orange marker of v1. Each look has its own new pen.
+
+Same in all three:
+- References: `Docs/incoming-art/backgrounds-gpt/00_style_master.png` (world), `Docs/ui-art-brief/current_garage.png` (the blue and yellow race car with driver;
+  use this car), and v1 only for the list of controls.
+- The painted summer world fills the whole screen. The car stands large in the middle on an asphalt road whose right end is still being drawn.
+- The drawn line continues from the END of the road at the right, never through or under the car. The pen is slim, elegant and much smaller than in v1
+  (about one fifth of the screen height), tilted as if an invisible hand holds it. The line it draws visibly turns into real road.
+- Controls and exact wording: "ROAD BUILDER RACER" logo top centre; coin counter "36440" top left; gear button top right; "DAILY" with "+104" and "REWARDS"
+  on the left; "PROGRESS" and "BEST 2736 m" on the right; at the bottom "GARAGE", a very large "RACE!", "WORLDS". Nothing else, no other text.
+- Easy to read, tidy, aligned, 4 percent safe margin, nothing covers the car. Controls are flat to the screen. Original design, no copied game, no watermark.
+
+## Look C: "Clear Sky" -> `home_concept_C.png`
+Modern, calm and airy, the world is the star. Few, soft, cream-white buttons with a gentle shadow and simple coloured icons; side controls are round
+icon buttons with a small label under them. RACE! is one coral-orange (#FF7A3D) wide button with white lettering and a small play arrow. Logo as clean white
+lettering with a soft dark blue edge, directly on the sky, without a plate. Lots of free space.
+Pen: a slim white and gold magic brush with a softly glowing tip. It leaves a smooth ribbon of light with a few sparkles, that becomes asphalt.
+
+
+c_logo.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_C_PIECES.md — 1. c_logo.png
+Create ONLY the specified logo asset, as one wide PNG with genuine transparent alpha. Match the logo in the attached concept exactly. No headings or filenames in the art.
+
+# Look C "Clear Sky": separate pieces for the game
+
+The owner chose `Docs/incoming-art/ui-gpt/home_concept_C.png`. Make its parts as separate pictures, same design, colours, light and soft painted finish.
+All with REAL transparent background (alpha 0), clean edges, no shadow on the ground, no background colour, no plate, no frame, no watermark. Reference for
+each: `home_concept_C.png`.
+
+## 1. `c_logo.png` (3:2 or wider)
+Only the logo: the words "ROAD BUILDER RACER" in one gently arched line, clean white heavy rounded letters with the soft dark blue edge, and under it the small
+curved road with dashes and the two green leaves. Large, filling the width, nothing cut off. Spell it exactly. No other text.
+
+c_icons.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_C_PIECES.md — 2. c_icons.png
+Create ONLY the specified nine-icon sprite sheet, square 1:1, with exactly 3 equal columns and 3 equal rows. Center each isolated icon within its cell, ample transparent gutters, no dividing lines, no background plates, no text. Match the reference icons faithfully. No headings or filenames in the art.
+
+# Look C "Clear Sky": separate pieces for the game
+
+The owner chose `Docs/incoming-art/ui-gpt/home_concept_C.png`. Make its parts as separate pictures, same design, colours, light and soft painted finish.
+All with REAL transparent background (alpha 0), clean edges, no shadow on the ground, no background colour, no plate, no frame, no watermark. Reference for
+each: `home_concept_C.png`.
+
+## 2. `c_icons.png` (square, 3 columns x 3 rows, equal cells, wide empty space between the icons)
+Nine icons, each centred in its cell, all about the same visual size, none touching another, no letters or numbers, no circles or plates behind them:
+row 1: calendar (red top, white page, blue squares) | gift (red box, golden ribbon) | medal (gold star medal with red ribbon tails)
+row 2: red map pin with a white hole | gear in deep teal-blue #1C6480 with an open hole in the middle | wrench in deep teal-blue #1C6480, tilted like in the concept
+row 3: globe in deep teal-blue #1C6480, simple grid lines, see-through between the lines | gold coin with a star, seen from the front | small golden four-pointed sparkle
+
+c_brush.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/ui-art-brief/PROMPT_HOME_C_PIECES.md — 3. c_brush.png
+Create ONLY the specified brush sprite, on a square 1:1 PNG with genuine transparent alpha. Match the same white and gold brush in the attached Look C concept. Entire brush visible with generous clear margins; no other elements, no headings or filenames in the art.
+
+# Look C "Clear Sky": separate pieces for the game
+
+The owner chose `Docs/incoming-art/ui-gpt/home_concept_C.png`. Make its parts as separate pictures, same design, colours, light and soft painted finish.
+All with REAL transparent background (alpha 0), clean edges, no shadow on the ground, no background colour, no plate, no frame, no watermark. Reference for
+each: `home_concept_C.png`.
+
+## 3. `c_brush.png` (square)
+Only the slim white and gold magic brush of the concept, complete from the golden top to the soft bristles with a light golden glow on the tip. Tip at the
+lower left, handle to the upper right, 45 degrees. No line, no ribbon, no sparkles.
+
+c_icons2.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/c_icons.png
+Prompt: Docs/ui-art-brief/PROMPT_ICONS_2.md — retry for clean transparency
+Create exactly ONE square 1:1 game sprite sheet. The attached image is a style reference only: do not copy its 3x3 arrangement or icons. Render exactly sixteen icons, one per each equal cell of the specified 4x4 grid, with generous empty transparent gutters and safe margins. No labels, headings, lettering, numeric characters, grid lines, or filename in the image. Follow the ordering below precisely.
+
+# Look C "Clear Sky": second icon sheet
+
+One square picture, `c_icons2.png`, in exactly the same style as `Docs/incoming-art/ui-gpt/c_icons.png` (attach it as the reference): soft painted finish, thin darker
+edge, light from above, rounded friendly shapes, same thickness and same amount of detail.
+REAL transparent background (alpha 0). No shadow on the ground, no plates or circles behind the icons, no letters, no numbers, no watermark.
+
+4 columns x 4 rows, equal cells, every icon centred in its cell and about the same visual size, wide empty space between them, none touching another.
+"Teal" is the deep teal-blue #1C6480 of the gear in the reference.
+
+row 1: full red heart | the same heart empty: pale cream-grey with a soft grey-brown edge | closed golden padlock | bright blue cut gem
+row 2: yellow lightning bolt | small teal car engine block | teal coil spring | round glass ink bottle with blue ink and a cork
+row 3: blue and gold shield | teal loudspeaker with two sound waves | teal circular arrow (one round arrow, "again") | small teal house
+row 4: teal pause sign (two thick upright bars with round ends) | thick teal arrow pointing left, round ends | grey-blue metal nut and bolt together | teal film clapper with a white play triangle
+
+
+Critical correction: every icon must be a crisp isolated cutout exactly like the attached style sheet, on a completely empty transparent canvas. All space outside the icon silhouettes must have alpha=0. No colored glow, halo, drop shadow, ambient tint, white backdrop or gradient behind any icon, or any haze anywhere in the gaps. Keep at least 20% of each cell width as blank space around the icon. Verify all 16 subjects and their row-major ordering. Use a real transparent PNG.

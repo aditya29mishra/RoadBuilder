@@ -1,0 +1,4 @@
+Pillars (2026-12-26): pillars_*.png
+Origin: AI-generated, ChatGPT image generation on the user's account. Originals and their record: Docs/incoming-art/roads-gpt/ (kits/, world-pillars/, PROVENANCE.txt).
+Cut by tools/art/roads_painted/world_pillars.py.
+Licence: the user approved AI-made art as an exception; OpenAI's commercial terms are still to be confirmed by the user before release.

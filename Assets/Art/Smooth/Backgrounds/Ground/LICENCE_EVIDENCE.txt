@@ -1,0 +1,3 @@
+Ground pieces (2026-12-26): ground_*.png, verge_*.png
+Origin: cut and continued by tools/art/roads_painted/make_ground.py from the painted backgrounds in ../Painted/, which are AI-generated (ChatGPT image generation on the user's account; see ../Painted/LICENCE_EVIDENCE.txt).
+Licence: the user approved AI-made backgrounds as an exception; OpenAI's commercial terms are still to be confirmed by the user before release.

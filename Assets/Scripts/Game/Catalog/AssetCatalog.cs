@@ -55,25 +55,28 @@ namespace RoadBuilderGame
         [Tooltip("Smooth rig body (wheel arches empty). Same canvas as smoothPreview.")] public Sprite smoothBody;
         [Tooltip("Smooth wheel cut-outs; cx, cy, r in smooth body pixels (= old x smoothScale).")] public WheelArt[] smoothWheels;
         public int smoothScale = 1;
+        [Tooltip("Vehicle: world width of the smooth body when its art was redrawn on its own canvas (wheels_v6.json). 0 = same as widthUnits.")] public float smoothWidthUnits;
         [Tooltip("Smooth wheels come from wheels_v4.json (re-proportioned layout: own radius per wheel, third wheel allowed). Set by SmoothVehicleLinker; false = old wheels x smoothScale.")] public bool smoothV4;
+
+        [Tooltip("Vehicle: seat of the shared animated driver, for smooth bodies drawn with an empty seat. No art = none.")] public DriverSeat driver;
 
         /// <summary>True when smooth art may be used for this vehicle (ready in the manifest and fully linked).</summary>
         [Tooltip("Vehicle: centre of mass x midway between the wheels (long wheelbase offset: bus, semi, camper, fire truck, tractor). Set by SmoothVehicleLinker.")] public bool centerMassOnWheels;
         public bool HasSmooth => smoothBody != null && smoothPreview != null;
-        /// <summary>The card picture for an art style. Pixel, or a vehicle without ready smooth art, keeps the old preview.</summary>
-        public Sprite PreviewFor(ArtStyle style) => style == ArtStyle.Smooth && HasSmooth ? smoothPreview : preview;
+        /// <summary>The card picture for an art style. Pixel, a vehicle without ready smooth art, or a world or road without a painted card keeps the old preview.</summary>
+        public Sprite PreviewFor(ArtStyle style) => style == ArtStyle.Smooth && (HasSmooth || kind != CatalogKind.Vehicle && smoothPreview != null) ? smoothPreview : preview;
 
         /// <summary>
-        /// Rig data for a vehicle in a world of the given art style. Smooth uses the smooth body and wheels only when ready and fully linked
-        /// (same wheel count); widthUnits, mass, torque and speed are the same either way, and the smooth wheel layout is old x scale, so world geometry is identical.
+        /// Rig data for a vehicle in a world of the given art style. Smooth uses the smooth body and wheels only when ready and fully linked;
+        /// mass, torque and speed are the same either way. Redrawn art (wheels_v6.json) brings its own width and wheel layout (may be empty).
         /// </summary>
         public VehicleRig MakeRig(ArtStyle style)
         {
             bool smooth = style == ArtStyle.Smooth && HasSmooth && smoothWheels != null && (smoothV4 || wheels == null || smoothWheels.Length == wheels.Length);
             return new VehicleRig
             {
-                id = id, body = smooth ? smoothBody : preview, width = widthUnits, mass = mass, torque = torque, speedMultiplier = speed,
-                wheels = smooth ? smoothWheels : wheels, centerMassOnWheels = centerMassOnWheels, perWheelPhysics = smooth && smoothV4
+                id = id, body = smooth ? smoothBody : preview, width = smooth && smoothWidthUnits > 0f ? smoothWidthUnits : widthUnits, mass = mass, torque = torque, speedMultiplier = speed,
+                wheels = smooth ? smoothWheels : wheels, centerMassOnWheels = centerMassOnWheels, perWheelPhysics = smooth && smoothV4, driver = smooth ? driver : null
             };
         }
 

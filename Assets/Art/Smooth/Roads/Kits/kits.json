@@ -1,0 +1,277 @@
+{
+ "kits": [
+  {
+   "id": "acid",
+   "h": 97,
+   "top": 1.7,
+   "lane": 46.2,
+   "seam": 3.51
+  },
+  {
+   "id": "asphalt",
+   "h": 99,
+   "top": 1.7,
+   "lane": 48.8,
+   "seam": 1.42
+  },
+  {
+   "id": "beach",
+   "h": 98,
+   "top": 1.7,
+   "lane": 46.2,
+   "seam": 5.93
+  },
+  {
+   "id": "candy",
+   "h": 98,
+   "top": 1.7,
+   "lane": 50.0,
+   "seam": 5.13
+  },
+  {
+   "id": "cloud",
+   "h": 99,
+   "top": 1.7,
+   "lane": 57.5,
+   "seam": 6.1
+  },
+  {
+   "id": "cobblestone",
+   "h": 99,
+   "top": 1.7,
+   "lane": 46.7,
+   "seam": 3.33
+  },
+  {
+   "id": "conveyor",
+   "h": 97,
+   "top": 1.7,
+   "lane": 40.0,
+   "seam": 2.8
+  },
+  {
+   "id": "coral",
+   "h": 100,
+   "top": 1.7,
+   "lane": 49.2,
+   "seam": 2.4
+  },
+  {
+   "id": "dirt",
+   "h": 98,
+   "top": 1.7,
+   "lane": 50.8,
+   "seam": 2.41
+  },
+  {
+   "id": "electric-rail",
+   "h": 93,
+   "top": 1.7,
+   "lane": 43.8,
+   "seam": 4.9
+  },
+  {
+   "id": "floating-islands",
+   "h": 98,
+   "top": 1.7,
+   "lane": 47.1,
+   "seam": 2.72
+  },
+  {
+   "id": "fragile-paper",
+   "h": 96,
+   "top": 1.7,
+   "lane": 52.9,
+   "seam": 2.25
+  },
+  {
+   "id": "glass",
+   "h": 99,
+   "top": 1.7,
+   "lane": 52.1,
+   "seam": 3.3
+  },
+  {
+   "id": "grass-trail",
+   "h": 94,
+   "top": 1.7,
+   "lane": 44.2,
+   "seam": 2.02
+  },
+  {
+   "id": "gravel",
+   "h": 98,
+   "top": 1.7,
+   "lane": 51.7,
+   "seam": 2.06
+  },
+  {
+   "id": "haunted-shadow",
+   "h": 99,
+   "top": 1.7,
+   "lane": 51.2,
+   "seam": 2.69
+  },
+  {
+   "id": "honey",
+   "h": 85,
+   "top": 1.7,
+   "lane": 38.8,
+   "seam": 2.98
+  },
+  {
+   "id": "ice",
+   "h": 98,
+   "top": 1.7,
+   "lane": 56.2,
+   "seam": 2.99
+  },
+  {
+   "id": "ice-bridge",
+   "h": 98,
+   "top": 1.7,
+   "lane": 58.3,
+   "seam": 2.93
+  },
+  {
+   "id": "ice-crystals",
+   "h": 97,
+   "top": 1.7,
+   "lane": 53.8,
+   "seam": 3.33
+  },
+  {
+   "id": "lava-crust",
+   "h": 98,
+   "top": 1.7,
+   "lane": 49.6,
+   "seam": 2.68
+  },
+  {
+   "id": "lava-river",
+   "h": 99,
+   "top": 1.7,
+   "lane": 43.8,
+   "seam": 3.34
+  },
+  {
+   "id": "magma-bridge",
+   "h": 93,
+   "top": 1.7,
+   "lane": 45.8,
+   "seam": 2.98
+  },
+  {
+   "id": "magnetic-rail",
+   "h": 86,
+   "top": 1.7,
+   "lane": 37.5,
+   "seam": 1.87
+  },
+  {
+   "id": "metal-plates",
+   "h": 98,
+   "top": 1.7,
+   "lane": 50.8,
+   "seam": 1.81
+  },
+  {
+   "id": "moon-dust",
+   "h": 98,
+   "top": 1.7,
+   "lane": 46.7,
+   "seam": 1.68
+  },
+  {
+   "id": "mud",
+   "h": 97,
+   "top": 1.7,
+   "lane": 50.4,
+   "seam": 2.26
+  },
+  {
+   "id": "neon-grid",
+   "h": 97,
+   "top": 1.7,
+   "lane": 50.4,
+   "seam": 4.05
+  },
+  {
+   "id": "oil",
+   "h": 98,
+   "top": 1.7,
+   "lane": 49.6,
+   "seam": 3.54
+  },
+  {
+   "id": "rail-track",
+   "h": 92,
+   "top": 1.7,
+   "lane": 47.5,
+   "seam": 2.93
+  },
+  {
+   "id": "river",
+   "h": 95,
+   "top": 1.7,
+   "lane": 46.7,
+   "seam": 2.69
+  },
+  {
+   "id": "rope-bridge",
+   "h": 78,
+   "top": 1.7,
+   "lane": 32.9,
+   "seam": 3.19
+  },
+  {
+   "id": "salt-flat",
+   "h": 98,
+   "top": 1.7,
+   "lane": 57.5,
+   "seam": 1.87
+  },
+  {
+   "id": "sand",
+   "h": 98,
+   "top": 1.7,
+   "lane": 47.9,
+   "seam": 1.45
+  },
+  {
+   "id": "sea-water",
+   "h": 100,
+   "top": 1.7,
+   "lane": 49.2,
+   "seam": 2.85
+  },
+  {
+   "id": "snow",
+   "h": 98,
+   "top": 1.7,
+   "lane": 58.8,
+   "seam": 2.61
+  },
+  {
+   "id": "spring-road",
+   "h": 99,
+   "top": 1.7,
+   "lane": 49.6,
+   "seam": 2.11
+  },
+  {
+   "id": "sticky-candy",
+   "h": 95,
+   "top": 1.7,
+   "lane": 46.2,
+   "seam": 3.02
+  },
+  {
+   "id": "wooden-bridge",
+   "h": 95,
+   "top": 1.7,
+   "lane": 46.7,
+   "seam": 2.69
+  }
+ ]
+}

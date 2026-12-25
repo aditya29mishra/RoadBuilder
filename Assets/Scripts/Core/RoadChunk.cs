@@ -90,11 +90,12 @@ namespace RoadBuilderGame
             else if (_tail != null) { _tail.useAdjacentEndPoint = _hasEndGhost; if (_hasEndGhost) _tail.adjacentEndPoint = _endGhost; }
         }
 
-        public void Init(PhysicsMaterial2D physicsMaterial)
+        public void Init(PhysicsMaterial2D physicsMaterial, RoadGround ground = null)
         {
             _renderer = GetComponent<RoadRenderer>();
             if (_renderer == null) _renderer = gameObject.AddComponent<RoadRenderer>();
             _renderer.Init();
+            _renderer.Ground = ground;
 
             _edge = GetComponent<EdgeCollider2D>();
             _edge.sharedMaterial = physicsMaterial;

@@ -16,7 +16,15 @@ namespace RoadBuilderGame.UI
         // Mutation event zone colours (gap list A1): gravity violet, speed orange, ink indigo, wind teal, economy green, fragile pink, scale lime.
         ZoneGravity, ZoneSpeed, ZoneInk, ZoneWind, ZoneEconomy, ZoneBody, ZoneScale,
         // Batch A2 zone colours (appended): vision loss pale, control swap amber, obstacle hazard crimson, liquid deep orange, terrain tan, rhythm magenta.
-        ZoneVision, ZoneControl, ZoneHazard, ZoneLiquid, ZoneTerrain, ZoneRhythm
+        ZoneVision, ZoneControl, ZoneHazard, ZoneLiquid, ZoneTerrain, ZoneRhythm,
+        /// <summary>Clear Sky look: dark navy lettering on cream plates.</summary>
+        SkyInk,
+        /// <summary>Clear Sky look: soft dark orange under white lettering on the coral button.</summary>
+        SkyShade,
+        /// <summary>Clear Sky look: sunny yellow lettering that sits straight on the world (always with a navy outline).</summary>
+        SkySun,
+        /// <summary>Clear Sky look: pale sky veil that calms the live world behind full-screen boards.</summary>
+        SkyVeil
     }
 
     public enum FontRole { Display, Body }
@@ -35,7 +43,16 @@ namespace RoadBuilderGame.UI
         CardVehicle, CardWorld, CardRoad, FrameVehicle, FrameWorld, FrameRoad, LockTag, CertPaper, StampRecord, PanelBoard, ToggleOn, ToggleOff,
         HudOdometer, HudSpeedo, HudNeedle, HudHub, HeartOn, HeartOff, InkFrame, InkFill, TabNormal, TabSelected, BackdropGarage, BackdropWall,
         // Garage background as separate parts: tiles repeat sideways to fill any screen, the door is one centred sprite
-        BgWallTile, BgFloorTile, BgHazardTile, BgBeamTile, BgDoor
+        BgWallTile, BgFloorTile, BgHazardTile, BgBeamTile, BgDoor,
+        // Clear Sky look (approved 2026-12-26): cream and coral plates, painted icons and logo, all in their own colours
+        SkyButtonCream, SkyButtonCoral, SkyRound, SkyPill, SkyPillYellow, SkyDot, SkyLogo,
+        SkyIconCalendar, SkyIconGift, SkyIconMedal, SkyIconPin, SkyIconGear, SkyIconWrench, SkyIconGlobe, SkyIconCoin, SkyIconPlay,
+        // Same shape as SkyButtonCoral, so a screen can swap them: Off = blocked (grey), Calm = second choice or already done (cream)
+        SkyButtonOff, SkyButtonCalm,
+        SkyPanel, SkyRow, SkyCard, SkyCardFrame, SkyCardWindow, SkyTrack, SkyBarBlue, SkyBarYellow, SkyPipOn, SkyPipOff, SkyToggleOn, SkyToggleOff,
+        SkySpeedo, SkyNeedle, SkyHub, SkyHeartOn, SkyHeartOff,
+        SkyIconLock, SkyIconGem, SkyIconBoost, SkyIconEngine, SkyIconSpring, SkyIconInk, SkyIconShield, SkyIconSound, SkyIconAgain, SkyIconHouse,
+        SkyIconPause, SkyIconBack, SkyIconScrap, SkyIconFilm
     }
 
     [Serializable]

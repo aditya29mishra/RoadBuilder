@@ -50,6 +50,21 @@ namespace RoadBuilderGame
         /// <summary>True while any projectile is in its tell (the robot shows its angry pose).</summary>
         public bool Telling { get { for (int i = 0; i < PoolSize; i++) { var p = _pool[i]; if (p != null && p.Active && p.Stage == 0) return true; } return false; } }
 
+        /// <summary>The next shot that is still in the cannon: 0..1 to its release and its look. False when nothing is being wound up.</summary>
+        public bool Held(out float k, out Sprite sprite, out Color tint, out float size)
+        {
+            k = -1f; sprite = null; tint = Color.white; size = 1f; if (_d == null || !_built) return false;
+            for (int i = 0; i < PoolSize; i++)
+            {
+                var p = _pool[i]; if (!p.Active || p.Stage != 0 || p.Body.gameObject.activeSelf) continue;
+                float at = p.T / Mathf.Max(0.05f, d0(_d)); if (at > k) { k = at; sprite = p.BodySr.sprite; tint = p.BodySr.color; size = _d.scale; }
+            }
+            return k >= 0f;
+        }
+        /// <summary>Part of the tell the shot stays in the cannon; an arc leaves early and spends the rest of the tell in the air.</summary>
+        private const float ArcRelease = 0.42f;
+        private static float d0(ProjectileDefinitionSO d) { return d.pattern == ProjectilePattern.Arc ? d.tellSeconds * ArcRelease : d.tellSeconds; }
+
         public WorldProjectileRunner(RoadBuilder road) { _road = road; }
 
         public void Configure(ProjectileDefinitionSO def)
@@ -88,7 +103,7 @@ namespace RoadBuilderGame
             {
                 var p = _pool[i];
                 p.BodySr.sprite = rob != null ? rob : _d != null && _d.sprite != null ? _d.sprite : Orb(); p.BodySr.color = rob != null || (_d != null && _d.sprite != null) ? Color.white : (_d != null ? _d.tint : Color.white);
-                p.TellSr.sprite = _d != null && _d.tellSprite != null ? _d.tellSprite : (_d != null && _d.telegraph == TelegraphShape.Line ? SpriteFactory.Box(Color.white) : SpriteFactory.Circle);
+                p.TellSr.sprite = _d != null && _d.tellSprite != null ? _d.tellSprite : (_d != null && (_d.pattern == ProjectilePattern.Arc || _d.pattern == ProjectilePattern.Bouncing) ? HazardShapes.Target() : _d != null && _d.telegraph == TelegraphShape.Line ? SpriteFactory.Box(Color.white) : SpriteFactory.Circle);
             }
         }
 
@@ -164,7 +179,7 @@ namespace RoadBuilderGame
             if (!_built || dt <= 0f) return;
             _clock += dt;
             if (_patchLive) { _patchLeft -= dt; if (_patchLeft <= 0f) EndPatch(); else { var c = _patchSr.color; c.a = Mathf.Clamp01(_patchLeft * 2f) * 0.55f; _patchSr.color = c; } }
-            for (int i = 0; i < PoolSize; i++) { var p = _pool[i]; if (p.Active) { Update(p, dt, car, vel, muzzle, phase); if (_family != 0 && p.Active && p.Stage >= 1 && p.Body.gameObject.activeSelf) { if (_family == 3) p.Body.rotation = Quaternion.identity; Trail?.Invoke(i, p.Body.position, _family); } } }
+            for (int i = 0; i < PoolSize; i++) { var p = _pool[i]; if (p.Active) { Update(p, dt, car, vel, muzzle, phase); if (_family != 0 && p.Active && p.Body.gameObject.activeSelf) { if (_family == 3) p.Body.rotation = Quaternion.identity; Trail?.Invoke(i, p.Body.position, _family); } } }
         }
 
         private void Update(P p, float dt, Vector2 car, Vector2 vel, Vector2 muzzle, int phase)
@@ -187,10 +202,10 @@ namespace RoadBuilderGame
             bool ground = d.pattern == ProjectilePattern.Arc || d.pattern == ProjectilePattern.Bouncing;
             if (ground)
             {
-                if (!p.Dud) { tr.position = new Vector3(p.Target.x, p.Target.y + 0.12f, 0f); tr.rotation = Quaternion.identity; tr.localScale = new Vector3(Mathf.Max(1.6f, d.surfaceRadius) * (0.7f + 0.3f * k), 0.45f, 1f); }
-                if (d.pattern == ProjectilePattern.Arc && !p.Body.gameObject.activeSelf && p.T >= d.tellSeconds * 0.35f) { p.Body.gameObject.SetActive(true); p.Body.localScale = Vector3.one * d.scale; Cue?.Invoke(d.fireSfxId); Fired?.Invoke(); }
-                float f = Mathf.Clamp01((p.T - d.tellSeconds * 0.35f) / Mathf.Max(0.1f, d.tellSeconds * 0.65f + d.flightSeconds * 0f));
-                if (d.pattern == ProjectilePattern.Arc && p.Body.gameObject.activeSelf) { Vector2 pos = Vector2.Lerp(p.Start, p.Target, f); pos.y += d.arcHeight * 4f * f * (1f - f); p.Body.position = pos; p.Pos = pos; }
+                if (!p.Dud) { tr.position = new Vector3(p.Target.x, p.Target.y + 0.12f, 0f); tr.rotation = Quaternion.identity; tr.localScale = new Vector3(Mathf.Max(1.6f, d.surfaceRadius) * (1.8f - 0.8f * k), 0.75f * (1.5f - 0.5f * k), 1f); }
+                if (d.pattern == ProjectilePattern.Arc && !p.Body.gameObject.activeSelf && p.T >= d.tellSeconds * ArcRelease) { p.Start = muzzle; p.Body.gameObject.SetActive(true);        /* from where the cannon is now, not where it was when the tell began */ p.Body.localScale = Vector3.one * d.scale; Cue?.Invoke(d.fireSfxId); Fired?.Invoke(); }
+                float f = Mathf.Clamp01((p.T - d.tellSeconds * ArcRelease) / Mathf.Max(0.1f, d.tellSeconds * (1f - ArcRelease)));
+                if (d.pattern == ProjectilePattern.Arc && p.Body.gameObject.activeSelf) { Vector2 pos = Vector2.Lerp(p.Start, p.Target, f); pos.y += d.arcHeight * 4f * f * (1f - f); p.Body.position = pos; p.Pos = pos; p.Body.Rotate(0f, 0f, -420f * dt); }
             }
             else
             {
@@ -249,7 +264,7 @@ namespace RoadBuilderGame
             if (!p.Dud && p.Stage == 2)
             {
                 float dist = Vector2.Distance(car, p.Target); if (dist < _gMin[p.Group]) _gMin[p.Group] = dist;
-                if (dist <= d.HitCentre + 0.9f && car.y - p.Target.y <= d.blastHeight + 0.2f && CanDamage() && Strike(p, d.displayName.ToUpperInvariant() + "!")) return;
+                if (!p.Warning && dist <= d.HitCentre + 0.9f && car.y - p.Target.y <= d.blastHeight + 0.2f && CanDamage() && Strike(p, d.displayName.ToUpperInvariant() + "!")) return;
             }
             if (p.Life <= 0f) Resolve(p, true);
         }

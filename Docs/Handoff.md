@@ -18,9 +18,11 @@ endless stage-event ladder, 24 worlds, 32 vehicles, 28+ surfaces. Target: Google
 
 ## Not tested / gaps (honest list)
 - No real-device run at all (low-end Android: 60 fps, cold start < 4 s, GC, thermal). Biggest release risk.
-- Real touch input / Android Back only driven via actions in the Editor; draw-brush on touch unverified.
+- Touch drawing, Play, Boost and Retry are tested in the Editor with a virtual touchscreen (`tools/bot/play.sh`, `Docs/TOUCH_BOT.md`); a real phone and Android Back are not.
 - Glass Bridge break behaviour, per-event real voice audio (placeholder cue ids), event icon art.
-- Snowboard + Snowmobile have no smooth vehicle art; some pickups still pixel; Hovercraft/Jet Ski/Speedboat/Rocket Sled previews pixel.
+- 2026-12-03: all 27 release vehicles redrawn (`Assets/Art/Smooth/Vehicles4`, uncommitted); needs a phone check and an asset-inspector pass.
+- 2026-12-25: all 27 release vehicles and the skateboard use arcade art from ChatGPT with a moving driver (`Assets/Art/Smooth/Vehicles5`, uncommitted; `Docs/CATALOG_AND_COLLECTION.md`); new backgrounds are being made in another session (`Docs/background-art-brief/`). Needs a phone check and an inspector pass.
+- Some pickups still pixel; Hovercraft/Jet Ski/Speedboat/Rocket Sled previews pixel.
 - 21 generic worlds are quality-3 placeholders, not inspector-reviewed.
 - Daily row shows raw event ids; median earnings profile is invented (needs telemetry).
 - Surface tuning numbers (piece length, tint, sway cost) unverified on device.

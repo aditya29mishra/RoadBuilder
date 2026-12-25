@@ -95,7 +95,7 @@ namespace RoadBuilderGame.UI
             if (_lastCoins >= 0 && m.Coins != _lastCoins) UIAnim.Punch(coinsText.transform.parent, 0.1f);
             _lastCoins = m.Coins;
 
-            if (scrapText != null) scrapText.SetText("SCRAP {0}", m.Scrap);
+            if (scrapText != null) scrapText.SetText("{0}", m.Scrap);
             rail.Refresh(m.SelectedVehicleId, _focus);
 
             if (profileText != null) profileText.SetText(_focus != null ? m.VehicleLine(_focus.id) : string.Empty);
@@ -105,7 +105,7 @@ namespace RoadBuilderGame.UI
                 actionLabel.SetText("PICK A VEHICLE");
                 _actionable = false;
                 actionButton.interactable = false;
-                actionImage.sprite = theme.GetSprite(SpriteSlot.ButtonArcadeDisabled);
+                actionImage.sprite = theme.GetSprite(SpriteSlot.SkyButtonOff);
                 actionLabel.color = theme.GetColor(ColorToken.TextPrimary);
             }
             else
@@ -124,10 +124,10 @@ namespace RoadBuilderGame.UI
                 }
                 else label = "EQUIP";
                 actionLabel.SetText(label);
-                // Actionable: the orange arcade button. Equipped: the steel plate with its teal line. Blocked: steel (disabled arcade).
+                // Actionable: coral. Equipped: calm cream. Blocked: grey.
                 // The button has no sprite swap of its own (a swap would paint the orange normal sprite back over a disabled look),
                 // so the sprite set here is what shows, and the button is only interactable when the tap does something.
-                actionImage.sprite = theme.GetSprite(enabled ? SpriteSlot.ButtonArcade : (equipped ? SpriteSlot.ButtonPlate : SpriteSlot.ButtonArcadeDisabled));
+                actionImage.sprite = theme.GetSprite(enabled ? SpriteSlot.SkyButtonCoral : (equipped ? SpriteSlot.SkyButtonCalm : SpriteSlot.SkyButtonOff));
                 actionLabel.color = theme.GetColor(enabled ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
                 _actionable = enabled;
                 actionButton.interactable = enabled;
@@ -145,14 +145,16 @@ namespace RoadBuilderGame.UI
                 bool affordable = !maxed && m.Coins >= cost;
                 if (maxed) r.cost.SetText(string.Empty); else r.cost.SetText("{0}", cost);
                 if (r.costIcon != null) r.costIcon.SetActive(!maxed);
-                r.cost.color = theme.GetColor(affordable || maxed ? ColorToken.Coin : ColorToken.Danger);
+                r.cost.color = theme.GetColor(affordable ? ColorToken.TextOnAccent : ColorToken.Danger);
                 r.buttonLabel.SetText(maxed ? "MAX" : "UPGRADE");
                 r.buttonLabel.color = theme.GetColor(affordable ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
+                // Without a price the word stands in the middle of the button.
+                var lrt = r.buttonLabel.rectTransform; lrt.anchorMin = new Vector2(0f, maxed ? 0.1f : 0.5f);
                 r.button.interactable = affordable;
-                r.buttonImage.sprite = theme.GetSprite(affordable ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonArcadeDisabled);
+                r.buttonImage.sprite = theme.GetSprite(affordable ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
 
                 for (int p = 0; p < r.pips.Length; p++)
-                    r.pips[p].sprite = theme.GetSprite(p < level ? SpriteSlot.PipOn : SpriteSlot.PipOff);
+                    r.pips[p].sprite = theme.GetSprite(p < level ? SpriteSlot.SkyPipOn : SpriteSlot.SkyPipOff);
 
                 if (r.shownLevel >= 0 && level != r.shownLevel) UIAnim.Punch(r.pips[Mathf.Clamp(level - 1, 0, r.pips.Length - 1)].transform, 0.5f);
                 r.shownLevel = level;

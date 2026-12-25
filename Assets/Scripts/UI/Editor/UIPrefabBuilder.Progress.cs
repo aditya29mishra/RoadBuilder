@@ -9,80 +9,56 @@ namespace RoadBuilderGame.UI.Editor
         private static GameObject BuildProgressHub()
         {
             var root = ScreenRoot<ProgressHubScreen>("ProgressHubScreen", ShowStyle.Fade, out var c);
-            WallBackdrop(c, false);
+            SkyVeil(c, 0.45f);
             c = DesignFrameRect(c);
-            var header = Group(c, "Header");
-            var tabsGroup = Group(c, "Tabs");
-            var board = ArtImg(c, "Board", SpriteSlot.PanelBoard, TC, TC, new Vector2(0, -292), new Vector2(1780, 690));
-
-            SmallTitle(header, "PROGRESS", out var title);
-            var back = BackBadge(header);
-            CoinCounter(header, TR, TR, new Vector2(-36, -40), out var coinsText);
-            var gemPill = Img(header, "GemsPill", SpriteSlot.Pill, ColorToken.Background, 0.85f);
-            Place(gemPill.rectTransform, TR, TR, new Vector2(-36, -156), new Vector2(220, 66));
-            var gemIcon = Icon(gemPill.transform, "GemIcon", _gem, new Vector2(62, 62), ColorToken.Accent, tint: false);
-            Place(gemIcon.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, -6), new Vector2(62, 62));
-            var gems = Label(gemPill.transform, "GemsText", "0", TextStyle.Number, ColorToken.Accent, 44, TextAlignmentOptions.MidlineRight);
-            gems.enableAutoSizing = true; gems.fontSizeMin = 24; gems.fontSizeMax = 44; gems.textWrappingMode = TextWrappingModes.NoWrap;
-            Stretch(gems.rectTransform, 74, 2, 26, 2);
-            var scrap = Label(header, "ScrapText", "SCRAP 0", TextStyle.Button, ColorToken.TextPrimary, 28, TextAlignmentOptions.MidlineRight);
-            Place(scrap.rectTransform, TR, TR, new Vector2(-48, -232), new Vector2(300, 40));
-
-            var subtitle = Label(header, "Subtitle", "", TextStyle.Heading, ColorToken.TextPrimary, 34);
-            subtitle.enableAutoSizing = true; subtitle.fontSizeMin = 20; subtitle.fontSizeMax = 34; subtitle.textWrappingMode = TextWrappingModes.NoWrap;
-            Place(subtitle.rectTransform, TC, TC, new Vector2(0, -176), new Vector2(1100, 44));
+            var header = Group(c, "Header"); var tabsGroup = Group(c, "Tabs");
+            var back = SkyHeader(header, "PROGRESS", out var title);
+            SkyCounter(header, "CoinCounter", "CoinsText", SpriteSlot.SkyIconCoin, 44, 280, new Vector2(-60, -170), out var coinsText);
+            SkyCounter(header, "GemsPill", "GemsText", SpriteSlot.SkyIconGem, 366, 210, new Vector2(-540, -170), out var gems);
+            SkyCounter(header, "ScrapCounter", "ScrapText", SpriteSlot.SkyIconScrap, 618, 210, new Vector2(-60, -310), out var scrap);
 
             var s = root.GetComponent<ProgressHubScreen>();
-            Port(subtitle.rectTransform, TC, TC, new Vector2(0, -196), 1.2f);
             for (int i = 0; i < 8; i++)
             {
-                var tb = ArtButton(tabsGroup, "Tab" + i, SpriteSlot.ButtonPlate, SpriteSlot.ButtonPlatePressed, SpriteSlot.ButtonPlate, "", 26,
-                    ColorToken.TextPrimary, TC, TC, new Vector2((i - 3.5f) * 224f, -214), new Vector2(214, 76), 0f, new Vector4(16, 14, 16, 12), manualSprite: true);
-                tb.label = Label(tb.rt, "Label", "", TextStyle.Button, ColorToken.TextPrimary, 26);
-                tb.label.enableAutoSizing = true; tb.label.fontSizeMin = 14; tb.label.fontSizeMax = 26; tb.label.textWrappingMode = TextWrappingModes.NoWrap;
-                Stretch(tb.label.rectTransform, 16, 14, 16, 12);
-                // Portrait: two rows of four big tabs.
-                Port(tb.rt, TC, TC, new Vector2((i % 4 - 1.5f) * 300f, -270f - (i / 4) * 110f), 1.3f);
+                var tb = SkyBtn(tabsGroup, "Tab" + i, SpriteSlot.SkyButtonCalm, "TAB", 34, ColorToken.TextPrimary, TC, TC, new Vector2((i - 3.5f) * 232f, -168), new Vector2(222, 96));
+                Port(tb.rt, TC, TC, new Vector2((i % 4 - 1.5f) * 460f, -390f - (i / 4) * 200f), 1.95f);      // portrait: two rows of four big tabs
                 string row = "tabs.Array.data[" + i + "]";
                 Ref(s, row + ".button", tb.button); Ref(s, row + ".image", tb.image); Ref(s, row + ".label", tb.label);
             }
 
+            var board = SkyShape(c, "Board", SpriteSlot.SkyPanel, TC, TC, new Vector2(0, -278), new Vector2(1840, 706));
+            var subtitle = SkyLabel(board.transform, "Subtitle", "", TextStyle.Heading, ColorToken.TextPrimary, 34, 20, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -24), new Vector2(1700, 44));
             const int Rows = 7;
             for (int i = 0; i < Rows; i++)
             {
-                var rr = Rect("Row" + i, board.transform);
-                Place(rr, C, C, new Vector2(0, 258 - i * 88), new Vector2(1600, 82));
-                var plate = Img(rr, "Plate", SpriteSlot.Pill, ColorToken.Background, 0.55f);
-                Stretch(plate.rectTransform);
-                var t = Label(rr, "Title", "", TextStyle.Button, ColorToken.TextPrimary, 34, TextAlignmentOptions.MidlineLeft);
-                t.enableAutoSizing = true; t.fontSizeMin = 18; t.fontSizeMax = 34; t.textWrappingMode = TextWrappingModes.NoWrap;
-                Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(560, 60));
-                var d = Label(rr, "Detail", "", TextStyle.Button, ColorToken.TextSecondary, 26, TextAlignmentOptions.MidlineLeft);
-                d.enableAutoSizing = true; d.fontSizeMin = 14; d.fontSizeMax = 26; d.textWrappingMode = TextWrappingModes.Normal;
-                Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(600, 0), new Vector2(720, 76));
-                var btn = ArtButton(rr, "ActionButton", SpriteSlot.ButtonArcade, SpriteSlot.ButtonArcadePressed, SpriteSlot.ButtonArcadeDisabled, "GO", 28,
-                    ColorToken.TextOnAccent, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-12, 0), new Vector2(230, 76), 0f, new Vector4(36, 14, 18, 12), manualSprite: true);
-                // Portrait: the board fills the screen height and the seven rows share it equally (anchor bands are fractions of the board height).
-                float band = 0.94f / Rows, top = 0.97f - i * band;
-                PortS(rr, new Vector2(0.5f, top - band + 0.012f), new Vector2(0.5f, top - 0.012f), C, Vector2.zero, new Vector2(1600f, 0f));
+                var rr = SkyShape(board.transform, "Row" + i, SpriteSlot.SkyRow, TC, TC, new Vector2(0, -(72 + i * 90)), new Vector2(1784, 84)).rectTransform;
+                var t = SkyLabel(rr, "Title", "", TextStyle.Button, ColorToken.TextPrimary, 38, 20, TextAlignmentOptions.MidlineLeft, L, L, new Vector2(36, 0), new Vector2(600, 60));
+                var d = SkyLabel(rr, "Detail", "", TextStyle.Button, ColorToken.TextSecondary, 30, 18, TextAlignmentOptions.MidlineLeft, L, L, new Vector2(660, 0), new Vector2(820, 76));
+                d.textWrappingMode = TextWrappingModes.Normal;
+                var btn = SkyBtn(rr, "ActionButton", SpriteSlot.SkyButtonCoral, "GO", 32, ColorToken.TextOnAccent, R, R, new Vector2(-10, 0), new Vector2(270, 74));
+                btn.image.raycastPadding = new Vector4(0, -8, 0, -8);       // rows are 90 apart: the tap area fills that height
+                // Portrait: the board fills the screen height and the seven rows share it equally.
+                float band = 0.91f / Rows, top = 0.945f - i * band;
+                PortS(rr, new Vector2(0.5f, top - band + 0.006f), new Vector2(0.5f, top - 0.006f), C, Vector2.zero, new Vector2(1784f, 0f));
+                Port(t.rectTransform, L, L, new Vector2(40, 52), 1.6f, new Vector2(760, 60));
+                Port(d.rectTransform, L, L, new Vector2(40, -58), 1.6f, new Vector2(760, 76));
+                Port(btn.rt, R, R, new Vector2(-10, 0), 1.8f);
                 string row = "rows.Array.data[" + i + "]";
                 Ref(s, row + ".root", rr.gameObject); Ref(s, row + ".title", t); Ref(s, row + ".detail", d);
                 Ref(s, row + ".button", btn.button); Ref(s, row + ".buttonLabel", btn.label); Ref(s, row + ".buttonImage", btn.image);
             }
 
-            var footer = Label(c, "Footer", "", TextStyle.Button, ColorToken.TextPrimary, 26);
-            footer.enableAutoSizing = true; footer.fontSizeMin = 14; footer.fontSizeMax = 26; footer.textWrappingMode = TextWrappingModes.NoWrap;
-            Place(footer.rectTransform, BC, BC, new Vector2(0, 34), new Vector2(1000, 44));
-            var prev = ArtButton(c, "PrevButton", SpriteSlot.ButtonPlate, SpriteSlot.ButtonPlatePressed, SpriteSlot.ButtonPlate, "< PREV", 28, ColorToken.TextPrimary,
-                BC, BC, new Vector2(-640, 14), new Vector2(230, 80), 0f, new Vector4(24, 20, 24, 18));
-            var next = ArtButton(c, "NextButton", SpriteSlot.ButtonPlate, SpriteSlot.ButtonPlatePressed, SpriteSlot.ButtonPlate, "NEXT >", 28, ColorToken.TextPrimary,
-                BC, BC, new Vector2(640, 14), new Vector2(230, 80), 0f, new Vector4(24, 20, 24, 18));
+            var footPill = SkyShape(c, "FooterPill", SpriteSlot.SkyPill, BC, BC, new Vector2(0, 18), new Vector2(1160, 62));
+            var footer = SkyText(footPill.transform, "Footer", "", TextStyle.Button, 28, 16, new Vector4(36, 18, 36, 13));
+            var prev = SkyBtn(c, "PrevButton", SpriteSlot.SkyButtonCream, "PREV", 36, ColorToken.TextPrimary, BC, BC, new Vector2(-760, 4), new Vector2(260, 88));
+            var next = SkyBtn(c, "NextButton", SpriteSlot.SkyButtonCream, "NEXT", 36, ColorToken.TextPrimary, BC, BC, new Vector2(760, 4), new Vector2(260, 88));
+            foreach (var b in new[] { prev, next }) b.image.raycastPadding = new Vector4(0, -4, 0, -4);
 
-            // Portrait: the board runs from under the tabs down to just above the pager; the pager sits directly under it, above the cheat chip.
-            PortS(board.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), TC, new Vector2(0, -500f), new Vector2(1780f, -(500f + 330f)));
-            Port(footer.rectTransform, BC, BC, new Vector2(0, 238), 1.2f);
-            Port(prev.rt, BC, BC, new Vector2(-380, 110), 1.3f);
-            Port(next.rt, BC, BC, new Vector2(380, 110), 1.3f);
+            PortS(board.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), TC, new Vector2(0, -800f), new Vector2(1872f, -(800f + 400f)));
+            Port(subtitle.rectTransform, TC, TC, new Vector2(0, -24), 1.6f, new Vector2(1100, 44));
+            Port(footPill.rectTransform, BC, BC, new Vector2(0, 270), 1.5f);
+            Port(prev.rt, BC, BC, new Vector2(-420, 70), 1.9f);
+            Port(next.rt, BC, BC, new Vector2(420, 70), 1.9f);
             PortraitDone(c);
 
             Ref(s, "coinsText", coinsText); Ref(s, "gemsText", gems); Ref(s, "scrapText", scrap); Ref(s, "titleText", title);

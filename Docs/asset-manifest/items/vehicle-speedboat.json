@@ -1,37 +1,50 @@
 {
-  "id": "vehicle-speedboat",
-  "category": "vehicle",
-  "name": "Speedboat",
-  "status": "forged",
-  "requirements": "Side-view pixel art facing right, about 30 to 70 px wide (our world: one art pixel is 1/16 unit). Prefer separate wheel sprites so a physics rig can be built, or a clean body plus wheel positions.",
-  "have": [],
-  "notes": "Forged: speedboat_body.png 50x21 (hull + cabin + windshield, facing right). Limits: Plain and a bit long and flat; the cabin is small; no driver; no wake sprite.",
-  "source": null,
-  "licence": "own work (derivative of CC0 Kenney Pixel Vehicle Pack)",
-  "licence_evidence": "Assets/Art/Vehicles/Forged/vehicle-speedboat/LICENCE_EVIDENCE.txt",
-  "download_dir": null,
-  "bytes": null,
-  "sha256": null,
-  "project_path": "Assets/Art/Vehicles/Forged/vehicle-speedboat/",
-  "quality": 3,
-  "history": [
-    {
-      "date": "2026-11-14",
-      "from": "todo",
-      "to": "not_found",
-      "note": "Searched OGA+itch.io several phrasings. No free CC0 side-view art found. Candidates rejected: top-down speed boats (Sami), kayak with paddler (Spring), Lichee10 top-down vehicles, OGA sled CC-BY"
-    },
-    {
-      "date": "2026-11-14",
-      "from": "not_found",
-      "to": "forged",
-      "note": "forged, quality 3"
-    },
-    {
-      "date": "2026-11-14",
-      "from": "not_found",
-      "to": "forged",
-      "note": "forged from Kenney palette/parts, see FORGE_NOTES"
-    }
-  ]
+ "id": "vehicle-speedboat",
+ "category": "vehicle",
+ "name": "Speedboat",
+ "status": "forged",
+ "requirements": "Side-view pixel art facing right, about 30 to 70 px wide (our world: one art pixel is 1/16 unit). Prefer separate wheel sprites so a physics rig can be built, or a clean body plus wheel positions.",
+ "have": [],
+ "notes": "Forged: speedboat_body.png 50x21 (hull + cabin + windshield, facing right). Limits: Plain and a bit long and flat; the cabin is small; no driver; no wake sprite.",
+ "source": null,
+ "licence": "own work (derivative of CC0 Kenney Pixel Vehicle Pack)",
+ "licence_evidence": "Assets/Art/Vehicles/Forged/vehicle-speedboat/LICENCE_EVIDENCE.txt",
+ "download_dir": null,
+ "bytes": null,
+ "sha256": null,
+ "project_path": "Assets/Art/Vehicles/Forged/vehicle-speedboat/",
+ "quality": 3,
+ "history": [
+  {
+   "date": "2026-11-14",
+   "from": "todo",
+   "to": "not_found",
+   "note": "Searched OGA+itch.io several phrasings. No free CC0 side-view art found. Candidates rejected: top-down speed boats (Sami), kayak with paddler (Spring), Lichee10 top-down vehicles, OGA sled CC-BY"
+  },
+  {
+   "date": "2026-11-14",
+   "from": "not_found",
+   "to": "forged",
+   "note": "forged, quality 3"
+  },
+  {
+   "date": "2026-11-14",
+   "from": "not_found",
+   "to": "forged",
+   "note": "forged from Kenney palette/parts, see FORGE_NOTES"
+  },
+  {
+   "date": "2026-12-25",
+   "from": "forged",
+   "to": "forged",
+   "note": "implementer, at the user's request: smooth art replaced by the arcade set cut from the user's ChatGPT sheet, with the shared animated driver (was none (pixel art)); NOT inspector-reviewed"
+  }
+ ],
+ "smooth_status": "ready",
+ "smooth_quality": 4,
+ "smooth_scale": 1,
+ "smooth_ppu": 300,
+ "smooth_project_path": "Assets/Art/Smooth/Vehicles5/",
+ "smooth_licence": "AI-generated (ChatGPT, user's account); user-approved exception",
+ "smooth_licence_evidence": "Assets/Art/Smooth/Vehicles5/LICENCE_EVIDENCE.txt"
 }

@@ -18,6 +18,11 @@ namespace RoadBuilderGame
         public const string UiFolder = "Assets/Art/Smooth/UI/";
         public const string BackgroundFolder = "Assets/Art/Smooth/Backgrounds/";
         public const string RoadFolder = "Assets/Art/Smooth/Roads/";
+        /// <summary>The redrawn catalogue vehicles (tools/art/vehicles4): 300 art pixels per world unit.</summary>
+        public const string Vehicles4Folder = "Assets/Art/Smooth/Vehicles4/";
+        public const float Vehicles4Ppu = 300f;
+        /// <summary>Arcade vehicles and the shared driver, cut from the user's ChatGPT sheets (tools/art/vehicles_gpt); same ppu as Vehicles4.</summary>
+        public const string Vehicles5Folder = "Assets/Art/Smooth/Vehicles5/";
 
         /// <summary>Road strips tile in X: they import with Repeat wrap and a Full Rect sprite mesh.</summary>
         public static bool IsRoadFolder(string assetPath)
@@ -36,12 +41,20 @@ namespace RoadBuilderGame
         /// <summary>Sprite atlas padding to author and set on SpriteAtlas assets (they are not changed by the importer rule).</summary>
         public const int AtlasPaddingPx = 4;
 
-        /// <summary>Vehicle art folders (Vehicles, and the catalogue restyle Vehicles2): ASTC 5x5; Vehicles2 and Vehicles3 files keep a per-file ppu of 16 x S.</summary>
+        /// <summary>Vehicle art folders (Vehicles, and the catalogue restyle Vehicles2): ASTC 5x5; Vehicles2 and Vehicles3 files keep a per-file ppu of 16 x S, Vehicles4 and Vehicles5 use Vehicles4Ppu.</summary>
         public static bool IsVehicleFolder(string assetPath)
         {
             string p = assetPath.Replace('\\', '/');
             return p.StartsWith(Root + "Vehicles/", System.StringComparison.Ordinal) || p.StartsWith(Root + "Vehicles2/", System.StringComparison.Ordinal)
-                   || p.StartsWith(Root + "Vehicles3/", System.StringComparison.Ordinal);
+                   || p.StartsWith(Root + "Vehicles3/", System.StringComparison.Ordinal) || p.StartsWith(Vehicles4Folder, System.StringComparison.Ordinal)
+                   || p.StartsWith(Vehicles5Folder, System.StringComparison.Ordinal);
+        }
+
+        /// <summary>Vehicles5 is detailed art drawn about 4 times smaller on a phone: it needs mipmaps to stay clean. Card previews are shown large and do not.</summary>
+        public static bool UsesMipmaps(string assetPath)
+        {
+            string p = assetPath.Replace('\\', '/');
+            return p.StartsWith(Vehicles5Folder, System.StringComparison.Ordinal) && !p.Contains("/previews/");
         }
 
         public static bool IsSmoothPath(string assetPath)
@@ -55,6 +68,7 @@ namespace RoadBuilderGame
             string p = assetPath.Replace('\\', '/');
             if (p.StartsWith(UiFolder, System.StringComparison.Ordinal)) return UiPpu;
             if (p.StartsWith(BackgroundFolder, System.StringComparison.Ordinal)) return BackgroundPpu;
+            if (p.StartsWith(Vehicles4Folder, System.StringComparison.Ordinal) || p.StartsWith(Vehicles5Folder, System.StringComparison.Ordinal)) return Vehicles4Ppu;
             return GameplayPpu;
         }
     }

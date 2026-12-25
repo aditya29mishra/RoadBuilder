@@ -49,21 +49,34 @@ MonoBehaviour:
       cy: 10.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 842af2e8a32d94b7fa7f5a0a33e78554, type: 3}
-    smoothBody: {fileID: 21300000, guid: 7491cbd8aaee448fcb819fa3ed26ceb9, type: 3}
+    smoothPreview: {fileID: 21300000, guid: d8fee559f0181410591ec289a7152a5b, type: 3}
+    smoothBody: {fileID: 21300000, guid: b500948c89d6f4a3ca897249d213f5c1, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 51c9f2caee1044ce4a68634bc87df214, type: 3}
-      cx: 65.7
-      cy: 90
-      r: 31.5
+    - sprite: {fileID: 21300000, guid: 7c6eca2bda3af4c28b0872e5db104339, type: 3}
+      cx: 156.2
+      cy: 289.47
+      r: 79
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 0bc8feb1360f6480b9f07242843daf53, type: 3}
-      cx: 219.6
-      cy: 90
-      r: 31.5
+    - sprite: {fileID: 21300000, guid: b1fffcc1761854b378850bb73f962c21, type: 3}
+      cx: 604.54
+      cy: 289.47
+      r: 79
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.55
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 360.93, y: 213.8}
+      grip: {x: 440.34, y: 123.68}
+      foot: {x: 0, y: 0}
+      torsoLength: 81.69
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: 0d6721a2098bf4909a80f7ac2b109395, type: 3}
+      backdropCenter: {x: 393.7, y: 96.76}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-dune-buggy
     kind: 0
@@ -101,21 +114,34 @@ MonoBehaviour:
       cy: 11.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: b6974965ac64a4600b971c491a422250, type: 3}
-    smoothBody: {fileID: 21300000, guid: 8200d0086443b48b7b0521c0635d1e89, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 8929b7d2476944f7d951295265ea8c5c, type: 3}
+    smoothBody: {fileID: 21300000, guid: 51735fcd3c51f418c9ea1dd6d38916e2, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: aafda938f4fb04795bdcdce672d0b8b7, type: 3}
-      cx: 54
-      cy: 94.5
-      r: 36
+    - sprite: {fileID: 21300000, guid: 9388b433ef6904ba59fdd446dfca1bd3, type: 3}
+      cx: 115.9
+      cy: 298.79
+      r: 88.21
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: ff75ad17869864d768252bc008b4b3de, type: 3}
-      cx: 177.3
-      cy: 94.5
-      r: 36
+    - sprite: {fileID: 21300000, guid: 74c846ec72f4248e5876bef168bfbc1e, type: 3}
+      cx: 538.46
+      cy: 298.79
+      r: 76.92
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.2
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 322.05, y: 238.79}
+      grip: {x: 388.72, y: 178.28}
+      foot: {x: 0, y: 0}
+      torsoLength: 78
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-golf-cart
     kind: 0
@@ -155,21 +181,34 @@ MonoBehaviour:
       cy: 14.5
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 0471069ab3fd140fbb04edf27979bbe6, type: 3}
-    smoothBody: {fileID: 21300000, guid: ca6d3c588d530408297e010df33eb256, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 4dae8b8a6f3264474bddef03d82fb2d4, type: 3}
+    smoothBody: {fileID: 21300000, guid: 655b9eac46bbc495c8a76150aec79dbb, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 3db2e671a4e8244a2a9561f3a4a90a23, type: 3}
-      cx: 66.6
-      cy: 124.2
-      r: 37.8
+    - sprite: {fileID: 21300000, guid: e04e5493bfb214c269631c6453095d1a, type: 3}
+      cx: 118.18
+      cy: 377.14
+      r: 73.86
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 13d77ae1ee31a4c3589f2ed44f90914c, type: 3}
-      cx: 223.2
-      cy: 124.2
-      r: 37.8
+    - sprite: {fileID: 21300000, guid: 36c28bbafa7214aa4ae8e527030ad86e, type: 3}
+      cx: 494.32
+      cy: 377.14
+      r: 73.86
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 262.5, y: 244.75}
+      grip: {x: 357.95, y: 188.5}
+      foot: {x: 369.89, y: 329.98}
+      torsoLength: 82
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-police-car
     kind: 0
@@ -207,21 +246,34 @@ MonoBehaviour:
       cy: 11.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 467ff0e000eaa4c0e98bfc09182e5262, type: 3}
-    smoothBody: {fileID: 21300000, guid: 7e4e50c1f9987494ab3b30b1c388c217, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 2fb1259b0d5a14cbfa27ae5c244f8911, type: 3}
+    smoothBody: {fileID: 21300000, guid: 9d947fea0de0a476eb7731eb018ae673, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: ca0c47cb2a96047489e1e5ceed7140b7, type: 3}
-      cx: 72.9
-      cy: 97.2
-      r: 33.3
+    - sprite: {fileID: 21300000, guid: 22c3bcf001a2246aca5ccf805571e46d, type: 3}
+      cx: 171.94
+      cy: 323.44
+      r: 86.56
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: cc745df972a5145efbb1660a300561f3, type: 3}
-      cx: 247.5
-      cy: 97.2
-      r: 33.3
+    - sprite: {fileID: 21300000, guid: fa7a10d9162994522940d89d493afa95, type: 3}
+      cx: 641.57
+      cy: 323.44
+      r: 86.56
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.7
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 410.95, y: 232.81}
+      grip: {x: 469.4, y: 171.49}
+      foot: {x: 0, y: 0}
+      torsoLength: 55.51
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: fca2f72e74c2348db9198c594f3f3302, type: 3}
+      backdropCenter: {x: 432.49, y: 152.96}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-race-car
     kind: 0
@@ -259,21 +311,34 @@ MonoBehaviour:
       cy: 6.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 773939132990b4c9d9c3375df64054e0, type: 3}
-    smoothBody: {fileID: 21300000, guid: b5f9a01775f394fadbbd145e83b8eb5c, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 97efc8e808d854bfbb74e796e8a70bc8, type: 3}
+    smoothBody: {fileID: 21300000, guid: 13765ff493f414416872f1f57f746779, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 3a4d4755cf9a94e188da479dc4c78927, type: 3}
-      cx: 67.5
-      cy: 56.7
-      r: 33.3
+    - sprite: {fileID: 21300000, guid: 98f7056a839144078b392c3580236699, type: 3}
+      cx: 174.89
+      cy: 192.31
+      r: 89.69
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 747ff27e2506348c4891a0cf29a94972, type: 3}
-      cx: 247.5
-      cy: 60.3
-      r: 29.7
+    - sprite: {fileID: 21300000, guid: 7a7e219aec0f4494db66efddc1d6f50a, type: 3}
+      cx: 606.52
+      cy: 193.43
+      r: 84.08
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.7
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 418.17, y: 155.31}
+      grip: {x: 477.59, y: 91.97}
+      foot: {x: 0, y: 0}
+      torsoLength: 74
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-sports-car
     kind: 0
@@ -311,21 +376,34 @@ MonoBehaviour:
       cy: 10
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: b67b2ced7ff814a46932b981ece8360e, type: 3}
-    smoothBody: {fileID: 21300000, guid: 83888b9598ca1418d8c28578890bda39, type: 3}
+    smoothPreview: {fileID: 21300000, guid: bb254dcf9d94c4fde8dd63b80c66a0fb, type: 3}
+    smoothBody: {fileID: 21300000, guid: 6611320a935ff432bacf4c98e488cc16, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 482d810d8ae244982b627250e23812e2, type: 3}
-      cx: 72.9
-      cy: 89.1
-      r: 32.4
+    - sprite: {fileID: 21300000, guid: 01622c118d96442ccacf163042408d76, type: 3}
+      cx: 175.56
+      cy: 195.84
+      r: 80.05
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 59d71d82fd13648b4aeecea4d9b807f2, type: 3}
-      cx: 247.5
-      cy: 89.1
-      r: 32.4
+    - sprite: {fileID: 21300000, guid: 51785123ca4424e96b9ae2e565a8af1d, type: 3}
+      cx: 617.23
+      cy: 196.95
+      r: 80.05
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.65
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 437.18, y: 157.44}
+      grip: {x: 501.8, y: 98.54}
+      foot: {x: 0, y: 0}
+      torsoLength: 53.33
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: 37f3c52ee5f9a414fb29ff8c13c4fcaf, type: 3}
+      backdropCenter: {x: 460.99, y: 80.73}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-taxi
     kind: 0
@@ -363,21 +441,34 @@ MonoBehaviour:
       cy: 12
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: b5d657f32af094d43910ddb0aa1d3f00, type: 3}
-    smoothBody: {fileID: 21300000, guid: 83dc8084d4fb044e4a03f18cf4b61128, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 5038000b1b9fe4245afb684cd5af5f39, type: 3}
+    smoothBody: {fileID: 21300000, guid: 568fc70ee1a864a0e8e5b8902bfc78be, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 60d8493b7ca8f4855be8f9c282dfbd6f, type: 3}
-      cx: 72.9
-      cy: 105.3
-      r: 34.2
+    - sprite: {fileID: 21300000, guid: ee806472936b24f19b2bad08918834eb, type: 3}
+      cx: 184.36
+      cy: 366.55
+      r: 84.45
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: d3096293afbd441e7980dc1813e3e7f4, type: 3}
-      cx: 247.5
-      cy: 105.3
-      r: 34.2
+    - sprite: {fileID: 21300000, guid: 9a091b6a2b25a465a86d8aaa226de950, type: 3}
+      cx: 632.78
+      cy: 366.55
+      r: 84.45
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.7
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 408.88, y: 287.67}
+      grip: {x: 483.91, y: 203.24}
+      foot: {x: 0, y: 0}
+      torsoLength: 76.43
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: 13d942687c3b14fcea9a066edfd186c6, type: 3}
+      backdropCenter: {x: 436.52, y: 177.73}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-tuk-tuk
     kind: 0
@@ -417,21 +508,34 @@ MonoBehaviour:
       cy: 14.5
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 2bfe7c882aa1c476fb4b5ed48363783c, type: 3}
-    smoothBody: {fileID: 21300000, guid: f4934b603c7b644549284ad59962252c, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 6471b761800e34a52821275546f5a681, type: 3}
+    smoothBody: {fileID: 21300000, guid: 8a60aee0e7d6847a8b6e9e47192e587b, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 375f603386a25480c80b7cf4bf041ad2, type: 3}
-      cx: 67.5
-      cy: 126
-      r: 36
+    - sprite: {fileID: 21300000, guid: 7840f359d208d42fbb550f021d1405d2, type: 3}
+      cx: 135.21
+      cy: 425.21
+      r: 74.79
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: dfbc10e713e624194bf25ac5b92eb95e, type: 3}
-      cx: 238.5
-      cy: 126
-      r: 36
+    - sprite: {fileID: 21300000, guid: 50216d7bd41de46d59f8d184c788b21a, type: 3}
+      cx: 553.42
+      cy: 425.21
+      r: 74.79
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.1
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 366.15, y: 295.98}
+      grip: {x: 429.57, y: 233.76}
+      foot: {x: 442.14, y: 381.54}
+      torsoLength: 80
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-bus
     kind: 0
@@ -469,21 +573,34 @@ MonoBehaviour:
       cy: 18
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: f8da013040071411ebb6b8ec9816630a, type: 3}
-    smoothBody: {fileID: 21300000, guid: 4988cc8f54da74ebea827656ca34d584, type: 3}
+    smoothPreview: {fileID: 21300000, guid: f227cf91f579d42b691f12d3f065aeb5, type: 3}
+    smoothBody: {fileID: 21300000, guid: 1e8772b31a8184f698f8f6d618bfeb50, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 5f249bd12e7e24f14ba85c746769f723, type: 3}
-      cx: 88
-      cy: 136
-      r: 36
+    - sprite: {fileID: 21300000, guid: 96c9c9563c8004e16a8cbc706268c737, type: 3}
+      cx: 149.59
+      cy: 368.36
+      r: 72.64
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 8ea4fe1f6b9f64768832f576b2a16183, type: 3}
-      cx: 288
-      cy: 136
-      r: 36
+    - sprite: {fileID: 21300000, guid: 233ff5cf91cea4686a49a705057b3d13, type: 3}
+      cx: 709.17
+      cy: 368.36
+      r: 72.64
       visualScale: 0
-    smoothScale: 8
+    smoothScale: 1
+    smoothWidthUnits: 3
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 703.77, y: 290.4}
+      grip: {x: 758.51, y: 203.01}
+      foot: {x: 0, y: 0}
+      torsoLength: 79.12
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: aaa43ef29a3144140b1c596700e1f248, type: 3}
+      backdropCenter: {x: 723.94, y: 176.6}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 1
   - id: vehicle-camper
     kind: 0
@@ -521,21 +638,34 @@ MonoBehaviour:
       cy: 16.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 2b02cd4fde8474e63b85a7cf3a4ac7b4, type: 3}
-    smoothBody: {fileID: 21300000, guid: 67f6467fd7f8d4ee798195a52f005fb5, type: 3}
+    smoothPreview: {fileID: 21300000, guid: b2ed5d3f37ea3491c883ae5963745f75, type: 3}
+    smoothBody: {fileID: 21300000, guid: 53b02dd8f8c414264be86704e410ffac, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: bb6dd0fd64a2349639fd6a7af57432a9, type: 3}
-      cx: 75.6
-      cy: 139.5
-      r: 36
+    - sprite: {fileID: 21300000, guid: 7135be635bb47470db59169ad25beb47, type: 3}
+      cx: 173.46
+      cy: 436.68
+      r: 83.32
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 17f70fdb9e45e485b9b928b6e1074a50, type: 3}
-      cx: 254.7
-      cy: 139.5
-      r: 36
+    - sprite: {fileID: 21300000, guid: 437e6227b935f4f398f016c3c4b5d2ef, type: 3}
+      cx: 659.02
+      cy: 436.68
+      r: 83.32
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.8
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 609.74, y: 347.81}
+      grip: {x: 673.07, y: 258.46}
+      foot: {x: 0, y: 0}
+      torsoLength: 80.89
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: f3d0f1d1d8145466588141acd88a6a75, type: 3}
+      backdropCenter: {x: 631.02, y: 231.46}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 1
   - id: vehicle-fire-truck
     kind: 0
@@ -573,21 +703,34 @@ MonoBehaviour:
       cy: 18
       r: 3.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 89b30ded5f60c4b34aa0dd616e6f3cd3, type: 3}
-    smoothBody: {fileID: 21300000, guid: d470559d923d24de283315d4d5c66915, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 7a3fd94454d3942ac93aadb29e230415, type: 3}
+    smoothBody: {fileID: 21300000, guid: f21336c7bd9e044aab62c6282212af34, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 77637e1b6dff7428cb98364f8664aaaa, type: 3}
-      cx: 84
-      cy: 136
-      r: 36
+    - sprite: {fileID: 21300000, guid: d6145a0bd0a6b49d8ad2b3974481df60, type: 3}
+      cx: 177.84
+      cy: 435.08
+      r: 88.92
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 1b7ac1df10a634c0e9a9242ba01dc935, type: 3}
-      cx: 280
-      cy: 136
-      r: 36
+    - sprite: {fileID: 21300000, guid: 2c0733bbacc2d4512ac9dd1210bfa701, type: 3}
+      cx: 686.45
+      cy: 435.08
+      r: 88.92
       visualScale: 0
-    smoothScale: 8
+    smoothScale: 1
+    smoothWidthUnits: 3
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 640.94, y: 346.23}
+      grip: {x: 705.96, y: 254.35}
+      foot: {x: 0, y: 0}
+      torsoLength: 83.18
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: c97f8aa18277b4428ba76ce1475bbeb7, type: 3}
+      backdropCenter: {x: 664.9, y: 226.58}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 1
   - id: vehicle-monster-truck
     kind: 0
@@ -627,21 +770,34 @@ MonoBehaviour:
       cy: 21
       r: 7.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 43c24c5c1f21f42cbb587ca1e33a991e, type: 3}
-    smoothBody: {fileID: 21300000, guid: 755ffe78950d54a96aae216ecdc48f7e, type: 3}
+    smoothPreview: {fileID: 21300000, guid: fe129c2d350d24772ae12e6a0fd31ee4, type: 3}
+    smoothBody: {fileID: 21300000, guid: 7c13bebb1a33640e8a08147b582f8f60, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 6219d630aa76a48f5a56e2693e5b59d3, type: 3}
-      cx: 77.4
-      cy: 189
-      r: 67.5
+    - sprite: {fileID: 21300000, guid: 930bfb3b69c844cb7a4d4cff92648f11, type: 3}
+      cx: 177.63
+      cy: 469.96
+      r: 167.04
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 949f30c69c9af49afb1a381092c733ad, type: 3}
-      cx: 279
-      cy: 189
-      r: 67.5
+    - sprite: {fileID: 21300000, guid: 3ad5d49000fcb41a390b33d7194d8b59, type: 3}
+      cx: 688.52
+      cy: 469.96
+      r: 167.04
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.86
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 504.6, y: 269.65}
+      grip: {x: 573.65, y: 181.95}
+      foot: {x: 0, y: 0}
+      torsoLength: 79.4
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: 88033681abd714a4190f1b9152e866b0, type: 3}
+      backdropCenter: {x: 530.04, y: 155.44}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-pickup
     kind: 0
@@ -684,21 +840,34 @@ MonoBehaviour:
       cy: 21.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: b1889d228215149d38ae02dd2a846647, type: 3}
-    smoothBody: {fileID: 21300000, guid: 4dd6a261322d44cb9bbe626b7ed293a2, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 160df78a3bff9448f85b27d7778a8438, type: 3}
+    smoothBody: {fileID: 21300000, guid: 3e5e0a1002c7a442abb0f487e9a94b0f, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 6eeaa02616bb3435e9dd56d052258301, type: 3}
-      cx: 79.2
-      cy: 182.7
-      r: 37.8
+    - sprite: {fileID: 21300000, guid: 5db29c199fff646afae9fbf311ee58ea, type: 3}
+      cx: 183.09
+      cy: 343.34
+      r: 94.66
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 33fbe5d1afb134911a200186379e13be, type: 3}
-      cx: 282.6
-      cy: 182.7
-      r: 37.8
+    - sprite: {fileID: 21300000, guid: 7739b4ceab8644da1b81f5b36c737a5d, type: 3}
+      cx: 663.24
+      cy: 343.34
+      r: 94.66
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.9
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 456.44, y: 254.98}
+      grip: {x: 514.89, y: 170.04}
+      foot: {x: 0, y: 0}
+      torsoLength: 76.9
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: c6fbb4c1029dc4cb598fd6ab3efde876, type: 3}
+      backdropCenter: {x: 477.97, y: 144.37}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-semi-truck
     kind: 0
@@ -736,26 +905,39 @@ MonoBehaviour:
       cy: 21.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: b8be83bc9913b4e82acecd45bdf2a6f7, type: 3}
-    smoothBody: {fileID: 21300000, guid: 684153512f3a2465bb38a5276d9e689c, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 9d54651d280fc4250979b594314a76c8, type: 3}
+    smoothBody: {fileID: 21300000, guid: 1af2f58bad63d4061876367e01426a63, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: bd729adf232c64102b44684147c3e020, type: 3}
-      cx: 56
-      cy: 165.6
-      r: 30.4
+    - sprite: {fileID: 21300000, guid: edf109ca327624198862b44119f71a11, type: 3}
+      cx: 106.36
+      cy: 372.69
+      r: 65.31
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 73f0a7a6eedc247e8a67916a3c17cce0, type: 3}
-      cx: 112
-      cy: 165.6
-      r: 30.4
+    - sprite: {fileID: 21300000, guid: 503a68c962a674926ad6b34fcf1becc4, type: 3}
+      cx: 264.34
+      cy: 372.69
+      r: 65.31
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: dd3219a6e27c467db93b93822cbb2b93, type: 3}
-      cx: 328
-      cy: 165.6
-      r: 30.4
+    - sprite: {fileID: 21300000, guid: 7d505fc22faba4dbcae2a69831f98284, type: 3}
+      cx: 753.21
+      cy: 372.69
+      r: 65.31
       visualScale: 0
-    smoothScale: 8
+    smoothScale: 1
+    smoothWidthUnits: 3
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 602.99, y: 258.19}
+      grip: {x: 642.7, y: 194.71}
+      foot: {x: 0, y: 0}
+      torsoLength: 57.47
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: a47327d999b5440a9883a7a5c01afa24, type: 3}
+      backdropCenter: {x: 616.69, y: 175.53}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 1
   - id: vehicle-tank
     kind: 0
@@ -785,11 +967,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: 11a72a16cb09540bc8151b9cfc0799b5, type: 3}
-    smoothBody: {fileID: 21300000, guid: fd17dd7b0ca38456ca11ba1442639642, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 5a0be6aa059f74912aaf38dbfa11d65b, type: 3}
+    smoothBody: {fileID: 21300000, guid: 82545f92f70544a96980b3d3c1b8b4ca, type: 3}
     smoothWheels: []
-    smoothScale: 9
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.8
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 380.43, y: 168.39}
+      grip: {x: 443.15, y: 134.98}
+      foot: {x: 0, y: 0}
+      torsoLength: 84
+      armScale: 1.1
+      backdrop: {fileID: 21300000, guid: 16ac797700a5a434a93409c00b89922a, type: 3}
+      backdropCenter: {x: 391.57, y: 128.83}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-tractor
     kind: 0
@@ -827,21 +1022,34 @@ MonoBehaviour:
       cy: 15.5
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: afe06118f111e4d05bebb0979da68cae, type: 3}
-    smoothBody: {fileID: 21300000, guid: 82fe3411d2f05453a8e545c252fb0455, type: 3}
+    smoothPreview: {fileID: 21300000, guid: e7f3d58c724a44a8a9d0cf882e53b497, type: 3}
+    smoothBody: {fileID: 21300000, guid: bc8f8741a00f54a7eb8ef4cd9b51da0d, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 35cbe4ab133494fe38303dc70902e3ff, type: 3}
-      cx: 55.8
-      cy: 124.2
-      r: 46.8
+    - sprite: {fileID: 21300000, guid: 0c5103ee4c8744f2d91acb753620cd08, type: 3}
+      cx: 190.55
+      cy: 368.93
+      r: 143.07
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 4faa5a9f942a043549cd8a8e378fca34, type: 3}
-      cx: 180
-      cy: 142.2
-      r: 28.8
+    - sprite: {fileID: 21300000, guid: 0f7919ac8166e4f269fe155205f6f749, type: 3}
+      cx: 563.19
+      cy: 383.23
+      r: 92.35
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 2.3
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 278.34, y: 234.31}
+      grip: {x: 359.63, y: 186.84}
+      foot: {x: 369.39, y: 331.86}
+      torsoLength: 80
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 1
   - id: vehicle-bicycle
     kind: 0
@@ -880,21 +1088,34 @@ MonoBehaviour:
       cy: 11.5
       r: 7.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: a15b1f050f45d49638123d9109ab0554, type: 3}
-    smoothBody: {fileID: 21300000, guid: 2e8189e6923974c4e89af45e0316f9e6, type: 3}
+    smoothPreview: {fileID: 21300000, guid: e1e19bfac54874e20b38494f3dfa6c41, type: 3}
+    smoothBody: {fileID: 21300000, guid: 5dcbcac2f65474c02833bce9a1805d6b, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 6e76f329b57e84834821997881b93368, type: 3}
-      cx: 76.5
-      cy: 103.5
-      r: 67.5
+    - sprite: {fileID: 21300000, guid: 7c41daabe28884314944d689b6d30dd3, type: 3}
+      cx: 85.22
+      cy: 408.1
+      r: 83.9
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 9fafc2c1dbc4b45d0b645830c8d68141, type: 3}
-      cx: 265.5
-      cy: 103.5
-      r: 67.5
+    - sprite: {fileID: 21300000, guid: 0610e92eb450b47c0b115f6bdd738e8c, type: 3}
+      cx: 424.78
+      cy: 406.34
+      r: 83.9
       visualScale: 0
-    smoothScale: 9
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 1.7
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 180.6, y: 223.97}
+      grip: {x: 297.17, y: 192.62}
+      foot: {x: 268.91, y: 396.18}
+      torsoLength: 108
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 189.43, y: 400.6}
     centerMassOnWheels: 0
   - id: vehicle-motorcycle
     kind: 0
@@ -932,21 +1153,34 @@ MonoBehaviour:
       cy: 31.5
       r: 12
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: d5d4922968c6f4563a37d4c99ae7d4d7, type: 3}
-    smoothBody: {fileID: 21300000, guid: 9ca8282a601c14bb19704b6d43b0bfac, type: 3}
+    smoothPreview: {fileID: 21300000, guid: c2dd876e557b242908b8a2556286501d, type: 3}
+    smoothBody: {fileID: 21300000, guid: 455ba7bc2415a4b35a23d6885d23ddbe, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 30f6c6914978042efb13014b328a6ab0, type: 3}
-      cx: 62.5
-      cy: 162.5
-      r: 55
+    - sprite: {fileID: 21300000, guid: d1feef41932784a6cb6b0842cfd83c39, type: 3}
+      cx: 91.48
+      cy: 425.98
+      r: 90.02
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: f8f5686c31461437280812927da41e0c, type: 3}
-      cx: 337.5
-      cy: 157.5
-      r: 60
+    - sprite: {fileID: 21300000, guid: a29d895a4761d4ab5b18d8ce2cc2d6ac, type: 3}
+      cx: 508.52
+      cy: 424.03
+      r: 90.02
       visualScale: 0
-    smoothScale: 5
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 240.88, y: 260.53}
+      grip: {x: 327.98, y: 193.86}
+      foot: {x: 249.15, y: 419.65}
+      torsoLength: 88
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-quad-atv
     kind: 0
@@ -985,21 +1219,34 @@ MonoBehaviour:
       cy: 19
       r: 6.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 96bde13217df3401a900db7d67840b72, type: 3}
-    smoothBody: {fileID: 21300000, guid: 31feb9bb7f11e4d8c8112941f405f9ba, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 9e00f1e157e2e4c0b83ce717f1ae076b, type: 3}
+    smoothBody: {fileID: 21300000, guid: 08d4dc37c49d84409b320e8e43980401, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 47a663b3aa09c4fc5905cd34d9410c72, type: 3}
-      cx: 88
-      cy: 152
-      r: 52
+    - sprite: {fileID: 21300000, guid: fa3093a43fd5b41398da4c31a02c33c2, type: 3}
+      cx: 119.61
+      cy: 436.8
+      r: 86.2
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 263531ae5707646b3b7cddcff1aa8421, type: 3}
-      cx: 296
-      cy: 152
-      r: 52
+    - sprite: {fileID: 21300000, guid: dda698228412947dfbeb680b24f44ca6, type: 3}
+      cx: 498.29
+      cy: 436.8
+      r: 86.2
       visualScale: 0
-    smoothScale: 8
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.1
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 254.23, y: 308.48}
+      grip: {x: 372.38, y: 227.61}
+      foot: {x: 283.77, y: 430.51}
+      torsoLength: 94
+      armScale: 1.2
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-scooter
     kind: 0
@@ -1037,21 +1284,34 @@ MonoBehaviour:
       cy: 8
       r: 2.5
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: fdc11ea6e7705446295692fbef05c54b, type: 3}
-    smoothBody: {fileID: 21300000, guid: 14cfa967aae2142bc83d75f3e498a9a8, type: 3}
+    smoothPreview: {fileID: 21300000, guid: d74f0ce73295e4a9c8a59a313152913b, type: 3}
+    smoothBody: {fileID: 21300000, guid: 6fd75098ffdd34fb18adac2a2fa685cf, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: 8b2c07047c8454bf49696bbe7819f6b7, type: 3}
-      cx: 40.7
-      cy: 86.9
-      r: 28.6
+    - sprite: {fileID: 21300000, guid: 468e6856e51ca4e28b716c7c2656004c, type: 3}
+      cx: 121.91
+      cy: 415.51
+      r: 67.03
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: 83e59a79cb70e4f74b33093567c20b08, type: 3}
-      cx: 151.8
-      cy: 86.9
-      r: 28.6
+    - sprite: {fileID: 21300000, guid: 955b1cb84a0cf4215a0e18644c24658e, type: 3}
+      cx: 441.51
+      cy: 416.97
+      r: 67.03
       visualScale: 0
-    smoothScale: 11
+    smoothScale: 1
+    smoothWidthUnits: 1.7
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 216.63, y: 256.69}
+      grip: {x: 314.74, y: 189.66}
+      foot: {x: 289.49, y: 379.57}
+      torsoLength: 98
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-skateboard
     kind: 0
@@ -1081,11 +1341,34 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: bf6919cbf6d2c4abbad224f7d9b0ebd5, type: 3}
-    smoothBody: {fileID: 21300000, guid: 22e6bd06a536649d198b44c651f57b9d, type: 3}
-    smoothWheels: []
-    smoothScale: 9
-    smoothV4: 0
+    smoothPreview: {fileID: 21300000, guid: 2d534d7315b20426bbf949595d4d85d9, type: 3}
+    smoothBody: {fileID: 21300000, guid: 4997eefa544e14b9890b87fb02a4cfae, type: 3}
+    smoothWheels:
+    - sprite: {fileID: 21300000, guid: 6700ab5897bb84c109e6ed4ec50fb3e1, type: 3}
+      cx: 162.03
+      cy: 449.32
+      r: 37.68
+      visualScale: 0
+    - sprite: {fileID: 21300000, guid: eab3b2710303d4ac2be27fcc54571ce7, type: 3}
+      cx: 503.5
+      cy: 449.32
+      r: 37.68
+      visualScale: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.22
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 333.94, y: 264.69}
+      grip: {x: 446.98, y: 205.81}
+      foot: {x: 385.75, y: 369.72}
+      torsoLength: 96
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 308.04, y: 357.47}
     centerMassOnWheels: 0
   - id: vehicle-hovercraft
     kind: 0
@@ -1115,11 +1398,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
-    smoothBody: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 366453ac1a7db41c8968ad43de14e383, type: 3}
+    smoothBody: {fileID: 21300000, guid: 8a02a405efe9a42bba394d13d68dde10, type: 3}
     smoothWheels: []
     smoothScale: 1
-    smoothV4: 0
+    smoothWidthUnits: 2.4
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 408.03, y: 263.52}
+      grip: {x: 499.04, y: 166.32}
+      foot: {x: 0, y: 0}
+      torsoLength: 88
+      armScale: 1.2
+      backdrop: {fileID: 21300000, guid: 6ac43baba05204a058f73b4867dcf8a8, type: 3}
+      backdropCenter: {x: 441.56, y: 134.38}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-jet-ski
     kind: 0
@@ -1149,11 +1445,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
-    smoothBody: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 2027b70df8f7e4918b5868df5b37ac7e, type: 3}
+    smoothBody: {fileID: 21300000, guid: 23d1e631c5d7342cf92e5657ecf74714, type: 3}
     smoothWheels: []
     smoothScale: 1
-    smoothV4: 0
+    smoothWidthUnits: 2.4
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 274.31, y: 256.99}
+      grip: {x: 364.43, y: 157.51}
+      foot: {x: 312.23, y: 338.25}
+      torsoLength: 90
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-speedboat
     kind: 0
@@ -1183,11 +1492,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
-    smoothBody: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 0bf8d791a6302477ab67f333ba823d4a, type: 3}
+    smoothBody: {fileID: 21300000, guid: 40ff8a299110b49a5b79d7728f8f3c04, type: 3}
     smoothWheels: []
     smoothScale: 1
-    smoothV4: 0
+    smoothWidthUnits: 2.4
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 279.46, y: 160.52}
+      grip: {x: 361.94, y: 97.44}
+      foot: {x: 0, y: 0}
+      torsoLength: 80
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-sled
     kind: 0
@@ -1215,11 +1537,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: f188cedefb67c42dab3bd5584b0a29f2, type: 3}
-    smoothBody: {fileID: 21300000, guid: 5f926648128314d0592a7e992fe72e6d, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 0f17a11151e21459c902a42eb600d0d8, type: 3}
+    smoothBody: {fileID: 21300000, guid: 50fea69b3d2ec4fc893e021ead003b1a, type: 3}
     smoothWheels: []
-    smoothScale: 9
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.1
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 221.55, y: 380}
+      grip: {x: 304.91, y: 308.92}
+      foot: {x: 366.33, y: 410.71}
+      torsoLength: 86
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-snowboard
     kind: 0
@@ -1248,11 +1583,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: 6cc1b59b809964498b67d72b186aa3a1, type: 3}
-    smoothBody: {fileID: 21300000, guid: fb0b78007fa904b5a991011308a64610, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 74db55f6e001f4a2fab60213f9e163ce, type: 3}
+    smoothBody: {fileID: 21300000, guid: bbf0a548f762647738ee5db6a4b48b07, type: 3}
     smoothWheels: []
-    smoothScale: 9
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 260.38, y: 313.31}
+      grip: {x: 381.56, y: 254.27}
+      foot: {x: 393.99, y: 446.92}
+      torsoLength: 96
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 157.85, y: 446.92}
     centerMassOnWheels: 0
   - id: vehicle-snowmobile
     kind: 0
@@ -1281,11 +1629,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: 1e003c7e6d3b7480f96ac228f30d8061, type: 3}
-    smoothBody: {fileID: 21300000, guid: c45b2a6929936461080981920d370c40, type: 3}
+    smoothPreview: {fileID: 21300000, guid: c3db0cd0c90a54714a0d30a67991d087, type: 3}
+    smoothBody: {fileID: 21300000, guid: da295f36e293045b5a1673fc6ac1ca7d, type: 3}
     smoothWheels: []
-    smoothScale: 7
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.7
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 277.4, y: 272.21}
+      grip: {x: 365.05, y: 199.53}
+      foot: {x: 378.92, y: 383.17}
+      torsoLength: 92
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-toboggan
     kind: 0
@@ -1314,11 +1675,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: 0331d81e4e6ea47da926a7dc1ac8978c, type: 3}
-    smoothBody: {fileID: 21300000, guid: ed03c118b9a2141f9a0a52ad7ff24880, type: 3}
+    smoothPreview: {fileID: 21300000, guid: a9149349975ab4b70a12bbab331a5136, type: 3}
+    smoothBody: {fileID: 21300000, guid: 18572c26048664ef19ccfefaae0c26dc, type: 3}
     smoothWheels: []
-    smoothScale: 8
-    smoothV4: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.4
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 311.14, y: 255.54}
+      grip: {x: 414, y: 214.4}
+      foot: {x: 527.14, y: 283.83}
+      torsoLength: 88
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-handcar
     kind: 0
@@ -1348,11 +1722,34 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: d5179f11b3c614f88a606e0e9fa015af, type: 3}
-    smoothBody: {fileID: 21300000, guid: 226837573ba93453690fa20a487d779c, type: 3}
-    smoothWheels: []
-    smoothScale: 9
-    smoothV4: 0
+    smoothPreview: {fileID: 21300000, guid: b14197c86bf944a7c9e4a3314784a640, type: 3}
+    smoothBody: {fileID: 21300000, guid: dd24aec1d5bb648ef90fcfd2033cb62d, type: 3}
+    smoothWheels:
+    - sprite: {fileID: 21300000, guid: a3d741390c0944c9eab8469081c2417d, type: 3}
+      cx: 148.03
+      cy: 446.8
+      r: 69.2
+      visualScale: 0
+    - sprite: {fileID: 21300000, guid: 58e92bd11cef2455193ba0132d5a9a14, type: 3}
+      cx: 469.37
+      cy: 446.8
+      r: 69.2
+      visualScale: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.05
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 79.43, y: 219.93}
+      grip: {x: 157.66, y: 132.68}
+      foot: {x: 130.58, y: 322.23}
+      torsoLength: 84
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 88.46, y: 322.23}
     centerMassOnWheels: 0
   - id: vehicle-moon-rover
     kind: 0
@@ -1381,11 +1778,34 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 21300000, guid: 6af2aa77f3f5d4e538d87e9937386de8, type: 3}
-    smoothBody: {fileID: 21300000, guid: 2cf060547051f406fad5a5e7686426c9, type: 3}
-    smoothWheels: []
-    smoothScale: 8
-    smoothV4: 0
+    smoothPreview: {fileID: 21300000, guid: 8809772c4cdde4aca8ab9c26058f174f, type: 3}
+    smoothBody: {fileID: 21300000, guid: 93e757e36178d4367ac36dbb3781a953, type: 3}
+    smoothWheels:
+    - sprite: {fileID: 21300000, guid: 554729ae9324e4938943c5aff82e1fae, type: 3}
+      cx: 156.59
+      cy: 478.05
+      r: 99.95
+      visualScale: 0
+    - sprite: {fileID: 21300000, guid: d54c2d19af2d64c9baf71c6f5658aefe, type: 3}
+      cx: 589.05
+      cy: 478.05
+      r: 99.95
+      visualScale: 0
+    smoothScale: 1
+    smoothWidthUnits: 2.35
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 0
+      hip: {x: 330.51, y: 356.1}
+      grip: {x: 435.13, y: 330.12}
+      foot: {x: 506.43, y: 409.41}
+      torsoLength: 84
+      armScale: 1.2
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 1
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-rocket-sled
     kind: 0
@@ -1414,11 +1834,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
-    smoothBody: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: eefe870e566434a5d9ddd0c1f78e36da, type: 3}
+    smoothBody: {fileID: 21300000, guid: 00942865114674de6a80f20a129db8d0, type: 3}
     smoothWheels: []
     smoothScale: 1
-    smoothV4: 0
+    smoothWidthUnits: 2.4
+    smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 401.15, y: 166.71}
+      grip: {x: 499.71, y: 95.25}
+      foot: {x: 0, y: 0}
+      torsoLength: 80
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: vehicle-shopping-cart
     kind: 0
@@ -1458,21 +1891,34 @@ MonoBehaviour:
       cy: 12
       r: 3
       visualScale: 0
-    smoothPreview: {fileID: 21300000, guid: 07d19e1c25e7243ec8af7cf11215e8a7, type: 3}
-    smoothBody: {fileID: 21300000, guid: 47e2e46730dd84c899cb1950796462f7, type: 3}
+    smoothPreview: {fileID: 21300000, guid: 424ca598bf095494abb03d282485c3a8, type: 3}
+    smoothBody: {fileID: 21300000, guid: 2eaba9da89f344d198f9745c43091fce, type: 3}
     smoothWheels:
-    - sprite: {fileID: 21300000, guid: be4b0507985bb4be59d1cdeae541eeb1, type: 3}
-      cx: 67.5
-      cy: 117
-      r: 27
+    - sprite: {fileID: 21300000, guid: 763fef33075944ae8b816a6de036e72e, type: 3}
+      cx: 122.26
+      cy: 460.81
+      r: 46.19
       visualScale: 0
-    - sprite: {fileID: 21300000, guid: aa12e77d45861426da4ee104def880da, type: 3}
-      cx: 193.5
-      cy: 117
-      r: 27
+    - sprite: {fileID: 21300000, guid: fff628ce7f889451a9d914c6a7cfd6c4, type: 3}
+      cx: 362.26
+      cy: 460.81
+      r: 46.19
       visualScale: 0
-    smoothScale: 9
+    smoothScale: 1
+    smoothWidthUnits: 1.6
     smoothV4: 1
+    driver:
+      art: {fileID: 11400000, guid: 466ef0fd0965e417aaa519b105ecadb5, type: 2}
+      behindBody: 1
+      hip: {x: 194.72, y: 305.94}
+      grip: {x: 294.34, y: 265.19}
+      foot: {x: 0, y: 0}
+      torsoLength: 80
+      armScale: 1.1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-asphalt
     kind: 1
@@ -1500,11 +1946,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: ce5f892de1cd14ad48b62ad21268e4e7, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-cobblestone
     kind: 1
@@ -1533,11 +1992,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: a2d6f6204d06043bba89c55f8df67d24, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-dirt
     kind: 1
@@ -1565,11 +2037,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 9620c59a966ca4601878db1edef4eb48, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-glass
     kind: 1
@@ -1598,11 +2083,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.4
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 0d1643793c9854b58ac8d1838121081c, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-gravel
     kind: 1
@@ -1631,11 +2129,24 @@ MonoBehaviour:
     inkFactor: 0.85
     coinFactor: 1.15
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 6b7fbd832a71c4451a869e865d32334b, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-mud
     kind: 1
@@ -1664,11 +2175,24 @@ MonoBehaviour:
     inkFactor: 0.75
     coinFactor: 1.3
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 45d138c797f5c4e3d8fb6895c622e6c1, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-neon-grid
     kind: 1
@@ -1696,11 +2220,24 @@ MonoBehaviour:
     inkFactor: 1.1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 35d48b2de51cd40238f4de5f9b7000d5, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-rail-track
     kind: 1
@@ -1729,11 +2266,24 @@ MonoBehaviour:
     inkFactor: 1.15
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 0dd8be9b2d7d5413395f75a7b5918f3d, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-beach
     kind: 1
@@ -1764,11 +2314,24 @@ MonoBehaviour:
     inkFactor: 0.85
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 92326ac2b716c4626ae15d7f8d5446b0, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-grass-trail
     kind: 1
@@ -1799,11 +2362,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.05
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: fe7c2c8c0ec2e43f4a819216feef15b8, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-moon-dust
     kind: 1
@@ -1832,11 +2408,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.2
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 0c37aae0a3d8f4352a61a4df9b6a49a7, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-salt-flat
     kind: 1
@@ -1865,11 +2454,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: c403eacbc2921420ba8f68981da2086d, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-sand
     kind: 1
@@ -1900,11 +2502,24 @@ MonoBehaviour:
     inkFactor: 0.8
     coinFactor: 1.2
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 5f511b5192416403cb6c9e64606643c2, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-ice
     kind: 1
@@ -1935,11 +2550,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: cd2a14a900c6b4f4db6b9224551b1cfa, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-ice-bridge
     kind: 1
@@ -1968,11 +2596,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 9e9ed2fcc425e4b8eb5f216af94e8d61, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-snow
     kind: 1
@@ -2003,11 +2644,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.2
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: d3aba14b40f244b2780aabb8333cce62, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-cloud
     kind: 1
@@ -2037,11 +2691,24 @@ MonoBehaviour:
     inkFactor: 1.2
     coinFactor: 1.3
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 4285e98f484e74313bc96944255b0ee2, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-coral
     kind: 1
@@ -2072,11 +2739,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.15
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 3079c0b529c784915a3769c09bac3ba4, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-floating-islands
     kind: 1
@@ -2107,11 +2787,24 @@ MonoBehaviour:
     inkFactor: 1.1
     coinFactor: 1.2
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 24c6159dec7294e6cb5cf32fc643610c, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-river
     kind: 1
@@ -2142,11 +2835,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.15
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: c7d4ed8d293d4427ea7c9f1111005d61, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-sea-water
     kind: 1
@@ -2177,11 +2883,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.2
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 7ac31585e96e1448c862666f059a78db, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-lava-crust
     kind: 1
@@ -2211,11 +2930,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 24a3d28677ebd4c46a134fe6c692aad6, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-magma-bridge
     kind: 1
@@ -2244,11 +2976,24 @@ MonoBehaviour:
     inkFactor: 1.25
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 1d80c25b4062641c7b57a66cf05fd122, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-candy
     kind: 1
@@ -2276,11 +3021,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.25
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 28d969eca91854be5b5d9c534ca610eb, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-rope-bridge
     kind: 1
@@ -2311,11 +3069,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.3
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 19641479c8cc246b3a6526aac9ce1c99, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-wooden-bridge
     kind: 1
@@ -2346,11 +3117,24 @@ MonoBehaviour:
     inkFactor: 1.2
     coinFactor: 1.15
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 73d1b4c8834484156b1d21101a543b04, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-autumn-leaves
     kind: 2
@@ -2383,11 +3167,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 5b0b7d5e6e8524df39d5d576d1bab31b, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-christmas
     kind: 2
@@ -2420,11 +3217,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: de0565525609c49ee93e7cde3532a9c7, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-spring-blossom
     kind: 2
@@ -2458,11 +3268,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 4388e0c3fc6d54b5cae3aa4436065210, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-summer
     kind: 2
@@ -2496,11 +3319,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 04fa4fd2c43e8447a95a863fe87994a5, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-winter
     kind: 2
@@ -2532,11 +3368,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: feef8174fe418490d8237476a48d6467, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-arctic
     kind: 2
@@ -2568,11 +3417,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 41c473191321744b4a89c275dff1add5, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-canyon
     kind: 2
@@ -2605,11 +3467,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 178e08e33b18946cdacc4733f10afb6d, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-coast
     kind: 2
@@ -2641,11 +3516,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 713c5f8fc9f034a0f82de4a26f51778d, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-desert
     kind: 2
@@ -2673,11 +3561,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 5ef48bdb7a4434f72967d9d6fd7cd17f, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-farm
     kind: 2
@@ -2710,11 +3611,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: bfee6c1e42805490ba37107ad2aafff6, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-jungle
     kind: 2
@@ -2746,11 +3660,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 359ddf849098547f2ad88249cc6470c9, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-rolling-hills
     kind: 2
@@ -2778,11 +3705,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: ecff38cb1b6cd42798f1abbc15b3d684, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-wild-west
     kind: 2
@@ -2815,11 +3755,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 618bb593df9224299ae65453ffff797f, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-mars
     kind: 2
@@ -2852,11 +3805,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: e5acdb74b63dd48f1b1bdff675324a9c, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-moon
     kind: 2
@@ -2889,11 +3855,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 885d83e2513b048e6a3301ba5995f1ca, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-industrial
     kind: 2
@@ -2925,11 +3904,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: db949f1d09db14394a193f8cd3750d51, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-night-city
     kind: 2
@@ -2957,11 +3949,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 9e74a7f51df6046b780706665e42ba16, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-synthwave
     kind: 2
@@ -2995,11 +4000,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 25e99d3faa6064b3bb04cb1e27244cb7, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-candy-land
     kind: 2
@@ -3032,11 +4050,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 2c46aa50424f24e3b916fb3b2b980d63, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-cave
     kind: 2
@@ -3070,11 +4101,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: c4ea85609109a4531b1a600673b2aa87, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-cloud-kingdom
     kind: 2
@@ -3108,11 +4152,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: bdedf3f861d9b483bba1c92a1d27f309, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-haunted-halloween
     kind: 2
@@ -3146,11 +4203,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 6adbda0f2c2244689819b4e056adfd1a, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-underwater
     kind: 2
@@ -3184,11 +4254,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: f9e1796d8e9cb4d20841aec31a7aa5f4, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: world-volcano
     kind: 2
@@ -3220,11 +4303,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 9bc3a9b14073d44b68b61bdc5b6e5e53, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-spring-road
     kind: 1
@@ -3253,11 +4349,24 @@ MonoBehaviour:
     inkFactor: 1.1
     coinFactor: 1.15
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 625946334855040dda9566cad4d3a588, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-magnetic-rail
     kind: 1
@@ -3286,11 +4395,24 @@ MonoBehaviour:
     inkFactor: 1.15
     coinFactor: 1.25
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 4342970ebd5884912ab86fe027e1cb93, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-acid
     kind: 1
@@ -3319,11 +4441,24 @@ MonoBehaviour:
     inkFactor: 1.2
     coinFactor: 1.4
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 16b05ea82af55415fabd9059add5c715, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-oil
     kind: 1
@@ -3352,11 +4487,24 @@ MonoBehaviour:
     inkFactor: 1.2
     coinFactor: 1.4
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 0e2f8c610e3164213983baf7da27e03b, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-conveyor
     kind: 1
@@ -3385,11 +4533,24 @@ MonoBehaviour:
     inkFactor: 1
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 94c201932735c45b18d208adaaa35cd2, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-lava-river
     kind: 1
@@ -3418,11 +4579,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 11b4fd7424c8f462f95087fb0b38165b, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-sticky-candy
     kind: 1
@@ -3451,11 +4625,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.3
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 3409d6763f65744ac94b19d753fffc41, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-honey
     kind: 1
@@ -3484,11 +4671,24 @@ MonoBehaviour:
     inkFactor: 0.9
     coinFactor: 1.3
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: c40cee8aa753a47a19d43d74e97fcac0, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-metal-plates
     kind: 1
@@ -3517,11 +4717,24 @@ MonoBehaviour:
     inkFactor: 1.1
     coinFactor: 1.1
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: b4afe6fc4694d433880d51431ab8df01, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-ice-crystals
     kind: 1
@@ -3550,11 +4763,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.4
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 7ff38f0ca7b2d4bdd87cc34d14037692, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-haunted-shadow
     kind: 1
@@ -3583,11 +4809,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: e748fc100109e43f18b2f70f52662d67, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-electric-rail
     kind: 1
@@ -3616,11 +4855,24 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: f10078ba0344741f790e82063e8e8b98, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0
   - id: surface-fragile-paper
     kind: 1
@@ -3649,9 +4901,22 @@ MonoBehaviour:
     inkFactor: 1.3
     coinFactor: 1.5
     wheels: []
-    smoothPreview: {fileID: 0}
+    smoothPreview: {fileID: 21300000, guid: 26406d9259681487186e2ad95855b50a, type: 3}
     smoothBody: {fileID: 0}
     smoothWheels: []
     smoothScale: 1
+    smoothWidthUnits: 0
     smoothV4: 0
+    driver:
+      art: {fileID: 0}
+      behindBody: 1
+      hip: {x: 0, y: 0}
+      grip: {x: 0, y: 0}
+      foot: {x: 0, y: 0}
+      torsoLength: 90
+      armScale: 1
+      backdrop: {fileID: 0}
+      backdropCenter: {x: 0, y: 0}
+      showLeg: 0
+      farFoot: {x: 0, y: 0}
     centerMassOnWheels: 0

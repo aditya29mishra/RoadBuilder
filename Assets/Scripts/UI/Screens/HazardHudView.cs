@@ -44,6 +44,18 @@ namespace RoadBuilderGame.UI
 
         private void OnDisable() { if (GameServices.Model != null) GameServices.Model.HudChanged -= Refresh; }
 
+        /// <summary>The bar grows by its width: ThemedImage makes rounded sprites Sliced, so Image.fillAmount would do nothing. Blue, then yellow, then red with the phase.</summary>
+        public void ShowMeter(UITheme theme, float value01, int phase)
+        {
+            var rt = meterFill.rectTransform; var track = (RectTransform)rt.parent; float round = track.rect.height;
+            value01 = Mathf.Clamp01(value01);
+            meterFill.enabled = value01 > 0.001f;
+            float share = track.rect.width > 0f ? Mathf.Max(value01, round / track.rect.width) : value01;      // never narrower than its round ends
+            rt.anchorMin = Vector2.zero; rt.anchorMax = new Vector2(share, 1f); rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            meterFill.sprite = theme.GetSprite(phase >= 2 ? SpriteSlot.SkyBarYellow : SpriteSlot.SkyBarBlue);
+            meterFill.color = phase >= 3 ? theme.GetColor(ColorToken.Danger) : Color.white;
+        }
+
         private void Hide()
         {
             if (meterRoot != null) meterRoot.gameObject.SetActive(false);
@@ -68,7 +80,7 @@ namespace RoadBuilderGame.UI
             if (boss)
             {
                 FitMeter();
-                if (meterFill != null) { meterFill.fillAmount = m.BossOverload01; meterFill.color = theme.GetColor(m.BossPhase >= 3 ? ColorToken.Danger : m.BossPhase == 2 ? ColorToken.Coin : ColorToken.Ink); }
+                if (meterFill != null) { ShowMeter(theme, m.BossOverload01, m.BossPhase); }
                 if (tierText != null) tierText.SetText(m.BossTier);
                 if (phaseText != null) phaseText.SetText("PHASE {0}", m.BossPhase);
                 if (hitsText != null) hitsText.SetText("HITS {0}/{1}", m.BossHits, m.BossMaxHits);

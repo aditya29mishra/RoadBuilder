@@ -24,6 +24,7 @@ namespace RoadBuilderGame
 
         private float _t, _ph, _face = 1f, _flashAmt, _boost, _hurtLeft, _fireLeft, _phaseLeft, _blinkLeft, _blinkIn, _sparkIn, _puffIn, _lastMeter, _hurtCool, _smokeIn;
         private bool _damaged, _shieldOn, _popping, _defeated, _telling;
+        private readonly SpriteRenderer _held; private readonly Transform _heldT; private float _wind, _throw, _laugh, _heldSize, _suckIn; private const float ThrowSeconds = 0.32f, LaughSeconds = 1.2f;
         private Pose _cur = (Pose)(-1); private uint _rs = 12345u;
 
         /// <summary>Camera shake request (amplitude 0..1).</summary>
@@ -44,6 +45,7 @@ namespace RoadBuilderGame
             _flash = SpriteFactory.CreateSprite("Flash", _shake, _pose[0], Color.white, D.OrderFlash); _flash.transform.SetParent(_bodyT, false);
             if (a.flashShader != null) { _flashMat = new Material(a.flashShader) { name = "RoB0Flash" }; _flash.sharedMaterial = _flashMat; }
             _flash.enabled = false;
+            _held = SpriteFactory.CreateSprite("HeldShot", _shake, null, Color.white, D.OrderFx - 1); _heldT = _held.transform; _held.enabled = false;
             _shield = SpriteFactory.CreateSprite("Shield", _sway, a.rob0Shield, Color.white, D.OrderShield); _shieldT = _shield.transform;
             _shieldT.localPosition = D.ShieldCentre; _shieldT.localScale = Vector3.one * D.ShieldScale; _shield.enabled = false;
             _ph = ((_rs >> 4) & 0xFF) * 0.0245f;
@@ -100,15 +102,29 @@ namespace RoadBuilderGame
             _fall.localPosition = Vector3.zero; _fall.localScale = Vector3.one; _spin.localRotation = Quaternion.identity; _kick.localPosition = Vector3.zero; _shake.localPosition = Vector3.zero;
             _shieldT.localScale = Vector3.one * D.ShieldScale; _shield.enabled = false;
             _hurtLeft = _fireLeft = _phaseLeft = _blinkLeft = _flashAmt = _boost = _hurtCool = 0f; _lastMeter = 0f;
+            _wind = _throw = _laugh = 0f; _held.enabled = false;
             _damaged = _popping = _shieldOn = _telling = false; _cur = (Pose)(-1); _fx.Clear();
         }
 
         public void Hide() { HardReset(); _fall.gameObject.SetActive(false); }
 
         // ------------------------------------------------------------------ events
+        /// <summary>Winding up for a throw: the shot sits in the cannon and grows, the body leans back. <paramref name="k"/> 0..1 up to the release; a negative value means nothing is held.</summary>
+        public void WindUp(float k, Sprite shot, Color tint, float size)
+        {
+            if (_defeated || k < 0f || shot == null) { _wind = 0f; _held.enabled = false; return; }
+            _wind = Mathf.Clamp01(k); _held.enabled = true; if (_held.sprite != shot) _held.sprite = shot; _held.color = tint; _heldSize = size / D.RigScale;
+        }
+
+        /// <summary>Its shot was dodged by a hair: it stamps with rage.</summary>
+        public void Miffed() { if (_defeated) return; _phaseLeft = Mathf.Max(_phaseLeft, 0.55f); _tShake.Restart(); }
+        /// <summary>It hit the car: it bounces with laughter.</summary>
+        public void Laugh() { if (!_defeated) _laugh = LaughSeconds; }
+
         public void Fire()
         {
             if (_defeated) return;
+            _wind = 0f; _held.enabled = false; _throw = ThrowSeconds;
             _fireLeft = D.FireSeconds; _boost = 1f; _tRecoil.Restart(); ApplyPose(Resolve());
             Vector2 m = _shake.TransformPoint(D.FlashPoint);
             _fx.Emit(m, Vector2.zero, 0.14f, 0.5f, 1.5f, new Color(1f, 0.95f, 0.7f, 0.9f));
@@ -192,7 +208,19 @@ namespace RoadBuilderGame
             float sway = Mathf.Sin(6.2832f * 0.37f * _t + _ph * 1.7f) * D.SwayDeg;
             float lean = Mathf.Clamp(-vel.x * D.LeanDegPerMps, -D.LeanMaxDeg, D.LeanMaxDeg) * (_face >= 0f ? 1f : -1f);
             float br = Mathf.Sin(6.2832f * D.BreatheHz * _t) * D.BreatheAmount;
-            _sway.localPosition = new Vector3(0f, bob, 0f); _sway.localRotation = Quaternion.Euler(0f, 0f, sway + lean); _sway.localScale = new Vector3(1f + br, 1f - br, 1f);
+            // the throw: lean back while the shot charges, then whip forward past the rest position and settle
+            if (_throw > 0f) _throw -= dt; if (_laugh > 0f) _laugh -= dt;
+            float w = _wind * _wind * (3f - 2f * _wind), th = _throw > 0f ? Mathf.Sin(Mathf.PI * Mathf.Sqrt(1f - _throw / ThrowSeconds)) : 0f, hop = _laugh > 0f ? Mathf.Abs(Mathf.Sin(_t * 17f)) * Mathf.Min(1f, _laugh * 2f) : 0f;
+            _sway.localPosition = new Vector3(0.5f * w - 0.75f * th, bob + 0.18f * w - 0.15f * th + 0.32f * hop, 0f); _sway.localRotation = Quaternion.Euler(0f, 0f, sway + lean - 17f * w + 22f * th + 6f * hop * Mathf.Sin(_t * 8.5f));
+            _sway.localScale = new Vector3((1f + br) * (1f - 0.07f * w + 0.1f * th + 0.06f * hop), (1f - br) * (1f + 0.07f * w - 0.08f * th - 0.08f * hop), 1f);
+            if (_held.enabled)
+            {
+                float grow = 0.25f + 0.75f * w, sh = 0.05f * _wind; _heldT.localPosition = _muzzle.localPosition + new Vector3(sh * Mathf.Sin(_t * 71f), sh * Mathf.Sin(_t * 59f), 0f); _heldT.localScale = Vector3.one * (_heldSize * grow * (1f + 0.06f * Mathf.Sin(_t * 24f))); _heldT.Rotate(0f, 0f, (120f + 500f * _wind) * dt);
+                if ((_suckIn -= dt) <= 0f)
+                {   // sparks are pulled into the cannon
+                    _suckIn = 0.05f; float a = Rand() * 6.2832f; Vector2 o = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 1.7f; _fx.Emit((Vector2)_muzzle.position + o, -o * 4f, 0.24f, 0.26f, 0.08f, new Color(1f, 0.9f, 0.55f, 0.9f));
+                }
+            }
 
             ApplyPose(Resolve());
 
@@ -238,6 +266,7 @@ namespace RoadBuilderGame
         {
             if (_hurtLeft > 0f) return Pose.Hurt;
             if (_fireLeft > 0f) return Pose.Firing;
+            if (_laugh > 0f) return _damaged ? Pose.Damaged : Pose.Blink;
             if (_telling || _phaseLeft > 0f) return _damaged ? Pose.Damaged : Pose.Angry;
             if (_damaged) return Pose.Damaged;
             return _blinkLeft > 0f ? Pose.Blink : Pose.Idle;

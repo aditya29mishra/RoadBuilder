@@ -55,6 +55,8 @@ namespace RoadBuilderGame
         public bool centerMassOnWheels;
         [Tooltip("Smooth wheel layout v4 (wheels_v4.json): every wheel in the list is a physics wheel with its own radius (3 for the tandem trucks). Off = the outer two, sharing the rear wheel's radius.")]
         public bool perWheelPhysics;
+        [Tooltip("Optional: the shared animated driver (DriverRig). Visual only. No art = the driver, if any, is painted into the body.")]
+        public DriverSeat driver;
     }
 
     public class RoadCar : MonoBehaviour
@@ -209,6 +211,7 @@ namespace RoadBuilderGame
             var root = new GameObject("Car_" + rig.id);
             var car = root.AddComponent<RoadCar>();
             car.Build(position, rig);
+            if (DriverRig.Attach(car, rig) != null) car._renderers = car.GetComponentsInChildren<SpriteRenderer>();      // hit flash and tint include the driver
             return car;
         }
 
@@ -235,7 +238,7 @@ namespace RoadBuilderGame
                     var sorted = new List<WheelArt>(wheels);
                     sorted.Sort((a, b) => a.cx.CompareTo(b.cx));
                     var an = new Vector2[sorted.Count]; var rad = new float[sorted.Count];
-                    for (int i = 0; i < an.Length; i++) { an[i] = Anchor(sorted[i]); rad[i] = Mathf.Clamp(sorted[i].r * k, 0.12f, 1f); }
+                    for (int i = 0; i < an.Length; i++) { an[i] = Anchor(sorted[i]); rad[i] = Mathf.Clamp(sorted[i].r * k, MinWheelRadius, 1f); }
                     _arts = sorted.ToArray();
                     BuildCore(position, rig.body, null, w, h, rad[0], rig.mass, an, rad);
                 }
@@ -483,8 +486,10 @@ namespace RoadBuilderGame
             }
         }
 
-        /// <summary>Wheel spin (deg/s) that rolls wheel i at TargetSpeed; the 0.25 floor scales with the car (a Tiny wheel is smaller than 0.25 m).</summary>
-        private float WheelTargetDeg(int i) => -DriveTarget / Mathf.Max(0.25f * Scale, _baseRadii[i] * Scale) * Mathf.Rad2Deg;
+        /// <summary>Smallest physics wheel radius at scale 1: a wheel cut from vehicle art is never smaller.</summary>
+        public const float MinWheelRadius = 0.12f;
+        /// <summary>Wheel spin (deg/s) that rolls wheel i at TargetSpeed. The floor is only a spin-rate guard and scales with the car; above it every wheel size reaches the same road speed.</summary>
+        private float WheelTargetDeg(int i) => -DriveTarget / Mathf.Max(MinWheelRadius * Scale, _baseRadii[i] * Scale) * Mathf.Rad2Deg;
 
         void FixedUpdate()
         {

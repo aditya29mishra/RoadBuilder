@@ -23,6 +23,23 @@ namespace RoadBuilderGame
         public float baseMaxSpeed = 11.5f;
         public float speedGainPerMetre = 0.02f;
         public float cameraSize = 7.0f;
+
+        [Header("Home framing (menu only)")]
+        [Tooltip("Half of the view height on Home in landscape; smaller shows a bigger car.")] public float homeHalfHeight = 3.3f;
+        [Tooltip("Home never shows less than this half width in landscape.")] public float homeHalfWidth = 5.4f;
+        public float homeHalfWidthPortrait = 4.2f;
+        [Tooltip("How far left of the middle the car stands (share of the half width).")] public float homeCarLeft01 = 0.18f;
+        [Tooltip("Where the finished road ends (share of the half width, from the middle).")] public float homeRoadEnd01 = 0.24f;
+        public float homeRoadEndPortrait01 = 0.24f;
+        [Tooltip("How far below the middle the road lies (share of the half height).")] public float homeRoadLow01 = 0.30f;
+        public float homeRoadLowPortrait01 = 0.16f;
+
+        [Header("Garage and Worlds framing (menu only)")]
+        [Tooltip("Half of the view height in landscape; smaller shows a bigger car.")] public float showcaseHalfHeight = 4.4f;
+        public float showcaseHalfWidthPortrait = 4.6f;
+        [Tooltip("How far right of the middle the car stands (share of the half width).")] public float showcaseCarRight01 = 0.07f;
+        [Tooltip("How far below the middle the road lies (share of the half height).")] public float showcaseRoadLow01 = 0.27f;
+        public float showcaseRoadLowPortrait01 = 0.28f;
         public float dragSpacing = 0.28f;
         public float fallDistance = 7.0f;
         public float flipLoseTime = 1.3f;
@@ -228,6 +245,7 @@ namespace RoadBuilderGame
             _meteors.Warned += () => _audio.MeteorWarning();
             _meteors.NearMissed += () => { if (!_stageOn) _run.NearMiss(); };      // stage mode pays through the near-miss ledger instead
             _meteors.NearMissedAt += OnMeteorNearMiss;
+            _meteors.Falling += () => _audio.StageCue(StageCues.FireballFall);
             _meteors.Warned += () => _meteorWarnDist = _distance;
             _meteors.Impacted += OnMeteorImpact;
             _run.CueRaised += OnRunCue;
@@ -247,6 +265,7 @@ namespace RoadBuilderGame
             _hub = new ProgressionController(_profile) { Purchases = FakePurchaseService.CreateDefault() };
             _offers = new AdOffers(_profile, _prog, AdOffers.CreateDefaultService(), null);
             _meta.EnsureMissions();
+            SetupSecrets();
             ApplyWorld();
             ApplySurface();
 
@@ -275,19 +294,59 @@ namespace RoadBuilderGame
 
             float aspect = (h > 0) ? (float)w / h : 1.777f;
 
-            // 3. Adapt Camera orthographic size so narrow/portrait screens still see the same horizontal look-ahead distance!
-            if (_cam != null)
+            ApplyCameraSize();
+        }
+
+        /// <summary>
+        /// Camera size for the current screen shape. Narrow/portrait screens get a taller view so they still see the same horizontal look-ahead distance.
+        /// Home frames the showcase car closer and ends the road beside the magic brush.
+        /// </summary>
+        private void ApplyCameraSize()
+        {
+            if (_cam == null) return;
+            float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 1.777f;
+            if (_state == ScreenState.HomeDashboard && _car != null) { FrameHome(aspect); return; }
+            if (_homePainter != null) _homePainter.Hide();
+            if ((_state == ScreenState.GarageMenu || _state == ScreenState.StageSelect) && _car != null) { FrameShowcase(aspect); return; }
+            if (_background != null) _background.ResetRestY();
+            // Reference aspect is 16:9 (1.777). If narrower than 1.5, expand orthographicSize proportionally.
+            _cam.orthographicSize = aspect < 1.5f ? Mathf.Clamp(cameraSize * (1.5f / Mathf.Max(0.45f, aspect)), cameraSize, 13.5f) : cameraSize;
+        }
+
+        private const float HomeRoadLength = 40f;            // whole 2 m steps, so the road ends exactly where the brush starts
+        private HomeRoadPainter _homePainter;
+
+        // Home composition (Look C "Clear Sky"): the car left of the middle, the road ends right of it, the brush hovers beside the end.
+        private void FrameHome(float aspect)
+        {
+            bool portrait = aspect < 0.85f;
+            float halfW = portrait ? homeHalfWidthPortrait : Mathf.Max(homeHalfWidth, homeHalfHeight * aspect);
+            float halfH = halfW / Mathf.Max(0.3f, aspect);
+            _cam.orthographicSize = halfH;
+            float camX = halfW * homeCarLeft01;
+            float roadEnd = camX + halfW * (portrait ? homeRoadEndPortrait01 : homeRoadEnd01);
+            _road.ResetRoad(roadEnd - HomeRoadLength, roadEnd + 0.01f, 0f);
+            _cam.transform.position = new Vector3(camX, halfH * (portrait ? homeRoadLowPortrait01 : homeRoadLow01), -10f);
+            _background.RestY = _cam.transform.position.y;
+            _background.Follow(_cam);
+            if (_homePainter == null)
             {
-                // Reference aspect is 16:9 (1.777). If narrower than 1.5, expand orthographicSize proportionally.
-                if (aspect < 1.5f)
-                {
-                    _cam.orthographicSize = Mathf.Clamp(cameraSize * (1.5f / Mathf.Max(0.45f, aspect)), cameraSize, 13.5f);
-                }
-                else
-                {
-                    _cam.orthographicSize = cameraSize;
-                }
+                var prefab = Resources.Load<HomeRoadPainter>(HomeRoadPainter.ResourcePath);
+                if (prefab != null) _homePainter = Instantiate(prefab);
             }
+            if (_homePainter != null) _homePainter.Show(new Vector2(roadEnd, 0f));
+        }
+
+        // Garage and Worlds: the car stands in the free middle, between the side panels and above the card rail.
+        private void FrameShowcase(float aspect)
+        {
+            bool portrait = aspect < 0.85f;
+            float halfH = portrait ? showcaseHalfWidthPortrait / Mathf.Max(0.3f, aspect) : showcaseHalfHeight * Mathf.Max(1f, 1.777f / aspect);
+            _cam.orthographicSize = halfH;
+            float low = portrait ? showcaseRoadLowPortrait01 : showcaseRoadLow01;
+            _cam.transform.position = new Vector3(portrait ? 0f : -halfH * aspect * showcaseCarRight01, halfH * low, -10f);
+            _background.RestY = _cam.transform.position.y;
+            _background.Follow(_cam);
         }
 
         private void LoadPlayerData()
@@ -394,6 +453,7 @@ namespace RoadBuilderGame
             _previousState = _state;
             _state = newState;
             _stateTime = 0f;
+            if (newState != ScreenState.HomeDashboard) ApplyCameraSize();      // leave the close Home framing
             if (newState != ScreenState.Playing)
             {
                 ApplyTimeScale(1f); Collectible.MagnetTarget = null; Collectible.RepelTarget = null;
@@ -465,6 +525,7 @@ namespace RoadBuilderGame
 
             _cam.transform.position = new Vector3(0f, 2.35f, -10f);
             _background.Follow(_cam);
+            ApplyCameraSize();        // Home, Garage and Worlds have their own closer framing
         }
 
         private void StartGameplaySession()
@@ -510,6 +571,7 @@ namespace RoadBuilderGame
             _meteors.Reset();
             _powerKey = -1;
             BeginStageRun(_previousState == ScreenState.GameOver);
+            _secrets.BeginRun(_selWorldId, _startX, (uint)UnityEngine.Random.Range(1, int.MaxValue));
             if (_reviving) { _reviving = false; if (_stage.Active) { JumpRun(_deathDistance); currentLives = 1; } }
 
             UpdateHeartsUI();
@@ -523,6 +585,7 @@ namespace RoadBuilderGame
         {
             _stateTime += Time.deltaTime;
             UpdateResponsiveLayout(force: false);
+            if (_state == ScreenState.HomeDashboard) TickHomeTickle();
 
             if (_state == ScreenState.Playing)
             {
@@ -573,6 +636,7 @@ namespace RoadBuilderGame
                 _meteors.Tick(Time.deltaTime, _car, _distance);
                 _audio.InkLevel(maxInk > 0f ? currentInk / maxInk : 1f);
                 if (_run.Frenzying) FrenzyTrail(carPos);
+                _secrets.Tick(Time.deltaTime, carPos, _distance, _car.IsGrounded, carPos.y < -6f);
 
                 if (CheckFragileImpact()) return;                       // a hard hit while the Fragile Vehicle event runs
 
@@ -1320,6 +1384,7 @@ namespace RoadBuilderGame
         /// <summary>Road skin and grip for the current surface pick (or the legacy road style). Looks and friction only.</summary>
         private void ApplySurface()
         {
+            _road.Ground.Set(_worldArt == ArtStyle.Smooth ? _background.CurrentSkin : null);
             var e = string.IsNullOrEmpty(_selSurfaceId) ? null : AssetCatalog.Load()?.Find(_selSurfaceId);
             if (e != null && e.kind == CatalogKind.Surface && e.playable)
             {
@@ -1452,6 +1517,10 @@ namespace RoadBuilderGame
                 Bite = () => HandleLifeLoss("EATEN BY THE ROAD-EATER!"),
                 Cleared = OnEaterCleared,
                 NearMissed = OnEaterNearMiss,
+                Dodged = OnEaterDodged,
+                ChaseStarted = () => _secrets?.OnChaseStart(),
+                PepperEaten = OnPepperEaten,
+                CounterAvailable = () => _run.Boost01 >= 1f || sessionCoins + totalCoins >= _bossData.counterCoins || (maxInk > 0f && currentInk / maxInk >= _bossData.counterInk01),
                 Ink01 = () => maxInk > 0f ? currentInk / maxInk : 1f,
                 RescueInk = () => { if (_pickups != null && _car != null) _pickups.PlaceInkAt(_car.Body.position.x + 7f + Mathf.Max(0f, _car.Body.linearVelocity.x)); }
             };
@@ -1471,6 +1540,7 @@ namespace RoadBuilderGame
                 NearMissed = (src, perfect, travel) => ResolveNearMiss(src, perfect, travel),
                 RingTaken = () => _run.CollectPower(Collectible.Type.Ring),
                 Decided = OnBossDecided,
+                Returned = () => { ShowStageBanner("RETURN TO SENDER!"); _hitStop.Request(0.06f); _secrets?.Find(SecretTuning.Return); },
                 Overpowered = () => { _announcer.Say(StageCues.BossRetreat); }
             };
             _boss.Model.Raised += e => { if (e == BossEvent.Gone) _bossEndS = _distance; };
@@ -1519,6 +1589,7 @@ namespace RoadBuilderGame
             _eater.Tick(dt, carPos.x, carPos.y, vel.x, !_car.IsGrounded, _run.Boosting);
             if (!_stage.Active) return;                                                       // the bite or a hit may have ended the run
             _boss.Tick(dt, carPos, vel);
+            _cameraRig?.Frame(_eater.Model.Alive && _eater.Model.State != EaterState.Warn ? _eaterData.viewShift : 0f, _eater.Model.Alive && _eater.Model.State != EaterState.Warn ? _eaterData.viewZoom : 1f);
             var m = Model; var em = _eater.Model; var bm = _boss.Model;
             m.EaterOn = em.Chasing; m.EaterGapM = em.Gap; m.EaterBand = (int)em.Band; m.EaterEscape01 = em.EscapeProgress01;
             m.BossOn = bm.Fighting; m.BossOverload01 = bm.Meter01; m.BossPhase = bm.Phase;
@@ -1562,6 +1633,22 @@ namespace RoadBuilderGame
             int non = _run.Stats.coins + _run.Stats.bonusCoins - _nearLedger.Paid;
             var r = _nearLedger.ResolveEater(non);
             if (r.Valid) _run.NearMissPaid(r.Coins, "CLOSE CALL!");
+        }
+
+        /// <summary>A lunge that would have hit was jumped or outrun: paid like a perfect close call, with a held frame.</summary>
+        private void OnEaterDodged()
+        {
+            int non = _run.Stats.coins + _run.Stats.bonusCoins - _nearLedger.Paid;
+            var r = _nearLedger.ResolveEater(non); if (r.Valid) _run.NearMissPaid(r.Coins, "DODGED!");
+            _hitStop.Request(0.08f); _secrets?.OnDodged();
+            if (ParticleManager.Instance && _car != null) ParticleManager.Instance.SpawnBurst(_car.Body.position, new Color(1f, 0.85f, 0.3f), 14);
+        }
+
+        private void OnPepperEaten()
+        {
+            _secrets?.Find(SecretTuning.Pepper);
+            ShowStageBanner("HOT HOT HOT!"); _hitStop.Request(0.08f);
+            _run.AwardEvent("SPICY SNACK", _tuning.nearMissEaterPay, 0, 0.1f);
         }
 
         private void OnEaterCleared(bool timeout)
@@ -1725,6 +1812,7 @@ namespace RoadBuilderGame
 
         private void EndStageRun(StageRunOutcome outcome)
         {
+            _secrets?.Stop();                    // no cog or balloon stays behind on the result or home screen
             if (_stage == null) return;
             if (!_stage.Active) { _fx.Reset(); _w2?.Reset(); ApplyStageEffects(); return; }
             _runEnding = true;
@@ -1901,7 +1989,7 @@ namespace RoadBuilderGame
             _road.ResetRoad(worldX - 14f, worldX + QaRunwayAheadM, 0f);
             _car.RespawnSafely(new Vector2(worldX, 0f));
             _surf.OnRespawn();
-            _distance = distanceM;
+            _distance = distanceM; _secrets?.OnJumped(distanceM);
             _pickups.Reset(worldX + 16f);
             _meteors.Reset();
             currentInk = maxInk; currentLives = maxLives;

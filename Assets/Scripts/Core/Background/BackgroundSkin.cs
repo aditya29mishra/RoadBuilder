@@ -40,6 +40,17 @@ namespace RoadBuilderGame
         [Tooltip("Colour shown below the near layer when the camera dips. Alpha 0 = sample the near layer (pixel skins).")]
         public Color groundFill = new Color(0f, 0f, 0f, 0f);
 
+        [Header("Solid ground (painted worlds)")]
+        [Tooltip("The ground below the near layer's ground line, continued downward. When set, the near layer stands still in the world at the height of the road, so roads lie on it and pillars stand on it.")]
+        public Sprite ground;
+        [Tooltip("Ragged strip of the same ground that covers road edges and pillar feet.")]
+        public Texture2D verge;
+        [Tooltip("The pillars that carry any road in this world: slim pillar and high tower on one texture.")]
+        public Texture2D pillars;
+        public PillarArt slim, tower;
+        [Tooltip("A little of the world's light on the pillars.")]
+        public Color light = Color.white;
+
         [Tooltip("Camera-relative scroll per layer. 0 = fixed to the camera, 1 = moves with the world.")]
         public float[] scroll = { 0f, 0.2f, 0.4f, 0.8f };
 

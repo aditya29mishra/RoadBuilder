@@ -19,13 +19,14 @@ MonoBehaviour:
   roadColor: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   underColor: {r: 0.46, g: 0.36, b: 0.26, a: 0.95}
   fadeColor: {r: 0.28, g: 0.2, b: 0.12, a: 0}
-  atlas: {fileID: 2800000, guid: 4992a22369478474cae8a432dafb7fd0, type: 3}
+  atlas: {fileID: 2800000, guid: 933bcda8c41a6426a965d7b6f2e66787, type: 3}
   curbRows: 2
   bodyRows: 4
   skirtRows: 20
   texelWorld: 0.0078125
   tint: {r: 1, g: 1, b: 1, a: 1}
-  lipPx: 4
+  lipPx: 21.7
   surfaceId: surface-neon-grid
-  skirtColor: {r: 0.1251371, g: 0.109788164, b: 0.32935655, a: 1}
+  skirtColor: {r: 0, g: 0, b: 0, a: 0}
+  laneRows: 50.4
   frames: []

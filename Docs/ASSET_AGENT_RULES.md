@@ -63,6 +63,10 @@ mark it `not_found` and say what was tried. One pack often serves several items:
 - **No generative AI.** Do not call any image or model generation tool. Allowed: recolour, mirror, crop, compose or
   re-rig existing project art; procedural generation with our own code (`tools/assets/pixel.py`, Unity editor scripts);
   drawing pixel by pixel from explicit coordinates.
+- **Exception (user decision, 2026-12-25):** vehicles and their driver may be cut from ChatGPT sheets the user approved
+  (`Docs/vehicle-art-brief/gpt-sheets/PROMPTS.md`). Provenance and a ledger row are still required. RO-B0 was the first exception.
+- **Exception (user decision, 2026-12-25):** world backgrounds may be made with ChatGPT in the style the user approved
+  (`Docs/background-art-brief/PROMPTS.md`). Provenance and a ledger row are still required.
 - Derivatives name their sources. A derivative of CC0 art is CC0 but still gets a ledger row listing the sources.
 - Output goes to `Assets/Art/<Group>/Forged/<item-id>/` with `FORGE_NOTES.txt` (method, sources, limits).
 - Never describe a procedural result as hand-drawn.

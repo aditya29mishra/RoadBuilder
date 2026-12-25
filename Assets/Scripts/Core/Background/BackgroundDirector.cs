@@ -14,9 +14,15 @@ namespace RoadBuilderGame
         // World height the camera looked at when the layers were placed. Layers lag this by their stick factor
         // so a fall or a climb does not drag the whole backdrop with it.
         private const float ReferenceY = 2.3f;
+        /// <summary>Camera height at which the scene sits exactly on the bottom of the view. Menus that frame the car differently set their own.</summary>
+        public float RestY { get; set; } = ReferenceY;
+        public void ResetRestY() { RestY = ReferenceY; }
         private static readonly float[] StickY = { 1f, 0.95f, 0.9f, 0.85f };
         private static readonly int[] Orders = { -50, -46, -42, -38 };
-        private const int FillOrder = -39;
+        private const int FillOrder = -39, GroundOrder = -37;
+        // Painted worlds with solid ground: the near layer stands still in the world with its ground line at RoadGround.LineY; far and mid keep their
+        // place above it and sink back to the bottom of the view as the camera climbs, so no gap ever opens under them.
+        private const float GroundLinePx = 117f, GroundOverlapPx = 62f, HillsSink = 0.45f;
         // The near art is solid only in its bottom ~8% (72 of 864 px). The ground fill reaches this far (in view-scale units)
         // above the bottom of the near layer, then fades out over FeatherUnits, so it never shows a hard edge or hides
         // the near art's own ground line.
@@ -32,12 +38,17 @@ namespace RoadBuilderGame
         {
             public readonly SpriteRenderer[] layer = new SpriteRenderer[Layers];
             public SpriteRenderer fill;
+            public SpriteRenderer ground;    // painted worlds: the ground continued below the near layer
             public SpriteRenderer feather;   // soft top edge of the fill (alpha 1 at the bottom, 0 at the top)
             public SpriteRenderer overlay;
             public SpriteRenderer sun;
             public readonly SpriteRenderer[] clouds = new SpriteRenderer[MaxClouds];
             public BackgroundRecipe recipe;
             public float alpha;
+            public GameObject root;
+
+            /// <summary>Nothing to show: hide the slot, so its fill never stands in the world where it was last laid out.</summary>
+            public void Clear() { recipe = null; root.SetActive(false); }
         }
 
         private Slot _a, _b;
@@ -47,6 +58,9 @@ namespace RoadBuilderGame
         private bool _fading;
         private bool _locked;   // a single scene shown as drawn: no remix, no cross-fade
         private static Sprite _whiteSprite, _featherSprite;
+
+        /// <summary>The scene on screen (null before the first world is applied).</summary>
+        public BackgroundSkin CurrentSkin => _a != null && _a.recipe != null ? _a.recipe.baseSkin : null;
 
         public EnvironmentTheme CurrentTheme { get; private set; } = EnvironmentTheme.Country;
 
@@ -70,7 +84,7 @@ namespace RoadBuilderGame
             Assign(_a, recipe);
             _a.alpha = 1f;
             _b.alpha = 0f;
-            _b.recipe = null;
+            _b.Clear();
             _fading = false;
             _anchorPending = true;
 
@@ -87,7 +101,7 @@ namespace RoadBuilderGame
             Assign(_a, recipe);
             _a.alpha = 1f;
             _b.alpha = 0f;
-            _b.recipe = null;
+            _b.Clear();
             _fading = false;
             _anchorPending = true;
             var cam = Camera.main;
@@ -140,7 +154,7 @@ namespace RoadBuilderGame
                     var done = _a; _a = _b; _b = done;
                     _a.alpha = 1f;
                     _b.alpha = 0f;
-                    _b.recipe = null;
+                    _b.Clear();
                     _fading = false;
                     _nextAt = progress + NextRegionLength();
                 }
@@ -180,8 +194,16 @@ namespace RoadBuilderGame
                 float origin = c.x * (1f - scroll) + recipe.offset01[l] * tileW;
                 float centreK = Mathf.Round((c.x - origin) / tileW);
                 float x = origin + centreK * tileW;
-                float y = ReferenceY + (c.y - ReferenceY) * StickY[l];
+                float y = RestY + (c.y - RestY) * StickY[l];
                 if (smooth) y += (nativeH * s - viewH) * 0.5f;   // bottom-aligned
+                var ground = recipe.baseSkin != null && smooth ? recipe.baseSkin.ground : null;
+                if (ground != null && l > 0)
+                {
+                    float unit = s / sprite.pixelsPerUnit, bottomAt = RoadGround.LineY - GroundLinePx * unit;       // world height of the near layer's lower edge
+                    float lift = Mathf.Max(0f, bottomAt - (RestY - viewH * 0.5f) - (c.y - RestY) * HillsSink);
+                    if (l == Layers - 1) { x = recipe.offset01[l] * tileW; x += Mathf.Round((c.x - x) / tileW) * tileW; y = bottomAt + nativeH * s * 0.5f; }
+                    else y += l == 1 ? lift * 0.6f : lift;      // the far hills rise less, so sun and sky stay open
+                }
 
                 // Pixel art snaps to the art-pixel grid so nothing shimmers while the camera moves.
                 // Smooth art scrolls in float: snapping would make clean edges stutter.
@@ -205,6 +227,16 @@ namespace RoadBuilderGame
                     // Anchored to the true bottom of the near layer (y here already includes the bottom-align shift).
                     float nearBottom = smooth ? y - nativeH * s * 0.5f : y - viewH * 0.5f;
                     float solidTop = nearBottom + (smooth ? FillSolidUnits * s : 0f);
+                    slot.ground.enabled = ground != null;
+                    if (ground != null)
+                    {
+                        float gw = ground.rect.width / ground.pixelsPerUnit, gh = ground.rect.height / ground.pixelsPerUnit, top = nearBottom + GroundOverlapPx * s / sprite.pixelsPerUnit;
+                        if (slot.ground.sprite != ground) slot.ground.sprite = ground;
+                        slot.ground.transform.position = new Vector3(x, top - gh * s * 0.5f, 0f); slot.ground.transform.localScale = new Vector3(s, s, 1f);
+                        var gs = new Vector2(tiles * gw, gh); if (slot.ground.size != gs) slot.ground.size = gs;
+                        slot.ground.color = new Color(tint.r, tint.g, tint.b, a);
+                        solidTop = top - gh * s + 0.05f;
+                    }
                     float h = solidTop - (nearBottom - 40f);
                     slot.fill.transform.position = new Vector3(c.x, solidTop - h * 0.5f, 0f);
                     slot.fill.transform.localScale = new Vector3(viewW + 40f, h, 1f);
@@ -215,7 +247,7 @@ namespace RoadBuilderGame
                     slot.fill.color = fc;
                     if (slot.feather != null)
                     {
-                        slot.feather.enabled = smooth;
+                        slot.feather.enabled = smooth && ground == null;
                         float fh = FeatherUnits * s;
                         slot.feather.transform.position = new Vector3(c.x, solidTop, 0f);   // pivot at the bottom edge
                         slot.feather.transform.localScale = new Vector3((viewW + 40f) * 32f, fh, 1f);
@@ -243,7 +275,7 @@ namespace RoadBuilderGame
                 float tileW = nativeW * s;
                 int tiles = 2 * Mathf.CeilToInt(viewW / (2f * tileW)) + 3;
                 float cx = Mathf.Round(c.x / tileW) * tileW;
-                float oy = ReferenceY + (c.y - ReferenceY) * StickY[0] + (nativeH * s - viewH) * 0.5f;
+                float oy = RestY + (c.y - RestY) * StickY[0] + (nativeH * s - viewH) * 0.5f;
                 slot.overlay.transform.position = new Vector3(cx, oy, 0f);
                 slot.overlay.transform.localScale = new Vector3(s, s, 1f);
                 { var os = new Vector2(tiles * nativeW, nativeH); if (slot.overlay.size != os) slot.overlay.size = os; }
@@ -278,6 +310,7 @@ namespace RoadBuilderGame
         private void Assign(Slot slot, BackgroundRecipe recipe)
         {
             slot.recipe = recipe;
+            slot.root.SetActive(true);
             for (int l = 0; l < Layers; l++)
             {
                 var sr = slot.layer[l];
@@ -306,6 +339,7 @@ namespace RoadBuilderGame
             var slot = new Slot();
             var root = new GameObject("Background_" + name).transform;
             root.SetParent(transform, false);
+            slot.root = root.gameObject;
 
             for (int l = 0; l < Layers; l++)
             {
@@ -316,6 +350,8 @@ namespace RoadBuilderGame
                 sr.sortingOrder = Orders[l];
                 slot.layer[l] = sr;
             }
+            slot.ground = MakeDecor(root, "Ground", GroundOrder);
+            slot.ground.drawMode = SpriteDrawMode.Tiled; slot.ground.tileMode = SpriteTileMode.Continuous; slot.ground.enabled = false;
 
             slot.overlay = MakeDecor(root, "Overlay", OverlayOrder);
             slot.sun = MakeDecor(root, "Sun", SunOrder);
@@ -334,6 +370,7 @@ namespace RoadBuilderGame
             slot.feather.sharedMaterial = SpriteFactory.SpriteMaterial;
             slot.feather.sprite = FeatherSprite();
             slot.feather.sortingOrder = FillOrder;
+            slot.Clear();
             return slot;
         }
 

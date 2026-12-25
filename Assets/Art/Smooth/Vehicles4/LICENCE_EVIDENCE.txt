@@ -1,0 +1,6 @@
+Source: own work. Drawn from code in tools/art/vehicles4/*.swift (macOS CoreGraphics; the star glyph and the lettering
+"POLICE", "FIRE", "QX" and numbers use the macOS system font, rasterised into the pictures).
+No third-party pictures or pixels, no downloads, no image-generation model. The drawing code was written with an AI
+coding assistant. No real brands, badges or car models.
+Licence: own work. Credit not required.
+Created 2026-12-03. NOT yet reviewed by the asset-inspector.

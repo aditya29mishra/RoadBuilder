@@ -1,0 +1,1621 @@
+idea_1.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_IDEAS.md — picture 1
+Paint ONE landscape 3:2 game-art concept, around 1536x1024, for Road Builder Racer. Reference 1 defines the exact painted Summer world and warm upper-left light; reference 2 defines ONLY the exact blue/yellow race car and driver, not its UI. Straight side-on 2D game camera (no receding road perspective). No text, logos, UI, brush, labels, watermark. Painted semi-realistic arcade scenery, no dark outlines on scenery or road. 
+Identical geometry for the three Summer concepts: at far left the asphalt road is embedded flush in the foreground grassy land at about 78% of canvas height, with a narrow front lip of actual foreground grass overlapping the bottom edge and soft contact shading; the ground is solid continuous terrain down to the bottom of the image, NEVER a suspended strip of grass. Then at roughly x=30% the continuous thin band of dark gray asphalt with simple white dashed markings climbs gradually (slope less than 45 degrees) off the ground over a shallow valley, to elevated near-horizontal road at y=46% across the middle/right. This raised road is visibly borne by upright supports that extend all the way down to planted feet on the actual valley's foreground grass, not hanging or floating. Leave the road OPEN at the right around x=90%, a very short cantilever after the last support; no final wall, no jump ramp, no disconnected floating roadway. The blue-yellow race car with driver is completely visible driving right on the elevated road near the center. A few simple small gold coins above the road in front of car if desired; nothing in front of the car. Keep the thin road band and supports readable against layered distant scenery; supports calmer and darker than the car. Each independently supported piece is buildable in a game: repeatable continuous under-deck beam follows curved road, upright pillar every few meters with cap, modular middle stack and base. Show distinct support feet firmly planted in actual terrain, with soft contact and grass partly overlapping feet. Natural short abutment where road gradually leaves ground.
+
+Idea 1 — Classic masonry viaduct. Use a restrained warm gray stone and concrete structure: a slim continuous charcoal-gray segmented concrete/steel box-girder deck directly under asphalt (thin in side view), with modular stone-block piers topped by widening rectangular saddle caps supporting the deck. Several piers of visibly different heights have repeating masonry courses up the vertical shaft and broad masonry footings nestled in the foreground grass. Near the road's ground-to-air transition place a compact tapered stone abutment integrated into the ground; not a retaining wall beneath the grounded section. Open spaces between the pillars allow the Summer landscape to show through. A believable sturdy classic bridge, not a giant masonry wall. The right tip extends just a little beyond last pier.
+
+idea_2.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_IDEAS.md — picture 2
+Paint ONE landscape 3:2 game-art concept, around 1536x1024, for Road Builder Racer. Reference 1 defines the exact painted Summer world and warm upper-left light; reference 2 defines ONLY the exact blue/yellow race car and driver, not its UI. Straight side-on 2D game camera (no receding road perspective). No text, logos, UI, brush, labels, watermark. Painted semi-realistic arcade scenery, no dark outlines on scenery or road. 
+Identical geometry for the three Summer concepts: at far left the asphalt road is embedded flush in the foreground grassy land at about 78% of canvas height, with a narrow front lip of actual foreground grass overlapping the bottom edge and soft contact shading; the ground is solid continuous terrain down to the bottom of the image, NEVER a suspended strip of grass. Then at roughly x=30% the continuous thin band of dark gray asphalt with simple white dashed markings climbs gradually (slope less than 45 degrees) off the ground over a shallow valley, to elevated near-horizontal road at y=46% across the middle/right. This raised road is visibly borne by upright supports that extend all the way down to planted feet on the actual valley's foreground grass, not hanging or floating. Leave the road OPEN at the right around x=90%, a very short cantilever after the last support; no final wall, no jump ramp, no disconnected floating roadway. The blue-yellow race car with driver is completely visible driving right on the elevated road near the center. A few simple small gold coins above the road in front of car if desired; nothing in front of the car. Keep the thin road band and supports readable against layered distant scenery; supports calmer and darker than the car. Each independently supported piece is buildable in a game: repeatable continuous under-deck beam follows curved road, upright pillar every few meters with cap, modular middle stack and base. Show distinct support feet firmly planted in actual terrain, with soft contact and grass partly overlapping feet. Natural short abutment where road gradually leaves ground.
+
+Idea 2 — Child-built construction set trestle. Playful but grounded wooden toy construction modules: muted honey-brown timber beam deck under asphalt with small painted teal and ochre joinery connectors, wide square peg-and-socket cap, upright stacked wooden lattice / open-frame block tower modules with X-braces within each segment (not diagonal supports linking neighboring towers), chunky stable wide wooden feet firmly grounded. Towers vary by number of stacked repeatable square modules; no brightly saturated distractions. A low timber ramp/short stone abutment integrates into grass near lift-off. It must look like real child-built engineering, not floating blocks. No letters or numbers on parts.
+
+idea_3.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_IDEAS.md — picture 3
+Paint ONE landscape 3:2 game-art concept, around 1536x1024, for Road Builder Racer. Reference 1 defines the exact painted Summer world and warm upper-left light; reference 2 defines ONLY the exact blue/yellow race car and driver, not its UI. Straight side-on 2D game camera (no receding road perspective). No text, logos, UI, brush, labels, watermark. Painted semi-realistic arcade scenery, no dark outlines on scenery or road. 
+Identical geometry for the three Summer concepts: at far left the asphalt road is embedded flush in the foreground grassy land at about 78% of canvas height, with a narrow front lip of actual foreground grass overlapping the bottom edge and soft contact shading; the ground is solid continuous terrain down to the bottom of the image, NEVER a suspended strip of grass. Then at roughly x=30% the continuous thin band of dark gray asphalt with simple white dashed markings climbs gradually (slope less than 45 degrees) off the ground over a shallow valley, to elevated near-horizontal road at y=46% across the middle/right. This raised road is visibly borne by upright supports that extend all the way down to planted feet on the actual valley's foreground grass, not hanging or floating. Leave the road OPEN at the right around x=90%, a very short cantilever after the last support; no final wall, no jump ramp, no disconnected floating roadway. The blue-yellow race car with driver is completely visible driving right on the elevated road near the center. A few simple small gold coins above the road in front of car if desired; nothing in front of the car. Keep the thin road band and supports readable against layered distant scenery; supports calmer and darker than the car. Each independently supported piece is buildable in a game: repeatable continuous under-deck beam follows curved road, upright pillar every few meters with cap, modular middle stack and base. Show distinct support feet firmly planted in actual terrain, with soft contact and grass partly overlapping feet. Natural short abutment where road gradually leaves ground.
+
+Idea 3 — Living-tree bridge. Surprising nature-engineered structure: a subdued continuous laminated timber cradle directly below the gray asphalt, growing from regularly spaced robust upright living tree-trunk piers; each trunk has a broad fork-shaped saddle cap directly bearing the timber cradle, straight modular bark-ring shaft with repeated textured sections and visible spread buttress roots planted deeply into the valley's grass. Very limited small leaves along the LOWER trunks only, no canopy/branches above the roadway or in front of the car. The road emerges from grass via a compact stone-and-root abutment where the timber cradle starts. Muted brown and olive earthy natural colors versus the bright car; not a strip of turf hanging underneath, not unsupported. Each tree pier can stand alone and vary in height.
+
+idea_types.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/backgrounds-gpt/00_style_master.png, Docs/incoming-art/ui-gpt/home_concept_C.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_IDEAS.md — picture 4, retry for embedded ground transition
+Paint ONE landscape 3:2 (1536x1024) road-material concept comparison sheet for Road Builder Racer. Exactly two columns by four rows of equal panoramic 3:1 cells (eight different little straight side-view 2D scenes), with narrow unobtrusive pale gutters separating them. No text whatsoever, no labels, no headings, no numbers, no logos, no buttons, no brush, no watermark. Reference 1 defines the warm painted semi-realistic arcade world style with no outlines on world/road. Reference 2 defines the exact tiny side-on blue and yellow race car if included; ignore every UI element. Design the road/supports as the focus, not vehicles. Warm upper-left lighting where appropriate to the world.
+Each of the eight scenes uses the same readable side-on composition: the first third of the thin road band lies in the actual foreground terrain on the left, with a little foreground material overlapping its front edge and soft contact shadows. Land is continuous to the bottom of that scene, NO floating or hanging strips of terrain. The road then gently climbs off the ground (max 45 degrees), ending open at the right a short distance after its last upright pier. On the right half of EACH cell show at least TWO upright clearly grounded piers of different height, visibly attached to the under-deck, with cap, repeatable vertical middle and foot anchored in the foreground ground. The compact left abutment naturally blends into the terrain. Supports must be quieter than the road. Do not show floating terrain or unsupported floating roads, crossbars blocking the car, perspective, fences in front, or bridges whose piers are cropped at the bottom. Clearly distinct supporting materials and tones.
+Order exactly left to right, top to bottom:
+ROW 1 LEFT: SUMMER — grassy rural hills, asphalt gray with white dashes, dark segmented girder on gray masonry/concrete piers with block feet. ROW 1 RIGHT: WILD WEST — sandy ochre scrubland with mesas, compact earthen dirt road on timber trough beams and upright weathered mine-trestle towers with grounded feet.
+ROW 2 LEFT: WINTER — snowy firs and blue mountain silhouettes, compacted white snow road on pale frosted wood deck with upright ice-blue masonry piers planted into snowy terrain. ROW 2 RIGHT: DESERT — warm arid dunes, sand road with low stone-edged sandstone deck on tapered sandstone block piers rooted in sand.
+ROW 3 LEFT: CANDY LAND — frosted pastel confection hills, pink and cream candy road on wafer deck supported by upright muted candy-stick columns with wide gumdrop bases firmly embedded in frosting ground. ROW 3 RIGHT: NIGHT CITY — dark blue urban skyline, glowing teal grid road on a thin dark metal beam with upright futuristic metallic columns, small cyan accent joints and concrete feet anchored in a dark street.
+ROW 4 LEFT: MOON — stars and gray craters, pale moon dust road on a slim dust-filled lunar regolith tray and upright gray telescoping truss struts with broad lander feet rooted in moon dust. ROW 4 RIGHT: VOLCANO — red volcanic slopes, black lava-crust road with glowing orange cracks on muted dark basalt slab deck and upright solid hexagonal basalt pillars with wide feet on rocky volcanic ground.
+Every cell must be a separate small world and include a left ground-level road that smoothly turns into an elevated road physically supported from below. Use moderately detailed, bold readable silhouettes suitable for mobile game art. No text.
+
+Correction: every LEFT road section MUST be embedded flush in its own solid foreground ground surface, not elevated on top of a slab or on a raised block. Especially Night City: glowing cyan grid lies flush with the dark paved level ground at left; hide any girder and concrete base entirely behind the foreground ground there, with a soft overlapping dark paving edge. Only start the deck beam when the road climbs away from the ground. Make all eight elevated right tips visibly end inside their cells, with a short cantilever after the last pillar, not cut off by the cell edge. Every pillar must be planted in actual terrain. In Night City all distant buildings must have blank illuminated windows and absolutely no signs, glyphs, or lettering. Keep the exact 2 columns by 4 rows and eight worlds in order.
+
+
+mix_types.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_MIXES.md
+Create exactly ONE 1536x1024 landscape concept sheet, using attached image only for the road/deck/pillar designs and painted world style. All SIX equal panels arranged 2 columns x 3 rows; each has exactly two supporting pillars and a short open-ended overhang at right. No headings, cell numbers, captions, text, or watermark. The host terrain must completely surround and overlap the lower portion of every pillar footing, including foreground material piled against its base: keep the original bridge's footing design but partially bury it, never place it on top like a loose block. The left road itself is flush with host terrain and is visibly integrated into it. The only imported material is the narrow road plus its deck and two piers, never scenery or ground. No terrain material from the original world is allowed outside the narrow road surface. Follow the brief exactly:
+
+# Road Builder Racer: any road in any world
+
+The owner loves `Docs/incoming-art/roads-gpt/idea_types.png`. New question from the owner: the player may choose ANY road in ANY world, for example the candy road on the Moon.
+
+## The rule to paint
+- **The road brings its own bridge.** Road surface, deck and pillars look the same in every world (candy road = pink and white candy surface, wafer deck, striped candy pillars).
+- **The world brings the ground.** Wherever the road or a pillar foot touches the ground, the world's own ground covers it: on the Moon, grey dust and small rocks lie against
+  the candy road and are piled around the pillar feet. No candy ground, no candy hills and no sprinkles on the Moon.
+- **The world brings the light.** The same bridge gets a little of the world's light and colour, so it belongs there, but it stays easy to recognise.
+- The road must stand out clearly from the ground and the sky, also when both are light or both are dark (a thin light or dark edge is allowed).
+
+## Paint one picture
+`mix_types.png`, landscape, about 1536x1024: one sheet, 2 columns x 3 rows, clear gaps, no text, no logo. Same view as `idea_types.png`: the left part of the road lies in the ground,
+the right part rises on two pillars and ends open. Order, left to right, top to bottom:
+1. candy road on the Moon
+2. neon grid road in Summer (green meadow, daylight)
+3. snow road in the Desert
+4. lava crust road in Winter
+5. moon dust road in Candy Land
+6. asphalt road Underwater (sea floor, coral, light rays)
+
+Use `Docs/incoming-art/roads-gpt/idea_types.png` as the attached reference: each road, deck and pillar must match it. Save in `Docs/incoming-art/roads-gpt/` and add it to PROVENANCE.txt there.
+
+
+
+kits/asphalt.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — Group 1, asphalt (retry)
+Generate exactly ONE landscape 1536 x 1024 transparent PNG sprite sheet for the asphalt road kit only. The reference is for the material and style only (top left asphalt scene); do not recreate its scene or grid. The THREE separated sprites must match the exact canvas layout in the brief. A: a perfectly rectangular uniform horizontal road and girder band, extending beyond the frame on both left and right so it is cut flush at both image edges, top edge y=60, bottom edge y=330. Four white dash markings in the slightly top-down road portion, identical evenly spaced with symmetrical repeat across the seam. No vertical side end faces. B and C: flat top caps aligned to y=400, feet bottoms aligned to y=990; neither has a road on top. Absolutely no terrain, cast shadows or labels. All spaces outside the three sprites, including tower cross-brace openings, have alpha=0. Use exact 3:2 landscape.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| asphalt | Asphalt | Thin segmented dark box girder | Concrete saddle on stone-block courses; wide stone footing |
+
+Correction: absolutely no background whatsoever. The empty canvas is fully transparent RGBA alpha zero, not white, gray, black, a gradient, or a hazy halo. No cast shadows or ambient glow outside the three sharp isolated silhouettes. The space between the legs and bracing is genuinely transparent. Make the road band exactly horizontal and visibly extend across the entire width, from pixel x=0 to x=1535. The tower's shaft consists of two identical stacked X-braced modules, matching the upright straight stone legs with regular horizontal courses. Keep lower pieces separated.
+
+
+kits/candy.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — Group 1, candy
+Generate exactly ONE 1536 x 1024 landscape transparent PNG sprite sheet for the candy road kit only. Reference image row 3 left defines candy design only: pink-and-white diagonal striped surface, golden honey-wafer lattice deck, pink-and-cream candy-stick pillar, gumdrop foot. The THREE separated sprites must follow exact canvas coordinates in brief. A: perfectly rectangular uniform horizontal candy road and wafer band, extends beyond frame at both left and right so cut flush on both edges, top edge y=60 bottom edge y=330. Regular pink and white stripes and wafer diamond pattern that repeat at left-right seam; no special end cap or perspective side faces. B and C: top flat caps aligned y=400, base bottoms aligned y=990; slim pillar has straight constant-width candy cane shaft, evenly spaced repeating diagonal stripes and an isolated pink gumdrop foot. Tower uses two identical straight candy-striped legs with two stacked identical cross-braced wafer modules, matching wafer cap and gumdrop feet. No terrain or scattered candies. Transparent alpha zero outside crisp cutout silhouettes INCLUDING openings, no shadows, no haze, no halos, no background gradient, no labels. Apply all the shared layout rules below; the asphalt-specific white dash rule does not apply to candy.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| candy | Candy | Wafer beam beneath frosting or candy tiles | Wafer cap, striped candy-stick sections, gumdrop foot |
+
+
+kits/cobblestone.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — cobblestone
+Create ONE 1536x1024 landscape RGBA sprite sheet for cobblestone only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Cool gray-blue rounded cobbles with dark joints, clearly distinct from asphalt; carved pale stone impost and shallow repeating rib.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| cobblestone | Cobblestone | Shallow cobbled stone arch-rib beam | Carved impost cap, stacked masonry blocks, plinth |
+
+
+kits/dirt.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — dirt
+Create ONE 1536x1024 landscape RGBA sprite sheet for dirt only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Warm dusty ochre compacted earth, weathered timber, small embedded earth texture; not loose gravel.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| dirt | Dirt | Weathered timber trough with restrained edging | Bolted saddle, upright timber X-brace modules, stone pads |
+
+
+kits/gravel.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — gravel
+Create ONE 1536x1024 landscape RGBA sprite sheet for gravel only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Coarse angular gray and taupe aggregate, small stones in steel tray; not cobblestones.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| gravel | Gravel | Perforated dark steel ballast tray | Steel cap, square lattice stack, concrete foot |
+
+
+kits/mud.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — mud
+Create ONE 1536x1024 landscape RGBA sprite sheet for mud only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dark rich earthy wet brown mud with moist highlights and restrained shallow ruts; no puddles outside strip.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| mud | Mud | Shallow timber-and-steel mud trough | Broad timber crosshead, bundled upright stakes, wide sunk raft foot |
+
+
+kits/grass-trail.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — grass-trail
+Create ONE 1536x1024 landscape RGBA sprite sheet for grass-trail only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Green dense grassy trail with a narrow worn central track; turf is strictly confined to the road surface, no hanging grass strip, roots only part of base.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| grass-trail | Grass trail | Slatted timber tray carrying a thin turf surface; no dangling turf | Forked wooden saddle, modular straight bark shaft, rooted base |
+
+
+kits/sand.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — sand
+Create ONE 1536x1024 landscape RGBA sprite sheet for sand only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Fine golden desert sand, smooth compacted texture and low sandstone edge, no dune or scenery.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| sand | Sand | Sandstone-edged shallow slab | Stone cap, tapered sandstone block courses, buried broad footing |
+
+
+kits/beach.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — beach
+Create ONE 1536x1024 landscape RGBA sprite sheet for beach only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Warm pale beige beach sand with tiny shell flecks confined inside the road surface, weathered driftwood and rope.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| beach | Beach | Driftwood plank trough with rope-bound edge | Driftwood saddle, stacked timber post sleeves, wide sunken base |
+
+
+kits/salt-flat.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — salt-flat
+Create ONE 1536x1024 landscape RGBA sprite sheet for salt-flat only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Pale chalky off-white polygonal cracked salt crust, slight pearly warm tint, no icy blue.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| salt-flat | Salt flat | Pale salt-crust tray over a thin bleached beam | Crystal-white cap, layered salt-block stack, squat pale plinth |
+
+
+kits/snow.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — snow
+Create ONE 1536x1024 landscape RGBA sprite sheet for snow only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Soft bright white compacted snow, slight cool blue undertones, frosted timber; no craters or rocks or snow piles by feet.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| snow | Snow | Frosted wooden deck | Ice-capped stone saddle, blue ice-masonry courses, broad snowy base |
+
+
+kits/ice.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — ice
+Create ONE 1536x1024 landscape RGBA sprite sheet for ice only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Smooth blue glassy ice with restrained fine trapped bubbles and a dark underside; not snowy or crystalline.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| ice | Ice | Clear blue glassy ice slab with dark underside | Flat frosted cap, repeating translucent ice blocks, wide ice foot |
+
+
+kits/ice-crystals.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — ice-crystals
+Create ONE 1536x1024 landscape RGBA sprite sheet for ice-crystals only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Angular icy crystals embedded in a smooth thin drivable surface, faceted cyan and lilac crystalline rib; no large spikes above the road.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| ice-crystals | Ice crystals | Faceted pale-blue crystalline rib | Crystal saddle, repeating hexagonal crystal shaft, clustered grounded crystal base |
+
+
+kits/ice-bridge.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — ice-bridge
+Create ONE 1536x1024 landscape RGBA sprite sheet for ice-bridge only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dense frosted ice slab with subtle ridge bands, thick reinforced translucent blue-white structural segments; very different from smooth clear ice.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| ice-bridge | Ice bridge | Reinforced frozen slab with subtle icy ridges | Wide ice head, translucent frozen-column segments, chunky frozen foot |
+
+
+kits/glass.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — glass
+Create ONE 1536x1024 landscape RGBA sprite sheet for glass only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Tinted pale turquoise transparent glass deck with thin gray metal rim, laminated glass column panels; preserve open braces.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| glass | Glass | Transparent tinted glass slab in a thin steel rim | Metal saddle, clear laminated-glass column modules, steel base plate |
+
+
+kits/wooden-bridge.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — wooden-bridge
+Create ONE 1536x1024 landscape RGBA sprite sheet for wooden-bridge only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Natural warm brown parallel wooden plank surface, timber beams and stacked timber X braces; no earth.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| wooden-bridge | Wooden bridge | Continuous timber beams and plank ends | Timber cap, stacked X-braced trestle modules, wide wood-and-stone feet |
+
+
+kits/rope-bridge.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — rope-bridge
+Create ONE 1536x1024 landscape RGBA sprite sheet for rope-bridge only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Bamboo-like wood slats with thick twisted rope directly below, rope lashings; keep strip perfectly level, not sagging.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| rope-bridge | Rope bridge | Tensioned rope-supported planks; shallow segmented rope underside | Rope-wrapped crosshead, upright paired timber modules, anchored timber feet; each pier stands alone |
+
+
+kits/rail-track.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — rail-track
+Create ONE 1536x1024 landscape RGBA sprite sheet for rail-track only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Steel rails and brown sleepers with a slim gray truss understructure; no train or text.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| rail-track | Rail track | Ties and twin rails on a slim truss girder | Rail saddle, repeated riveted steel lattice, stone footing |
+
+
+kits/metal-plates.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — metal-plates
+Create ONE 1536x1024 landscape RGBA sprite sheet for metal-plates only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Cool brushed steel flat plate surface with regular rivet seams, bolted gray steel box structure.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| metal-plates | Metal plates | Bolted steel plate girder | Rectangular steel cap, riveted stacked box columns, bolted concrete foot |
+
+
+kits/conveyor.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — conveyor
+Create ONE 1536x1024 landscape RGBA sprite sheet for conveyor only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dark charcoal rubber belt with repeated understated rib pattern, visible small evenly spaced rollers below.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| conveyor | Conveyor | Dark roller cassette and continuous belt | Roller-bed saddle, industrial frame modules, broad anchored foot |
+
+
+kits/electric-rail.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Docs/incoming-art/roads-gpt/idea_types.png (style)
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — electric-rail
+Create ONE 1536x1024 landscape RGBA sprite sheet for electric-rail only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with this road type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dark insulated conducting rail with warm amber thin indicator accents, repeating ceramic insulator rings.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+Applicable row:
+| electric-rail | Electric rail | Insulated dark rail beam with warm indicator strips | Insulated saddle, repeatable ceramic-ring metal column, grounded concrete pedestal |
+
+
+world-pillars/farm.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png (layout); Assets/Art/Smooth/Backgrounds/Painted/farm/bg_farm_near.png (style)
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — farm
+Create ONE 1536x1024 true-transparent game sprite sheet, FARM world pillars ONLY. Image 1 (approved asphalt kit) is exact layout reference: reproduce ONLY its two lower pillar sprites at the same pixel positions, dimensions and alignment, replacing their material; OMIT the entire road strip and make the upper 400 rows completely empty alpha zero. Image 2 is the farm world's near layer for painted colours and material inspiration only; do not include any scenery, grass, trees, fences, hay, terrain or background. Center slim pillar x420 and high tower x1090, with flat plain caps y400 (never higher), feet y990 and straight equal modular shafts. Left narrow red-painted wood post with repeating white X brace panels; right two red wooden legs with repeated white X bracing, transparent holes between, fieldstone foot on both. No terrain at the bottoms. Clean isolated cutouts, no text or labels, no cast shadow. Follow the shared brief exactly:
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+| farm | Red barn planks with white painted X braces, field-stone foot |
+
+
+world-pillars/spring-blossom.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/spring-blossom/bg_spring-blossom_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — spring-blossom (retry)
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world spring-blossom, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| spring-blossom | Pale carved garden stone with a thin winding blossom vine in the relief, soft pink accents |
+
+Correction: ensure genuine empty transparent alpha between pieces and through tower. Upper 400 pixels completely empty, NO road strip; move the two flat caps to y400 or slightly below, keep feet around y990. Make the repeating shaft and tower modular and match the material precisely.
+
+
+world-pillars/autumn-leaves.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/autumn-leaves/bg_autumn-leaves_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — autumn-leaves
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world autumn-leaves, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| autumn-leaves | Warm brown oak beams with copper bands, mossy old stone foot |
+
+
+world-pillars/christmas.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/christmas/bg_christmas_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — christmas
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world christmas, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| christmas | Dark green painted timber with red bands and small warm bulbs, stone foot with a light frost |
+
+
+world-pillars/canyon.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/canyon/bg_canyon_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — canyon
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world canyon, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| canyon | Layered red and orange canyon rock, cut into even blocks, rust-coloured iron braces |
+
+
+world-pillars/mars.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/mars/bg_mars_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — mars
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world mars, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| mars | Rust-red rock blocks with light grey space-base metal frames and braces |
+
+
+world-pillars/cave.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/cave/bg_cave_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — cave
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world cave, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| cave | Dark blue-grey rock columns with small glowing turquoise crystals set in at equal steps |
+
+
+world-pillars/night-city.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Assets/Art/Smooth/Backgrounds/Painted/night-city/bg_night-city_near.png
+Prompt: Docs/road-art-brief/PROMPT_WORLD_PILLARS.md — night-city
+Create ONE 1536x1024 true-transparent PNG game sprite sheet for world night-city, PILLARS ONLY. Image 1 is the approved asphalt kit layout. Reproduce ONLY its two lower sprites (B and C) in precisely the same pixel position and size; OMIT its entire horizontal road strip. Upper 400 pixels of the canvas must remain completely empty alpha zero. Image 2 is this world's near layer, used only for painted colours and materials; do not import scenery, plants, terrain, or background. Slim pillar center x420 and high tower center x1090, both have flat plain caps starting at y400, feet ending at y990. Straight equal-width repeating shaft modules. Tower has two straight legs with repeated cross braces and fully transparent gaps. No ground, no snow piles, no labels, no cast shadow or halo. Create the specified materials below, matching the world reference.
+
+# Pillars that belong to a world
+
+The owner decided: the pillars come from the WORLD, only the road comes from the road choice. Most worlds already have fitting pillars from the road sets. These eight need their own.
+
+## One picture per world: `Docs/incoming-art/roads-gpt/world-pillars/<world>.png`, landscape 1536x1024, REAL transparent background
+Same layout, sizes and style as parts B (slim pillar, centre x = 420) and C (high tower, centre x = 1090) in `PROMPT_ROAD_KITS.md`, both between y = 400 and y = 990. Leave everything above y = 400
+empty: NO road strip. Attach `kits/asphalt.png` as the layout reference and the world's near layer (`Assets/Art/Smooth/Backgrounds/Painted/<world>/bg_<world>_near.png`, read only) as the reference for colours and materials.
+The shaft must be straight and made of equal repeating parts, because the game repeats it for roads of any height. Any colour of road may lie on top, so keep the cap plain and flat.
+No ground, no plants or snow piles round the feet, no shadow on the background, no text, no outline.
+
+
+Applicable row:
+| night-city | Dark blue steel with riveted edges and small warm yellow lamps at equal steps |
+
+
+kits/moon-dust.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — moon-dust
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for moon-dust only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Grey lunar regolith, substantially greyer and darker than snow: dry silvery charcoal-gray dust and repeated small shallow round impact craters, visibly recognizable at game scale. No snow/frost. Gray lunar alloy tray with truss and lander feet matching style reference.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| moon-dust | Moon dust | Dust-filled shallow alloy tray on a lightweight truss | Lander saddle, repeating gray telescoping lattice struts, broad landing foot |
+
+
+kits/lava-crust.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — lava-crust
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for lava-crust only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Charcoal solid basalt surface with distinct irregular thin orange glowing cracks (not molten river); dark cooled basalt supports.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| lava-crust | Lava crust | Basalt slab deck with sparse glowing cracks above | Dark basalt cap, stacked hexagonal basalt shaft modules, solid volcanic-rock footing |
+
+
+kits/cloud.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — cloud
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for cloud only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Soft solid white and pale blue condensed cloud surface with understated cloud-cradle rib and repeated soft-core modules. No drifting wisps or floating landscape.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| cloud | Cloud | Pale solid cloud-cradle rib with a discreet lower edge | Compact cloud saddle, upright condensed-cloud modules with a visible soft core, broad grounded cloud foot |
+
+
+kits/coral.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — coral
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for coral only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Muted coral-pink, peach and limestone with porous rounded supports, solid drivable surface, no freestanding coral plants.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| coral | Coral | Muted coral-limestone tray | Rounded coral saddle, stacked porous limestone columns, broad reef base |
+
+
+kits/neon-grid.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — neon-grid
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for neon-grid only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Match cyan glowing grid over dark metal in the style reference, dark upright metal columns with small cyan accents.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| neon-grid | Neon grid | Thin dark metal grid carrier with restrained cyan accents | Lit cap, vertical metallic column segments, concrete plinth |
+
+
+kits/haunted-shadow.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — haunted-shadow
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for haunted-shadow only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Deep desaturated violet-charcoal dark shadow surface over wrought-iron rib, gothic stone modules, subtle spectral edge, no ghosts.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| haunted-shadow | Haunted shadow | Dark translucent surface over subdued wrought-iron rib | Gothic stone cap, dark carved stone shaft modules, rooted stone base |
+
+
+kits/magnetic-rail.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — magnetic-rail
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for magnetic-rail only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Smooth futuristic dark silver maglev guideway with paired restrained blue accent lines, magnet cap, telescoping hexagonal metal modules; no neon grid.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| magnetic-rail | Magnetic rail | Sleek dark maglev guideway with subtle blue accents | Magnet housing cap, telescoping hexagonal tower modules, heavy footing |
+
+
+kits/spring-road.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — spring-road
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for spring-road only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Neutral steel drivable band with small visible spring cartridges and repeated telescoping damper sleeve modules.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| spring-road | Spring road | Slim flexible deck with small spring cartridges | Broad spring saddle, stacked telescoping damper sleeves, weighted base |
+
+
+kits/sticky-candy.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — sticky-candy
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for sticky-candy only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Amber-orange glossy sticky toffee surface, hardened lattice, caramel columns, distinct from pink candy and golden liquid honey.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| sticky-candy | Sticky candy | Thin hardened toffee lattice beneath the sticky surface | Candy collar, stacked amber toffee-column segments, broad caramel base |
+
+
+kits/honey.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — honey
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for honey only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Golden translucent amber honey liquid surface held in shallow glass trough, wax honeycomb cap and hexagonal column blocks; no spills.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| honey | Honey | Amber glass trough containing a shallow honey surface | Honeycomb cap, repeated hexagonal wax-like column blocks, solid honeycomb foot |
+
+
+kits/floating-islands.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — floating-islands
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for floating-islands only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Rough gray-brown rock surface, weathered stone or timber beam and basalt rock shaft with layered course texture. No actual surrounding islands or terrain.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| floating-islands | Floating islands | Thin weathered rock beam or timber cradle between surfaces | Stone cradle, modular basalt-rock column, broad foot anchored to actual terrain |
+
+
+kits/sea-water.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — sea-water
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for sea-water only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Clear deep ocean-blue level seawater, gentle repeatable water highlights inside transparent blue trough, marine steel/stone supports. No scenery or spills.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| sea-water | Sea water | Transparent blue trough with slight water highlights | Steel/stone crosshead, stacked marine pier sections, broad seabed footing |
+
+
+kits/river.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — river
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for river only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Fresh greenish turquoise river water in narrow timber and stone flume, subtle flowing ripple pattern, no river banks.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| river | River | Narrow timber or stone flume carrying shallow flowing water | Flume saddle, upright timber/stone pile modules, rock foot embedded in the riverbank or bed |
+
+
+kits/fragile-paper.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — fragile-paper
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for fragile-paper only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Light off-white paper road, folded kraft cardboard edge and corrugated paper beam, repeated honeycomb-paper triangular modules and origami foot.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| fragile-paper | Fragile paper | Folded corrugated-paper beam with kraft edge | Folded cap, repeatable triangular honeycomb-paper column, origami-style broad base |
+
+
+kits/oil.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — oil
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for oil only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dark near-black brown oil slick with subtle iridescent highlights, contained dark metal channel, heavy industrial supports.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| oil | Oil | Dark shallow metal channel with an oil sheen | Industrial saddle, layered steel column modules, heavy containment footing |
+
+
+kits/acid.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — acid
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for acid only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Restrained chartreuse green liquid acid in dark ceramic trough with corrosion-resistant alloy supports. No hazard lettering or drips.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| acid | Acid | Corrosion-resistant dark ceramic trough with a subtle green surface | Ceramic saddle, shielded alloy column segments, wide sealed base |
+
+
+kits/lava-river.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — lava-river (retry)
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for lava-river only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Bright flowing red-orange molten liquid surface, heat-resistant dark basalt flume, refractory saddle. Much more liquid than lava crust, no spill.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| lava-river | Lava river | Heat-resistant dark basalt flume holding a thin molten surface | Refractory saddle, layered basalt columns, massive cooled-rock base |
+
+Correction: ensure genuine empty transparent alpha between pieces and through tower. Perfectly level strip reaches both edges and the exact approved three-sprite layout. Make the repeating shaft and tower modular and match the material precisely.
+
+
+kits/magma-bridge.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/roads-gpt/kits/asphalt.png; Docs/incoming-art/roads-gpt/idea_types.png
+Prompt: Docs/road-art-brief/PROMPT_ROAD_KITS.md — magma-bridge
+Create exactly ONE 1536x1024 landscape RGBA sprite sheet for magma-bridge only. Image 1 is the EXACT APPROVED LAYOUT template: replace its asphalt and stone materials with the specified type, preserve its geometry, three sprite positions and sizes. Image 2 is the approved painted style and material reference, not a layout template. No scene, labels, or unrelated artwork. The strip is a straight level rectangular band cut flush by BOTH canvas edges, no end faces, with repeatable matching left-right pattern. Keep three sprites isolated: full-width strip near top, narrow upright pillar below left, wide two-leg high tower below right, using two identical stacked cross-braced or arch modules and transparent openings. Alpha=0 everywhere outside silhouettes, no backdrop or cast shadow. The asphalt-specific lane markings do not apply to this type. Maintain the approved top strip y~80-309 and matching lower cap and foot placements from image 1. The road must look clearly distinct from every other material. Dark obsidian-like black-purple solid slab with restrained warm veins and luminous underside, cooled-magma supports; not bright flowing lava.
+
+# Road sets: one picture per road type
+
+The owner approved `idea_types.png` and `mix_types.png`: every road type brings its own surface, deck and pillars, in any world. Now paint the real game pieces.
+The game cuts the pieces out of each picture and repeats them, so the layout must be exact.
+
+## One picture per road type: `Docs/incoming-art/roads-gpt/kits/<id>.png`, landscape 1536x1024, REAL transparent background
+**A. Road strip**, across the full width, touching the left AND the right edge, between y = 60 and y = 330:
+- Perfectly level and straight, the same thickness everywhere. Straight side view, camera a little above the road.
+- Upper 45 percent: the road surface seen slightly from above, with a thin light far edge. Lower 55 percent: the front side of the deck or beam that carries it.
+- An even pattern that can repeat: the left edge must continue into the right edge. No single special detail, no end piece, no pillar, nothing hanging below the deck.
+- Asphalt: a dark grey lane with four evenly spaced white dashes.
+**B. Slim pillar**, centred at x = 420, between y = 400 and y = 990, about 290 px wide at the cap and foot, shaft about 200 px wide:
+- Top 110 px: the cap that holds the deck (flat top). Then a perfectly straight, vertical shaft of about 340 px made of equal repeating parts (all rows of the shaft the same width). Bottom 140 px: the foot.
+**C. High tower**, centred at x = 1090, between y = 400 and y = 990, about 480 px wide, shaft about 400 px wide:
+- The same material and style, but clearly made for very high roads: two legs with strong cross bracing or arches between them. Same three zones as the slim pillar: cap, straight repeating shaft, foot.
+- The gaps between the legs are transparent.
+
+Rules for all pictures: painted semi-realistic arcade style of `idea_types.png` (attach it as the reference), warm light from the upper left, no outline, no ground, no grass, no plants or snow
+piles around the feet (the game adds the ground of the world), no shadow on the background, no text, no car. Colours a little calmer than the cars. A, B and C never touch each other.
+
+Check each picture yourself: strip level and touching both side edges, shaft straight and repeating, background really transparent. Repaint once if not.
+Add each file to `Docs/incoming-art/roads-gpt/PROVENANCE.txt`.
+
+
+
+Applicable row:
+| magma-bridge | Magma bridge | Dark obsidian rib with a restrained warm underside | Broad obsidian cap, repeatable cooled-magma column blocks, buttressed volcanic foot |
+

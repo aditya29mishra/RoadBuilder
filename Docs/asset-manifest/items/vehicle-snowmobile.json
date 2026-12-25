@@ -50,13 +50,25 @@
    "from": "ready",
    "to": "ready",
    "note": "inspector: smooth redo imported to Vehicles3 (smooth_status needs_work -> ready, q3.5), reproduces byte for byte, ppu 112 bilinear ASTC5x5: reads clearly: tracked pod, cowl, windshield, upright rider"
+  },
+  {
+   "date": "2026-12-03",
+   "from": "ready",
+   "to": "ready",
+   "note": "implementer, at the user's request: smooth art replaced by the code-drawn Vehicles4 redraw (was Assets/Art/Smooth/Vehicles3/); self-rated 3; NOT inspector-reviewed"
+  },
+  {
+   "date": "2026-12-25",
+   "from": "ready",
+   "to": "ready",
+   "note": "implementer, at the user's request: smooth art replaced by the arcade set cut from the user's ChatGPT sheet, with the shared animated driver (was Assets/Art/Smooth/Vehicles4/); NOT inspector-reviewed"
   }
  ],
  "smooth_status": "ready",
- "smooth_quality": 3.5,
- "smooth_scale": 7,
- "smooth_ppu": 112,
- "smooth_project_path": "Assets/Art/Smooth/Vehicles3/",
- "smooth_licence": "own work (procedural, tools/art/make_vehicles3.py)",
- "smooth_licence_evidence": "Assets/Art/Smooth/Vehicles3/LICENCE_EVIDENCE.txt"
+ "smooth_quality": 4,
+ "smooth_scale": 1,
+ "smooth_ppu": 300,
+ "smooth_project_path": "Assets/Art/Smooth/Vehicles5/",
+ "smooth_licence": "AI-generated (ChatGPT, user's account); user-approved exception",
+ "smooth_licence_evidence": "Assets/Art/Smooth/Vehicles5/LICENCE_EVIDENCE.txt"
 }

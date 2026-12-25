@@ -16,18 +16,40 @@ MonoBehaviour:
   mood: 0
   artStyle: 1
   excludeFromRemix: 1
-  sky: {fileID: 21300000, guid: 390a9916917ad4a42bb1db8f220547dc, type: 3}
-  far: {fileID: 21300000, guid: 3b9b890f10f4d4eb4962ff93ecbce117, type: 3}
-  mid: {fileID: 21300000, guid: 5980eb9eb2f3b4e2a969889c4dc135be, type: 3}
-  near: {fileID: 21300000, guid: af253ece10457488895fe4879f061147, type: 3}
-  sun: {fileID: 21300000, guid: 62d923da297be48238771e4cf9fd5088, type: 3}
-  clouds: []
+  sky: {fileID: 21300000, guid: baf16d79664ea4a4c9ce95dbb826b7a1, type: 3}
+  far: {fileID: 21300000, guid: d4402b7921c9447868969222b15ac99e, type: 3}
+  mid: {fileID: 21300000, guid: 77590306e391445888d65e4e129426f0, type: 3}
+  near: {fileID: 21300000, guid: 45497f709cd914be2b4757c95c660e22, type: 3}
+  sun: {fileID: 21300000, guid: eb68e24980b1940f9913765d0291e2e8, type: 3}
+  clouds:
+  - {fileID: 21300000, guid: f09907b775b9540bca498396243974c9, type: 3}
+  - {fileID: 21300000, guid: 00afb9e4a23034610988d821fbc3f032, type: 3}
+  - {fileID: 21300000, guid: 377dd87308bc14c829acc3edfbe07084, type: 3}
+  - {fileID: 21300000, guid: 2ab6042b7172543aca9fd455173b7e0c, type: 3}
   cloudScroll: 0.08
   overlay: {fileID: 0}
   nearAlternates: []
-  groundFill: {r: 0.38431373, g: 0.6313726, b: 0.2627451, a: 1}
+  groundFill: {r: 0.38039216, g: 0.43137255, b: 0.047058824, a: 1}
+  ground: {fileID: 21300000, guid: adba9ec99abdd49bd91fb1e62769a3ea, type: 3}
+  verge: {fileID: 2800000, guid: ba8ace8afc6214377bc62b3af8cb1407, type: 3}
+  pillars: {fileID: 2800000, guid: e21cf8e660bcd4386a30a73a77d75085, type: 3}
+  slim:
+    x: 4
+    y: 2
+    w: 123
+    h: 245
+    cap: 57
+    foot: 197.6
+  tower:
+    x: 137
+    y: 2
+    w: 228
+    h: 245
+    cap: 77
+    foot: 157.6
+  light: {r: 0.9198809, g: 0.9446915, b: 0.76088893, a: 1}
   scroll:
   - 0
   - 0.2
   - 0.4
-  - 0.8
+  - 1

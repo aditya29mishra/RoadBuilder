@@ -19,7 +19,12 @@ namespace RoadBuilderGame.UI
 
         public void Populate(CatalogKind kind, Action<CatalogEntry> onTap)
         {
-            for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
+            for (int i = content.childCount - 1; i >= 0; i--) 
+            {
+                // Destroy waits until the end of the frame: take the old cards out of the row now, or Reveal measures them too.
+                var old = content.GetChild(i).gameObject;
+                old.transform.SetParent(null, false); Destroy(old);
+            }
             _cards.Clear();
 
             var catalog = AssetCatalog.Load();

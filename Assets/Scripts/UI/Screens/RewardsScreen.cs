@@ -73,7 +73,7 @@ namespace RoadBuilderGame.UI
             dailyRewardGems.SetText("+{0}", m.DailyGems);
             dailyButtonLabel.SetText(m.DailyAvailable ? "CLAIM" : "COME BACK TOMORROW");
             dailyButtonLabel.color = theme.GetColor(m.DailyAvailable ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
-            dailyButtonImage.sprite = theme.GetSprite(m.DailyAvailable ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonArcadeDisabled);
+            dailyButtonImage.sprite = theme.GetSprite(m.DailyAvailable ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
             dailyButton.interactable = m.DailyAvailable;
 
             for (int i = 0; i < missions.Length; i++)
@@ -95,7 +95,7 @@ namespace RoadBuilderGame.UI
                 else row.claimLabel.SetText("{0}/{1}", v.progress, v.target);
                 row.claimLabel.color = theme.GetColor(claimable ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
                 row.claim.interactable = claimable;
-                row.claimImage.sprite = theme.GetSprite(claimable ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonArcadeDisabled);
+                row.claimImage.sprite = theme.GetSprite(claimable ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
             }
         }
     }

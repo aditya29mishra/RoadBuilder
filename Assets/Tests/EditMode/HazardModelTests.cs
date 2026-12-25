@@ -15,43 +15,92 @@ namespace RoadBuilderGame.Tests
             var m = new RoadEaterModel(d); m.Reset(7u); m.BeginWarn(); m.StartChase(carS, roadBehind); return m;
         }
 
-        [Test]
-        public void Eater_RatioTable_MatchesSpec()
+        /// <summary>Drives at a constant speed until <paramref name="until"/> or the time is up. Returns the car's distance.</summary>
+        private static float Drive(RoadEaterModel m, float carS, float speed, float seconds, Func<bool> until = null, bool airborne = false)
         {
-            var d = Monster();
-            Assert.AreEqual(0.85f, d.Ratio(3f), 1e-4f);
-            Assert.AreEqual(0.85f, d.Ratio(6f), 1e-4f);
-            Assert.AreEqual(1f, d.Ratio(18f), 1e-4f);
-            Assert.AreEqual(1.125f, d.Ratio(27f), 1e-4f);
-            Assert.AreEqual(0.9f, d.Ratio(40f), 1e-4f);
-            Assert.LessOrEqual(d.maxSpeedRatio, 1.25f);
+            for (int i = 0; i < seconds * 60f && (until == null || !until()); i++) { carS += speed / 60f; m.Tick(1f / 60f, carS, speed, airborne, false); }
+            return carS;
+        }
+
+        [Test]
+        public void Signature_InterruptedAttack_StopsAndRestsBeforeTheNext()
+        {
+            var v = ScriptableObject.CreateInstance<EaterVariantSO>(); v.firstAfterSeconds = 0.1f; v.tellSeconds = 1f; v.activeSeconds = 2f; v.everySeconds = 5f;
+            var go = new GameObject("r"); var h = new EaterHost { Road = go.AddComponent<RoadBuilder>() }; var sig = new ScanSignature();
+            try
+            {
+                sig.Begin(v, h, 1u); for (int i = 0; i < 15; i++) sig.Tick(0.05f, true); Assert.IsTrue(sig.Busy);
+                sig.Interrupt(); Assert.IsFalse(sig.Busy); for (int i = 0; i < 60; i++) sig.Tick(0.05f, true); Assert.IsFalse(sig.Busy, "3 s later it still rests");
+                for (int i = 0; i < 50; i++) sig.Tick(0.05f, true); Assert.IsTrue(sig.Busy, "then it attacks again");
+            }
+            finally { for (GameObject o; (o = GameObject.Find("EaterSig0")) != null;) UnityEngine.Object.DestroyImmediate(o); UnityEngine.Object.DestroyImmediate(go); UnityEngine.Object.DestroyImmediate(v); }
         }
 
         [Test]
         public void Eater_SpawnsBehind_AndKeepsMinimumGap()
         {
             var d = Monster();
-            Assert.AreEqual(32f, Chase(d).Gap, 1e-3f);
-            Assert.AreEqual(18f, Chase(d, 1000f, 10f).Gap, 1e-3f, "less than 18 m of road behind: never closer than the target gap");
-            Assert.AreEqual(25f, Chase(d, 1000f, 25f).Gap, 1e-3f, "road shorter than 32 m: spawn at the oldest road");
+            Assert.AreEqual(d.startGap, Chase(d).Gap, 1e-3f);
+            Assert.AreEqual(d.targetGap, Chase(d, 1000f, 2f).Gap, 1e-3f, "little road behind: never closer than the stalk gap");
+            Assert.AreEqual(15f, Chase(d, 1000f, 15f).Gap, 1e-3f, "less road than the start gap: spawn at the oldest road");
         }
 
         [Test]
-        public void Eater_MovingCar_HoldsGap_NeverBites_NeverEntersProtectedZone()
+        public void Eater_Stalk_TheGapIsNeverConstant()
         {
-            var d = Monster(); var m = Chase(d); int bites = 0; m.Raised += e => { if (e == EaterEvent.Bite) bites++; };
-            float carS = 1000f, minGap = 999f; float speed = 5f;
-            for (int i = 0; i < 60 * 70; i++)          // 70 s at 60 fps, speed curve 5 -> 11.5 m/s
+            var d = Monster(); d.surgeIntervalMin = d.surgeIntervalMax = 60f; var m = Chase(d); float carS = Drive(m, 1000f, 9f, 8f), lo = 99f, hi = 0f;
+            for (int i = 0; i < 60 * 8; i++) { carS += 9f / 60f; m.Tick(1f / 60f, carS, 9f, false, false); lo = Mathf.Min(lo, m.Gap); hi = Mathf.Max(hi, m.Gap); }
+            Assert.Greater(hi - lo, 1f, "it creeps closer and drops back"); Assert.Less(hi, d.targetGap + 3f); Assert.Greater(lo, d.snapGap);
+        }
+
+        [Test]
+        public void Eater_LungeRhythm_FirstOnesMiss_TheThirdBitesACarThatOnlyDrives()
+        {
+            foreach (float speed in new[] { 5f, 8f, 11.5f, 16f })
             {
-                speed = Mathf.Min(11.5f, speed + 0.02f / 60f * speed * 60f * (1f / 60f));
-                carS += speed / 60f; m.Tick(1f / 60f, carS, speed, false, false);
-                Assert.LessOrEqual(m.EatFront, carS - d.protectedZone + 1e-3f);
-                Assert.LessOrEqual(m.Speed, d.maxSpeedRatio * Mathf.Max(speed, d.vFloor) + 4f * 2f / 60f + 1e-3f, "cap 1.25 x v_ref (plus one frame of accel lag)");
-                minGap = Mathf.Min(minGap, m.Gap);
+                var d = Monster(); var m = Chase(d); int tells = 0, chomps = 0, bites = 0, recovers = 0; float tell = -1f, minTell = 99f, t = 0f, min = 99f;
+                m.Raised += e =>
+                {
+                    if (e == EaterEvent.SurgeTelegraph) { tells++; tell = t; } if (e == EaterEvent.SurgeStart) minTell = Mathf.Min(minTell, t - tell);
+                    if (e == EaterEvent.Chomp) { chomps++; min = Mathf.Min(min, m.Gap); } if (e == EaterEvent.Bite) bites++; if (e == EaterEvent.SurgeEnd) recovers++;
+                };
+                float carS = 1000f; for (int i = 0; i < 60 * 45 && bites == 0; i++) { t += 1f / 60f; carS += speed / 60f; m.Tick(1f / 60f, carS, speed, false, false); Assert.LessOrEqual(m.EatFront, carS - d.protectedZone + 1e-3f); }
+                Assert.AreEqual(3, tells, "speed " + speed); Assert.AreEqual(2, chomps); Assert.AreEqual(2, recovers); Assert.AreEqual(1, bites);
+                Assert.GreaterOrEqual(minTell, 1.2f - 1e-3f, "the crouch is long enough to react"); Assert.Greater(min, d.biteReach); Assert.Less(min, 6f, "the misses are close");
             }
-            Assert.AreEqual(0, bites);
-            Assert.GreaterOrEqual(minGap, d.snapGap);
-            Assert.That(m.Gap, Is.InRange(14f, 26f), "the controller holds the gap near the 18 m target");
+        }
+
+        [Test]
+        public void Eater_RealLunge_IsDodgedByAJump_AndByBoostingAway()
+        {
+            var d = Monster();
+            foreach (bool jump in new[] { true, false })
+            {
+                var m = Chase(d); int bites = 0, dodged = 0; m.Raised += e => { if (e == EaterEvent.Bite) bites++; if (e == EaterEvent.Dodged) dodged++; };
+                float carS = Drive(m, 1000f, 9f, 40f, () => m.RealLunge && m.State == EaterState.Surge); int tired = m.Tired;
+                Assert.IsTrue(m.RealLunge);
+                carS = jump ? Drive(m, carS, 9f, 1f, () => m.State != EaterState.Surge, true) : Drive(m, carS, 13.5f, 1f, () => m.State != EaterState.Surge);
+                Assert.AreEqual(0, bites, jump ? "jump" : "boost"); Assert.AreEqual(1, dodged); Assert.AreEqual(EaterState.Recover, m.State); Assert.AreEqual(tired + 1 + d.dodgeTireBonus, m.Tired);
+                Drive(m, carS, 9f, d.recoverSeconds); Assert.Greater(m.Gap, d.targetGap - 2f, "it falls back after a miss");
+            }
+        }
+
+        [Test]
+        public void Eater_NoAnswerAvailable_LungesFallShort_AndItTiresOut()
+        {
+            var d = Monster(); var m = Chase(d); int bites = 0; bool escaped = false, gone = false;
+            m.Raised += e => { if (e == EaterEvent.Bite) bites++; if (e == EaterEvent.Escaped) escaped = true; if (e == EaterEvent.Gone) gone = true; };
+            float carS = 1000f; for (int i = 0; i < 60 * 90 && !gone; i++) { carS += 7f / 60f; m.CanCounter = false; m.Tick(1f / 60f, carS, 7f, false, false); }
+            Assert.AreEqual(0, bites, "never an unavoidable hit"); Assert.IsTrue(escaped); Assert.IsTrue(gone, "no soft lock"); Assert.AreEqual(1f, m.EscapeProgress01, 1e-4f);
+        }
+
+        [Test]
+        public void Eater_HotPepper_ChokesItAndTiresIt()
+        {
+            var d = Monster(); var m = Chase(d); float carS = Drive(m, 1000f, 9f, 6f); int before = m.Tired;
+            Assert.IsTrue(m.Feed(d.pepperTire)); Assert.AreEqual(before + d.pepperTire, m.Tired); Assert.AreEqual(EaterState.Recover, m.State);
+            float g = m.Gap; Drive(m, carS, 9f, 1f); Assert.Greater(m.Gap, g + 1f);
+            Assert.IsTrue(m.Feed(99)); Assert.AreEqual(EaterState.Escape, m.State); Assert.IsFalse(m.Feed(1), "not twice");
         }
 
         [Test]
@@ -61,34 +110,41 @@ namespace RoadBuilderGame.Tests
             m.Raised += e => { if (e == EaterEvent.SnapStart) snaps++; if (e == EaterEvent.Bite) { bites++; tBite = t; } };
             for (int i = 0; i < 60 * 12 && bites == 0; i++) { t += 1f / 60f; m.Tick(1f / 60f, 1000f, 0f, false, false); }
             Assert.AreEqual(1, snaps); Assert.AreEqual(1, bites);
-            Assert.Greater(tBite, 3f, "hesitation is punished, not a sprint"); Assert.Less(tBite, 12f, "from the 32 m spawn gap a stopped car is bitten in about 10 s");
+            Assert.Greater(tBite, 3f, "hesitation is punished, not a sprint"); Assert.Less(tBite, 12f);
             m.OnLifeLost(1002f);
-            Assert.AreEqual(EaterState.Pushback, m.State); Assert.AreEqual(32f, m.Gap, 1e-3f);
+            Assert.AreEqual(EaterState.Pushback, m.State); Assert.AreEqual(d.pushbackGap, m.Gap, 1e-3f);
             for (int i = 0; i < 60 * 2; i++) m.Tick(1f / 60f, 1002f, 0f, false, false);
             Assert.AreEqual(EaterState.Track, m.State);
         }
 
         [Test]
-        public void Eater_Snap_NeverEatsWithinSixMetresOfCar()
+        public void Eater_Snap_NeverEatsTheRoadUnderTheCar()
         {
             var d = Monster(); var m = Chase(d);
             for (int i = 0; i < 60 * 8; i++) { m.Tick(1f / 60f, 1000f, 0f, false, false); Assert.LessOrEqual(m.EatFront, 1000f - d.protectedZone + 1e-3f); }
         }
 
         [Test]
-        public void Eater_FastCar_EscapesAfterEightSecondsAt45m()
+        public void Eater_LeftFarBehind_GivesUpAfterTheHold()
         {
-            var d = Monster(); var m = Chase(d); bool escaped = false; float t = 0f, gapAt45 = -1f;
+            var d = Monster(); var m = Chase(d); bool escaped = false; float t = 0f, at = -1f;
             m.Raised += e => { if (e == EaterEvent.Escaped) escaped = true; };
-            float carS = 1000f; float v = 3f;
+            float carS = 1000f, v = 3f;
             for (int i = 0; i < 60 * 40 && !escaped; i++)
             {
-                v = Mathf.Min(20f, v + 8f / 60f);          // a boost sprint: the Eater's 4 m/s2 acceleration lags the car
-                carS += v / 60f; t += 1f / 60f; m.Tick(1f / 60f, carS, v, false, true);
-                if (gapAt45 < 0f && m.Gap >= 45f) gapAt45 = t;
+                v = Mathf.Min(60f, v + 14f / 60f);          // far faster than the Eater can accelerate
+                carS += v / 60f; t += 1f / 60f; m.Tick(1f / 60f, carS, v, false, true); if (at < 0f && m.Gap >= d.escapeGap) at = t;
             }
-            Assert.IsTrue(escaped, "gap 45 m held for 8 s escapes");
-            Assert.Greater(t - gapAt45, 7.9f);
+            Assert.IsTrue(escaped); Assert.Greater(t - at, d.escapeHoldSeconds - 0.1f);
+        }
+
+        [Test]
+        public void Eater_DataAsset_MatchesTheDesignRules()
+        {
+            var d = Resources.Load<MonsterDefinitionSO>("Stage/Hazards/MonsterDef-RoadEater"); Assert.IsNotNull(d);
+            Assert.GreaterOrEqual(d.surgeTelegraph, 1.2f); Assert.Less(d.targetGap, 12f, "close enough to be on screen"); Assert.Greater(d.fairReach, d.biteReach); Assert.Greater(d.protectedZone, d.biteReach);
+            Assert.Greater(d.Reach(0), d.biteReach, "the first lunges teach"); Assert.Greater(d.Reach(1), d.biteReach); bool real = false; for (int i = 0; i < 8; i++) real |= d.Reach(i) < d.biteReach; Assert.IsTrue(real, "and then it is dangerous");
+            var art = HazardArtSet.Load(); Assert.IsNotNull(art.eaterUpperHead); Assert.IsNotNull(art.eaterLowerJaw);
         }
 
         [Test]

@@ -1,0 +1,11 @@
+Vehicles4: redraw of the 27 release vehicles (replaces the look of Vehicles2 and the two Vehicles3 snow vehicles).
+Rebuild: tools/art/vehicles4/build.sh   (writes previews/, bodies/, wheels/ and wheels_v6.json here).
+
+Canvas: width = world width x 300 px; the bottom row is the ground (tyre bottoms and runners), 4 px margin.
+bodies/ = vehicle without wheels (dark wheel wells, rider included); previews/ = with wheels; wheels/<id>_w<i>.png = square,
+centred, one per wheel, ordered rear to front. wheels_v6.json uses the wheels_v4.json schema (canvas px from top left).
+Sled, snowboard, snowmobile, toboggan and tank have no separate wheels (the rig keeps invisible default wheels).
+Import: ppu 300, bilinear, no mipmaps, ASTC 5x5 on Android (SmoothArtImporter).
+
+Self-rating 3 of 5: clean shaded cartoon-realism. Riders on open vehicles have simple tube limbs; wheels and bodies are
+flat side views with no painted texture.

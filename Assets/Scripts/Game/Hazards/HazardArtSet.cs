@@ -15,6 +15,7 @@ namespace RoadBuilderGame
         [Header("Shared")] public Sprite tellRing, tellMarker, tellGlow, trapStrip, finishGate, vignette;
         [Header("Road-Eater (imported dragon, Assets/Art/Smooth/Hazards/RoadEater, 40 ppu, faces left)")]
         [Tooltip("Five whole-head chomp frames.")] public Sprite[] eaterHeads = new Sprite[0];
+        [Tooltip("Separate upper head and lower jaw (80 ppu): the hinged mouth of the chase.")] public Sprite eaterUpperHead, eaterLowerJaw;
         [Tooltip("Trailing body segment.")] public Sprite eaterBodySegment;
         [Tooltip("RoadBuilder/SpriteHueShift: per-variant hue shift of the dragon art. Referenced here so it is never stripped.")] public Shader hueShader;
         [Tooltip("Four flame frames (white with yellow outline, tinted in code).")] public Sprite[] eaterFlames = new Sprite[0];

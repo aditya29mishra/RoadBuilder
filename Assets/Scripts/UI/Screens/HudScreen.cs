@@ -60,6 +60,7 @@ namespace RoadBuilderGame.UI
         private void Awake()
         {
             foreach (var t in GetComponentsInChildren<TMP_Text>(true)) if (t.overflowMode == TextOverflowModes.Ellipsis) t.overflowMode = TextOverflowModes.Truncate;   // LilitaOne SDF lacks U+2026
+            _boostLabels = boostButton.GetComponentsInChildren<TMP_Text>(true);
             boostButton.onClick.AddListener(() => GameServices.Actions?.Boost());
             var hazardHud = Resources.Load<HazardHudView>("UI/HazardHud"); if (hazardHud != null) Instantiate(hazardHud, transform, false);      // boss meter, vignette and announcer subtitle (gap list B)
             if (pauseButton != null) pauseButton.onClick.AddListener(() => GameServices.Actions?.PauseRun());
@@ -76,7 +77,7 @@ namespace RoadBuilderGame.UI
             if (stageBannerIcon != null) stageBannerIcon.gameObject.SetActive(false);
             _bannerShown = false;
             if (stageSign != null) stageSign.gameObject.SetActive(false);
-            StyleBannerText();
+            foreach (var t in new[] { stageBanner, toastText, comboText, powerText }) OutlineOverWorld(t);
             SetupFlashOverlay();
             SetFlashAlpha(0f);
             if (toastText != null) toastText.alpha = 0f;
@@ -148,7 +149,7 @@ namespace RoadBuilderGame.UI
                 for (int i = 0; i < hearts.Length; i++)
                 {
                     bool full = i < m.Lives;
-                    hearts[i].sprite = theme.GetSprite(full ? SpriteSlot.HeartOn : SpriteSlot.HeartOff);
+                    hearts[i].sprite = theme.GetSprite(full ? SpriteSlot.SkyHeartOn : SpriteSlot.SkyHeartOff);
                     if (previous >= 0 && full != (i < previous)) UIAnim.Punch(hearts[i].transform, 0.4f);
                 }
             }
@@ -169,14 +170,11 @@ namespace RoadBuilderGame.UI
             RefreshStage(m, theme);
         }
 
-        // QA11 P2: banner words sit over any sky or cloud colour, so they carry a dark theme outline (set once; contrast no longer depends on the background).
-        private void StyleBannerText()
+        // QA11 P2: words that sit straight on the world carry a navy outline, so contrast never depends on the sky or cloud colour behind them.
+        // The outline is a saved material: a keyword switched on in code would be stripped from a phone build.
+        private void OutlineOverWorld(TMP_Text t)
         {
-            if (stageBanner == null) return;
-            var oc = UIThemeManager.Current.GetColor(ColorToken.Outline);
-            if (oc.r + oc.g + oc.b > 1.5f) oc = new Color(0.08f, 0.09f, 0.14f, 1f);      // a light theme outline would not help: fall back to a dark ink
-            oc.a = 1f;
-            stageBanner.outlineWidth = 0.3f; stageBanner.outlineColor = oc;
+            if (t != null && worldTextMaterial != null) t.fontSharedMaterial = worldTextMaterial;
         }
 
         private void HideBanner()
@@ -227,7 +225,7 @@ namespace RoadBuilderGame.UI
                 if (string.IsNullOrEmpty(m.StageBanner)) { HideBanner(); goto afterBanner; }       // an empty banner is a clear request (event ended)
                 _bannerShown = true; _bannerHideAt = Time.unscaledTime + BannerLifeS;
                 stageBanner.SetText(m.StageBanner);
-                stageBanner.color = TokenColor(theme, m.StageBannerTint, ColorToken.Accent);
+                stageBanner.color = TokenColor(theme, m.StageBannerTint, ColorToken.SkySun);
                 stageBanner.alpha = 1f;
                 stageBanner.transform.localScale = Vector3.one * 0.7f;
                 var seq = DOTween.Sequence().SetUpdate(true);          // scaled-time independent: a warning never shortens under slow-mo
@@ -253,7 +251,7 @@ namespace RoadBuilderGame.UI
                     if (_signShown)
                     {
                         var img = stageSign.GetComponent<Image>();
-                        if (img != null) { var c = TokenColor(theme, m.StageSignTint, ColorToken.Accent); c.a = 0.92f; img.color = c; }
+                        if (img != null) { var c = TokenColor(theme, m.StageSignTint, ColorToken.SkySun); c.a = 0.92f; img.color = c; }
                         UIAnim.Punch(stageSign, 0.2f);
                         _signName = null; _signMetres = -1;
                         FitSign();
@@ -302,7 +300,9 @@ namespace RoadBuilderGame.UI
             r.GetComponent<TMP_Text>().alignment = a;
         }
 
+        [SerializeField] private Material worldTextMaterial;
         private bool _signFitted;
+        private TMP_Text[] _boostLabels;
         private void KillToast() { if (_toastTween != null && _toastTween.IsActive()) _toastTween.Kill(); _toastTween = null; }
 
         // Boost meter and price, combo, power-up timers, gems and the event toast. Each part only touches the UI when its value changed.
@@ -322,7 +322,8 @@ namespace RoadBuilderGame.UI
             if (!_boostReadyKnown || m.BoostReady != _boostReady)
             {
                 _boostReadyKnown = true; _boostReady = m.BoostReady;
-                if (boostButton.image != null) boostButton.image.sprite = theme.GetSprite(_boostReady ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonArcadeDisabled);
+                foreach (var t in _boostLabels) t.color = theme.GetColor(_boostReady ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
+                if (boostButton.image != null) boostButton.image.sprite = theme.GetSprite(_boostReady ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
             }
 
             if (comboText != null && (m.Multiplier != _multiplier || m.Combo != _combo))

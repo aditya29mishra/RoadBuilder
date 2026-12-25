@@ -31,6 +31,27 @@ namespace RoadBuilderGame.Tests
         }
 
         [Test]
+        public void EveryRoad_ShowsItsPaintedCard()
+        {
+            foreach (var e in AssetCatalog.Load().entries)
+                if (e.kind == CatalogKind.Surface && e.playable) Assert.AreEqual("Assets/Art/Smooth/Roads/Cards/card_" + e.id.Substring(8) + ".png", AssetDatabase.GetAssetPath(e.PreviewFor(ArtStyle.Smooth)), e.id);
+        }
+
+        [Test]
+        public void EveryPaintedWorld_HasItsPaintedCard()
+        {
+            const string root = "Assets/Art/Smooth/Backgrounds/Painted";
+            var cat = AssetCatalog.Load();
+            foreach (var folder in AssetDatabase.GetSubFolders(root))
+            {
+                var e = cat.Find("world-" + folder.Substring(root.Length + 1));
+                Assert.IsNotNull(e, folder);
+                StringAssert.StartsWith(folder + "/card_", AssetDatabase.GetAssetPath(e.PreviewFor(ArtStyle.Smooth)), e.id);
+                Assert.AreSame(e.preview, e.PreviewFor(ArtStyle.Pixel), e.id);
+            }
+        }
+
+        [Test]
         public void IdsAreUnique_AndPreviewsExist()
         {
             var seen = new HashSet<string>();

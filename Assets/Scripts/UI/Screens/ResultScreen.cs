@@ -10,8 +10,6 @@ namespace RoadBuilderGame.UI
         [SerializeField] private TMP_Text reasonText;
         [SerializeField] private TMP_Text distanceText;
         [SerializeField] private GameObject newBestBadge;
-        [Tooltip("Patch of blank paper over the medal printed on the certificate art. Shown unless the run is a new best.")]
-        [SerializeField] private GameObject medalCover;
         [SerializeField] private TMP_Text coinsWonText;
         [SerializeField] private TMP_Text totalText;
         [SerializeField] private TMP_Text bonusText;
@@ -109,7 +107,6 @@ namespace RoadBuilderGame.UI
             int metres = Mathf.FloorToInt(r.distance);
             UIAnim.CountUp(distanceText, 0, metres, Mathf.Clamp(metres / 120f, 0.5f, 1.4f), "{0} m");
 
-            if (medalCover != null) medalCover.SetActive(!r.newBest);
             newBestBadge.SetActive(r.newBest);
             if (r.newBest)
             {

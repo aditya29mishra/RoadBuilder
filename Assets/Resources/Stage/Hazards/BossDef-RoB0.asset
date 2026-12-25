@@ -38,8 +38,9 @@ MonoBehaviour:
   - 66
   phaseTelegraph: 2
   phaseQuiet: 2.5
-  lullSeconds: 3
-  hitLullSeconds: 3
+  lullSeconds: 1.8
+  practiceShots: 1
+  hitLullSeconds: 4.5
   hitGraceSeconds: 0.5
   maxAlive: 2
   sameTypeMinSeparation: 1.5

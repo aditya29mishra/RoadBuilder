@@ -35,6 +35,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5c6836aaab2e47bfac1f7e33ccb2d91b, type: 3}
   - {fileID: 21300000, guid: 7674c269df9348b0ae36cc3f268ef72b, type: 3}
   - {fileID: 21300000, guid: a5b5f7f8b0fb447f8f3016c45a4a2d98, type: 3}
+  eaterUpperHead: {fileID: 21300000, guid: 643f029db3bb4adebe82a8d6f3b65be3, type: 3}
+  eaterLowerJaw: {fileID: 21300000, guid: 88ca14eddfce434ab7a41888eddb0e6a, type: 3}
   eaterBodySegment: {fileID: 21300000, guid: 626ae38008d441b8a6715ffad20881f5, type: 3}
   hueShader: {fileID: 4800000, guid: 53d16266992bb4edc821cc5e1661e6c9, type: 3}
   eaterFlames:

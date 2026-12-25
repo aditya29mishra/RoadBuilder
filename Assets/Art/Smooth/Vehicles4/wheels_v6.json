@@ -1,0 +1,187 @@
+{
+ "vehicle-car": {
+  "canvasW": 765, "canvasH": 301, "S": 1, "widthUnits": 2.5500, "changed": true,
+  "wheels": [
+   {"cx": 155.62, "cy": 234.10, "r": 62.90, "size": 130, "worldX": -0.7563, "worldY": -0.2787, "worldR": 0.2097},
+   {"cx": 622.85, "cy": 234.10, "r": 62.90, "size": 130, "worldX": 0.8012, "worldY": -0.2787, "worldR": 0.2097}
+  ]
+ },
+ "vehicle-dune-buggy": {
+  "canvasW": 660, "canvasH": 345, "S": 1, "widthUnits": 2.2000, "changed": true,
+  "wheels": [
+   {"cx": 127.57, "cy": 256.26, "r": 84.74, "size": 174, "worldX": -0.6748, "worldY": -0.2792, "worldR": 0.2825},
+   {"cx": 541.84, "cy": 269.44, "r": 71.56, "size": 148, "worldX": 0.7061, "worldY": -0.3231, "worldR": 0.2385}
+  ]
+ },
+ "vehicle-golf-cart": {
+  "canvasW": 600, "canvasH": 451, "S": 1, "widthUnits": 2.0000, "changed": true,
+  "wheels": [
+   {"cx": 112.03, "cy": 384.78, "r": 62.22, "size": 130, "worldX": -0.6266, "worldY": -0.5309, "worldR": 0.2074},
+   {"cx": 480.77, "cy": 384.78, "r": 62.22, "size": 130, "worldX": 0.6026, "worldY": -0.5309, "worldR": 0.2074}
+  ]
+ },
+ "vehicle-police-car": {
+  "canvasW": 810, "canvasH": 308, "S": 1, "widthUnits": 2.7000, "changed": true,
+  "wheels": [
+   {"cx": 167.31, "cy": 242.42, "r": 61.58, "size": 128, "worldX": -0.7923, "worldY": -0.2947, "worldR": 0.2053},
+   {"cx": 641.65, "cy": 242.42, "r": 61.58, "size": 128, "worldX": 0.7888, "worldY": -0.2947, "worldR": 0.2053}
+  ]
+ },
+ "vehicle-race-car": {
+  "canvasW": 810, "canvasH": 219, "S": 1, "widthUnits": 2.7000, "changed": true,
+  "wheels": [
+   {"cx": 163.99, "cy": 150.59, "r": 64.41, "size": 134, "worldX": -0.8034, "worldY": -0.1370, "worldR": 0.2147},
+   {"cx": 659.43, "cy": 155.55, "r": 59.45, "size": 124, "worldX": 0.8481, "worldY": -0.1535, "worldR": 0.1982}
+  ]
+ },
+ "vehicle-sports-car": {
+  "canvasW": 795, "canvasH": 249, "S": 1, "widthUnits": 2.6500, "changed": true,
+  "wheels": [
+   {"cx": 175.57, "cy": 181.24, "r": 63.76, "size": 132, "worldX": -0.7398, "worldY": -0.1891, "worldR": 0.2125},
+   {"cx": 627.18, "cy": 181.24, "r": 63.76, "size": 132, "worldX": 0.7656, "worldY": -0.1891, "worldR": 0.2125}
+  ]
+ },
+ "vehicle-taxi": {
+  "canvasW": 810, "canvasH": 321, "S": 1, "widthUnits": 2.7000, "changed": true,
+  "wheels": [
+   {"cx": 167.31, "cy": 255.42, "r": 61.58, "size": 128, "worldX": -0.7923, "worldY": -0.3164, "worldR": 0.2053},
+   {"cx": 641.65, "cy": 255.42, "r": 61.58, "size": 128, "worldX": 0.7888, "worldY": -0.3164, "worldR": 0.2053}
+  ]
+ },
+ "vehicle-tuk-tuk": {
+  "canvasW": 630, "canvasH": 455, "S": 1, "widthUnits": 2.1000, "changed": true,
+  "wheels": [
+   {"cx": 124.06, "cy": 386.20, "r": 64.80, "size": 134, "worldX": -0.6365, "worldY": -0.5290, "worldR": 0.2160},
+   {"cx": 529.08, "cy": 390.83, "r": 60.17, "size": 126, "worldX": 0.7136, "worldY": -0.5444, "worldR": 0.2006}
+  ]
+ },
+ "vehicle-bus": {
+  "canvasW": 900, "canvasH": 369, "S": 1, "widthUnits": 3.0000, "changed": true,
+  "wheels": [
+   {"cx": 193.48, "cy": 300.87, "r": 64.13, "size": 134, "worldX": -0.8551, "worldY": -0.3879, "worldR": 0.2138},
+   {"cx": 689.03, "cy": 300.87, "r": 64.13, "size": 134, "worldX": 0.7968, "worldY": -0.3879, "worldR": 0.2138}
+  ]
+ },
+ "vehicle-camper": {
+  "canvasW": 840, "canvasH": 439, "S": 1, "widthUnits": 2.8000, "changed": true,
+  "wheels": [
+   {"cx": 196.23, "cy": 371.91, "r": 63.09, "size": 132, "worldX": -0.7459, "worldY": -0.5080, "worldR": 0.2103},
+   {"cx": 661.52, "cy": 371.91, "r": 63.09, "size": 132, "worldX": 0.8051, "worldY": -0.5080, "worldR": 0.2103}
+  ]
+ },
+ "vehicle-fire-truck": {
+  "canvasW": 900, "canvasH": 382, "S": 1, "widthUnits": 3.0000, "changed": true,
+  "wheels": [
+   {"cx": 200.97, "cy": 306.96, "r": 71.04, "size": 148, "worldX": -0.8301, "worldY": -0.3865, "worldR": 0.2368},
+   {"cx": 698.23, "cy": 306.96, "r": 71.04, "size": 148, "worldX": 0.8274, "worldY": -0.3865, "worldR": 0.2368}
+  ]
+ },
+ "vehicle-monster-truck": {
+  "canvasW": 858, "canvasH": 562, "S": 1, "widthUnits": 2.8600, "changed": true,
+  "wheels": [
+   {"cx": 173.16, "cy": 420.15, "r": 137.85, "size": 280, "worldX": -0.8528, "worldY": -0.4638, "worldR": 0.4595},
+   {"cx": 660.67, "cy": 420.15, "r": 137.85, "size": 280, "worldX": 0.7722, "worldY": -0.4638, "worldR": 0.4595}
+  ]
+ },
+ "vehicle-pickup": {
+  "canvasW": 870, "canvasH": 348, "S": 1, "widthUnits": 2.9000, "changed": true,
+  "wheels": [
+   {"cx": 192.75, "cy": 274.56, "r": 69.44, "size": 144, "worldX": -0.8075, "worldY": -0.3352, "worldR": 0.2315},
+   {"cx": 685.32, "cy": 274.56, "r": 69.44, "size": 144, "worldX": 0.8344, "worldY": -0.3352, "worldR": 0.2315}
+  ]
+ },
+ "vehicle-semi-truck": {
+  "canvasW": 900, "canvasH": 379, "S": 1, "widthUnits": 3.0000, "changed": true,
+  "wheels": [
+   {"cx": 108.54, "cy": 318.52, "r": 56.48, "size": 118, "worldX": -1.1382, "worldY": -0.4301, "worldR": 0.1883},
+   {"cx": 243.22, "cy": 318.52, "r": 56.48, "size": 118, "worldX": -0.6893, "worldY": -0.4301, "worldR": 0.1883},
+   {"cx": 754.80, "cy": 318.52, "r": 56.48, "size": 118, "worldX": 1.0160, "worldY": -0.4301, "worldR": 0.1883}
+  ]
+ },
+ "vehicle-tank": {
+  "canvasW": 840, "canvasH": 383, "S": 1, "widthUnits": 2.8000, "changed": true,
+  "wheels": [
+
+  ]
+ },
+ "vehicle-tractor": {
+  "canvasW": 690, "canvasH": 512, "S": 1, "widthUnits": 2.3000, "changed": true,
+  "wheels": [
+   {"cx": 177.17, "cy": 354.07, "r": 153.93, "size": 312, "worldX": -0.5594, "worldY": -0.3269, "worldR": 0.5131},
+   {"cx": 579.10, "cy": 422.48, "r": 85.52, "size": 176, "worldX": 0.7803, "worldY": -0.5549, "worldR": 0.2851}
+  ]
+ },
+ "vehicle-bicycle": {
+  "canvasW": 510, "canvasH": 492, "S": 1, "widthUnits": 1.7000, "changed": true,
+  "wheels": [
+   {"cx": 100.13, "cy": 393.51, "r": 94.49, "size": 194, "worldX": -0.5162, "worldY": -0.4917, "worldR": 0.3150},
+   {"cx": 409.87, "cy": 393.51, "r": 94.49, "size": 194, "worldX": 0.5162, "worldY": -0.4917, "worldR": 0.3150}
+  ]
+ },
+ "vehicle-motorcycle": {
+  "canvasW": 600, "canvasH": 516, "S": 1, "widthUnits": 2.0000, "changed": true,
+  "wheels": [
+   {"cx": 101.75, "cy": 415.63, "r": 96.37, "size": 198, "worldX": -0.6608, "worldY": -0.5254, "worldR": 0.3212},
+   {"cx": 492.74, "cy": 410.12, "r": 101.88, "size": 208, "worldX": 0.6425, "worldY": -0.5071, "worldR": 0.3396}
+  ]
+ },
+ "vehicle-quad-atv": {
+  "canvasW": 630, "canvasH": 523, "S": 1, "widthUnits": 2.1000, "changed": true,
+  "wheels": [
+   {"cx": 138.28, "cy": 420.84, "r": 98.16, "size": 202, "worldX": -0.5891, "worldY": -0.5311, "worldR": 0.3272},
+   {"cx": 490.01, "cy": 420.84, "r": 98.16, "size": 202, "worldX": 0.5834, "worldY": -0.5311, "worldR": 0.3272}
+  ]
+ },
+ "vehicle-scooter": {
+  "canvasW": 510, "canvasH": 484, "S": 1, "widthUnits": 1.7000, "changed": true,
+  "wheels": [
+   {"cx": 85.04, "cy": 419.63, "r": 60.37, "size": 126, "worldX": -0.5665, "worldY": -0.5921, "worldR": 0.2012},
+   {"cx": 421.02, "cy": 419.63, "r": 60.37, "size": 126, "worldX": 0.5534, "worldY": -0.5921, "worldR": 0.2012}
+  ]
+ },
+ "vehicle-sled": {
+  "canvasW": 630, "canvasH": 516, "S": 1, "widthUnits": 2.1000, "changed": true,
+  "wheels": [
+
+  ]
+ },
+ "vehicle-snowboard": {
+  "canvasW": 600, "canvasH": 487, "S": 1, "widthUnits": 2.0000, "changed": true,
+  "wheels": [
+
+  ]
+ },
+ "vehicle-snowmobile": {
+  "canvasW": 810, "canvasH": 508, "S": 1, "widthUnits": 2.7000, "changed": true,
+  "wheels": [
+
+  ]
+ },
+ "vehicle-toboggan": {
+  "canvasW": 720, "canvasH": 416, "S": 1, "widthUnits": 2.4000, "changed": true,
+  "wheels": [
+
+  ]
+ },
+ "vehicle-handcar": {
+  "canvasW": 615, "canvasH": 516, "S": 1, "widthUnits": 2.0500, "changed": true,
+  "wheels": [
+   {"cx": 131.94, "cy": 443.94, "r": 68.06, "size": 142, "worldX": -0.5852, "worldY": -0.6198, "worldR": 0.2269},
+   {"cx": 487.96, "cy": 443.94, "r": 68.06, "size": 142, "worldX": 0.6015, "worldY": -0.6198, "worldR": 0.2269}
+  ]
+ },
+ "vehicle-moon-rover": {
+  "canvasW": 705, "canvasH": 578, "S": 1, "widthUnits": 2.3500, "changed": true,
+  "wheels": [
+   {"cx": 108.03, "cy": 471.75, "r": 102.25, "size": 210, "worldX": -0.8149, "worldY": -0.6092, "worldR": 0.3408},
+   {"cx": 588.35, "cy": 471.75, "r": 102.25, "size": 210, "worldX": 0.7862, "worldY": -0.6092, "worldR": 0.3408}
+  ]
+ },
+ "vehicle-shopping-cart": {
+  "canvasW": 480, "canvasH": 507, "S": 1, "widthUnits": 1.6000, "changed": true,
+  "wheels": [
+   {"cx": 115.84, "cy": 457.51, "r": 45.49, "size": 96, "worldX": -0.4139, "worldY": -0.6800, "worldR": 0.1516},
+   {"cx": 373.64, "cy": 457.51, "r": 45.49, "size": 96, "worldX": 0.4455, "worldY": -0.6800, "worldR": 0.1516}
+  ]
+ }
+}

@@ -49,6 +49,14 @@ namespace RoadBuilderGame
         /// <summary>How the road is drawn. Looks only: changing it never moves the road or changes its physics.</summary>
         public RoadSkin CurrentSkin => _skin != null ? _skin : (_skin = RoadSkins.Get(CurrentStyle));
 
+        /// <summary>The ground of the current world (looks only). Set it before the skin: the road is redrawn by SetSkin.</summary>
+        public RoadGround Ground { get; } = new RoadGround();
+        /// <summary>Vertical sway of the whole road at the moment (rope and floating roads).</summary>
+        public float OffsetY => _offsetY;
+
+        /// <summary>True until the player has drawn anything on this road (menus and the start road): its pillars already stand.</summary>
+        public bool IsSettled { get; private set; } = true;
+
         public int SegmentCount => _segments.Count;
 
         [Header("Performance")]
@@ -75,6 +83,7 @@ namespace RoadBuilderGame
         public void Init(PhysicsMaterial2D mat)
         {
             _physicsMaterial = mat;
+            if (Application.isPlaying && GetComponent<RoadPillars>() == null) gameObject.AddComponent<RoadPillars>().Init(this);
         }
 
         public void SetRoadStyle(RoadStyle style)
@@ -109,6 +118,7 @@ namespace RoadBuilderGame
             _offsetY = 0f;
             _activeSegment = null;
             FrontierMaxX = startX;
+            IsSettled = true;
 
             // Create initial smooth starting highway
             BeginNewSegment(new Vector2(startX, y), allowSnap: false);
@@ -121,6 +131,7 @@ namespace RoadBuilderGame
 
         public bool BeginNewSegment(Vector2 p)
         {
+            IsSettled = false;
             return BeginNewSegment(p, allowSnap: true);
         }
 
@@ -194,7 +205,7 @@ namespace RoadBuilderGame
             var go = new GameObject("RoadSegment_" + _segments.Count);
             go.transform.SetParent(transform, false);
             _activeSegment.chunk = go.AddComponent<RoadChunk>();
-            _activeSegment.chunk.Init(_physicsMaterial);
+            _activeSegment.chunk.Init(_physicsMaterial, Ground);
             _activeSegment.chunk.SetOffsetY(_offsetY);
 
             _segments.Add(_activeSegment);
@@ -303,7 +314,7 @@ namespace RoadBuilderGame
             var go = new GameObject("RoadSegment_" + _segments.Count);
             go.transform.SetParent(transform, false);
             next.chunk = go.AddComponent<RoadChunk>();
-            next.chunk.Init(_physicsMaterial);
+            next.chunk.Init(_physicsMaterial, Ground);
             _segments.Add(next);
             _activeSegment = next;
         }
@@ -587,7 +598,7 @@ namespace RoadBuilderGame
                     var go = new GameObject("RoadSegment_cut");
                     go.transform.SetParent(transform, false);
                     right.chunk = go.AddComponent<RoadChunk>();
-                    right.chunk.Init(_physicsMaterial);
+                    right.chunk.Init(_physicsMaterial, Ground);
                     right.chunk.Build(right.sampledPoints, 0, right.sampledPoints.Count - 1, roadThickness, supportDepth, CurrentSkin);
                     right.chunk.SetOffsetY(_offsetY);
                 }

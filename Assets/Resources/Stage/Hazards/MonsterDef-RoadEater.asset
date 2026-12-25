@@ -16,43 +16,65 @@ MonoBehaviour:
   triggerDistance: 1000
   warnMetres: 60
   warnSeconds: 6
-  startGap: 32
-  targetGap: 18
+  startGap: 24
+  targetGap: 7.6
   timeoutDistance: 1750
   vFloor: 3
-  maxSpeedRatio: 1.25
-  minSpeedRatio: 0.85
-  catchUpEndGap: 36
-  lostTrackRatio: 0.9
-  accelMax: 4
-  decelMax: 5
-  snapGap: 6
-  snapCancelGap: 8
+  stalkGain: 0.9
+  closeMax: 5
+  fallMax: 3
+  swayAmp: 1.3
+  swayHz: 0.35
+  accelMax: 9
+  decelMax: 12
+  slowCarSpeed: 2.5
+  snapGap: 3.2
+  snapCancelGap: 4.6
   snapSeconds: 1
   snapAirborneMaxS: 1.5
-  protectedZone: 6
+  protectedZone: 3.6
   trimTickSeconds: 0.1
   trimQuantum: 1
   wholeChunkMargin: 1.5
-  biteWidth: 3
-  pushbackGap: 32
+  biteWidth: 2.4
+  pushbackGap: 20
   pushbackFreeze: 1.5
   pushbackGrace: 1.5
-  surgeIntervalMin: 12
-  surgeIntervalMax: 16
-  surgeTelegraph: 1.2
-  surgeDuration: 2.5
-  surgeMinGap: 21
-  surgeAbortGap: 12
+  surgeIntervalMin: 2.4
+  surgeIntervalMax: 3.6
+  surgeTelegraph: 1.25
+  crouchBack: 1.2
+  surgeDuration: 0.7
+  surgeMaxGap: 13
+  lungeReach:
+  - 5.2
+  - 4.2
+  - 1.6
+  - 4.4
+  - 1.6
+  - 1.6
+  - 4
+  - 1.6
+  lungeLoopFrom: 3
+  biteReach: 2.7
+  fairReach: 4
+  recoverSeconds: 1.7
+  recoverSpeedRatio: 0.55
+  specialAfterLunges: 2
+  counterAfterLunges: 3
+  specialGapSeconds: 1.5
+  specialMaxGap: 14
+  lungesToTire: 8
+  dodgeTireBonus: 1
   jumpMinGapLength: 6
   jumpMaxGapLength: 14
   jumpDelaySeconds: 2
   jumpSlowRatio: 0.4
   jumpCooldown: 8
   jumpMaxPerChase: 4
-  escapeGap: 45
-  escapeHoldSeconds: 8
-  escapeResetGap: 43
+  escapeGap: 40
+  escapeHoldSeconds: 5
+  escapeResetGap: 38
   escapeResetSeconds: 0.5
   exitSeconds: 3
   escapeCoinsFirst: 150
@@ -61,11 +83,22 @@ MonoBehaviour:
   timeoutCoinsFirst: 75
   timeoutCoinsRepeat: 38
   timeoutFrenzy: 0.25
-  bandCalm: 24
-  bandEdge: 12
-  bandDanger: 6
-  nearMissLowGap: 4
-  nearMissRecoverGap: 12
+  bandCalm: 14
+  bandEdge: 7
+  bandDanger: 4
+  nearMissLowGap: 3.4
+  nearMissRecoverGap: 7
   nearMissWindowS: 4
   nearMissCooldownS: 10
+  viewShift: 2.6
+  viewZoom: 1.1
+  viewHeadShown: 3.4
+  stalkGapMin: 5.4
+  pepperAfterLunges: 2
+  pepperEvery: 4
+  pepperAheadM: 15
+  pepperHeight: 1.5
+  pepperReach: 1.5
+  pepperThrowSeconds: 0.55
+  pepperTire: 3
   inkRescueThreshold: 0.15

@@ -52,25 +52,30 @@ namespace RoadBuilderGame.Tests
             Assert.IsTrue(SmoothArt.IsVehicleFolder(Folder + "bodies/vehicle-car.png"));
             Assert.IsTrue(SmoothArt.IsVehicleFolder("Assets/Art/Smooth/Vehicles/x.png"));
             Assert.IsTrue(SmoothArt.IsVehicleFolder("Assets/Art/Smooth/Vehicles3/bodies/vehicle-snowmobile.png"));
+            Assert.IsTrue(SmoothArt.IsVehicleFolder("Assets/Art/Smooth/Vehicles4/bodies/vehicle-car.png"));
+            Assert.AreEqual(SmoothArt.Vehicles4Ppu, SmoothArt.DefaultPpu("Assets/Art/Smooth/Vehicles4/bodies/vehicle-car.png"));
             Assert.IsFalse(SmoothArt.IsVehicleFolder("Assets/Art/Smooth/Backgrounds/x.png"));
         }
 
         [Test]
-        public void EveryVehicles2Texture_Ppu16xS_Bilinear_Astc5x5()
+        public void EveryVehicleTexture_PpuPerFolder_Bilinear_Astc5x5()
         {
             int n = 0;
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Folder.TrimEnd('/'), "Assets/Art/Smooth/Vehicles3" }))
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Folder.TrimEnd('/'), "Assets/Art/Smooth/Vehicles3", SmoothArt.Vehicles4Folder.TrimEnd('/'), SmoothArt.Vehicles5Folder.TrimEnd('/') }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string id = Path.GetFileNameWithoutExtension(path);
                 int us = id.LastIndexOf("_w");
                 if (us > 0) id = id.Substring(0, us);
+                bool shared = path.StartsWith(SmoothArt.Vehicles5Folder + "driver/");      // the driver belongs to every vehicle, not to one item
                 var m = ManifestOf(id);
-                Assert.IsNotNull(m, path + ": no manifest item");
+                if (!shared) Assert.IsNotNull(m, path + ": no manifest item");
                 var imp = (TextureImporter)AssetImporter.GetAtPath(path);
-                Assert.AreEqual(16f * m.smooth_scale, imp.spritePixelsPerUnit, 1e-3f, path + " ppu must be 16 x S");
+                if (path.StartsWith(SmoothArt.Vehicles4Folder) || path.StartsWith(SmoothArt.Vehicles5Folder)) Assert.AreEqual(SmoothArt.Vehicles4Ppu, imp.spritePixelsPerUnit, 1e-3f, path);
+                else if (m.smooth_project_path != SmoothArt.Vehicles4Folder && m.smooth_project_path != SmoothArt.Vehicles5Folder)      // superseded Vehicles2/3 files are kept for rollback; their S is no longer in the manifest
+                    Assert.AreEqual(16f * m.smooth_scale, imp.spritePixelsPerUnit, 1e-3f, path + " ppu must be 16 x S");
                 Assert.AreEqual(FilterMode.Bilinear, imp.filterMode, path);
-                Assert.IsFalse(imp.mipmapEnabled, path);
+                Assert.AreEqual(SmoothArt.UsesMipmaps(path), imp.mipmapEnabled, path + " mipmaps");
                 var android = imp.GetPlatformTextureSettings("Android");
                 Assert.IsTrue(android.overridden, path);
                 Assert.AreEqual(TextureImporterFormat.ASTC_5x5, android.format, path);
@@ -111,8 +116,18 @@ namespace RoadBuilderGame.Tests
             foreach (var e in Catalog().entries)
             {
                 if (e.kind != CatalogKind.Vehicle || !e.HasSmooth) continue;
-                float expect = e.id == "vehicle-bicycle" ? 1.85f : Mathf.Clamp(e.preview.rect.width / 14f, 1.5f, 3f);   // QA4 B10: the bicycle is a deliberate override
+                float expect = !e.playable ? 2.4f      // display only (water, rocket sled): CatalogBuilder sizes only playable vehicles
+                    : e.id == "vehicle-bicycle" ? 1.85f : Mathf.Clamp(e.preview.rect.width / 14f, 1.5f, 3f);   // QA4 B10: the bicycle is a deliberate override
                 Assert.AreEqual(expect, e.widthUnits, 1e-4f, e.id);
+                Assert.AreEqual(e.widthUnits, e.MakeRig(ArtStyle.Pixel).width, 0f, e.id);
+                if (e.smoothWidthUnits > 0f)
+                {
+                    var l = SmoothVehicleLinker.ReadLayout()[e.id];      // redrawn: own canvas and width
+                    Assert.AreEqual(l.widthUnits, e.MakeRig(ArtStyle.Smooth).width, 1e-4f, e.id);
+                    Assert.AreEqual(l.canvasW, e.smoothBody.rect.width, 1e-3f, e.id); Assert.AreEqual(l.canvasH, e.smoothBody.rect.height, 1e-3f, e.id);
+                    Assert.LessOrEqual(l.widthUnits, 3f, e.id + " stays inside the vehicle width range"); Assert.GreaterOrEqual(l.widthUnits, 1.5f, e.id);
+                    continue;
+                }
                 Assert.AreEqual(e.widthUnits, e.MakeRig(ArtStyle.Smooth).width, 0f, e.id);
                 Assert.AreEqual(e.smoothBody.rect.width, e.preview.rect.width * e.smoothScale, 1e-3f, e.id + " canvas = old x S");
                 Assert.AreEqual(e.smoothBody.rect.height, e.preview.rect.height * e.smoothScale, 1e-3f, e.id);
@@ -162,7 +177,7 @@ namespace RoadBuilderGame.Tests
                     Assert.IsTrue(e.smoothV4, e.id + " is changed in wheels_v4.json but not linked to it (run Link Smooth Vehicles)");
                     Assert.AreEqual(vc.wheels.Count, e.smoothWheels.Length, e.id);
                     Assert.AreEqual(vc.canvasW, e.smoothBody.rect.width, 1e-3f, e.id + " canvas w"); Assert.AreEqual(vc.canvasH, e.smoothBody.rect.height, 1e-3f, e.id + " canvas h");
-                    Assert.AreEqual(vc.widthUnits, e.widthUnits, 1e-3f, e.id + " widthUnits unchanged");
+                    Assert.AreEqual(vc.widthUnits, e.MakeRig(ArtStyle.Smooth).width, 1e-3f, e.id + " rig width");
                     for (int i = 0; i < vc.wheels.Count; i++)
                     {
                         var a = vc.wheels[i]; var w = e.smoothWheels[i];
@@ -264,7 +279,7 @@ namespace RoadBuilderGame.Tests
             int n = 0;
             foreach (var e in Catalog().entries)
             {
-                if (e.kind != CatalogKind.Vehicle || !e.HasSmooth || !v4.TryGetValue(e.id, out var vc) || !vc.changed) continue;
+                if (e.kind != CatalogKind.Vehicle || !e.HasSmooth || !v4.TryGetValue(e.id, out var vc) || !vc.changed || vc.wheels.Count == 0) continue;
                 var rig = e.MakeRig(ArtStyle.Smooth);
                 Assert.IsTrue(rig.perWheelPhysics, e.id);
                 var car = RoadCar.Create(Vector2.zero, rig);
@@ -289,6 +304,25 @@ namespace RoadBuilderGame.Tests
                 finally { Object.DestroyImmediate(car.gameObject); }
             }
             Assert.GreaterOrEqual(n, 16);
+        }
+
+        [Test]
+        public void RedrawnVehiclesWithoutWheels_RideOnTwoInvisibleDefaultWheels()
+        {
+            int n = 0;
+            foreach (var kv in SmoothVehicleLinker.ReadV4(SmoothVehicleLinker.V6Json))
+            {
+                if (kv.Value.wheels.Count > 0) continue;
+                var car = RoadCar.Create(Vector2.zero, Catalog().Find(kv.Key).MakeRig(ArtStyle.Smooth));
+                try
+                {
+                    Assert.AreEqual(2, car.Body.GetComponents<WheelJoint2D>().Length, kv.Key);
+                    foreach (var j in car.Body.GetComponents<WheelJoint2D>()) Assert.IsNull(j.connectedBody.transform.Find("WheelSprite"), kv.Key);
+                    n++;
+                }
+                finally { Object.DestroyImmediate(car.gameObject); }
+            }
+            Assert.AreEqual(5, n, "sled, snowboard, snowmobile, toboggan, tank");
         }
 
         [Test]

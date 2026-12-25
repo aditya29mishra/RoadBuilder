@@ -1,0 +1,528 @@
+[
+ {
+  "n": 1,
+  "slug": "car",
+  "name": "Car",
+  "length": 4.2,
+  "height": 1.5,
+  "clearance": 0.17,
+  "wheels": [
+   [
+    0.85,
+    0.63
+   ],
+   [
+    3.45,
+    0.63
+   ]
+  ],
+  "colour": "bright green",
+  "rider": "driver seen through the side window",
+  "desc": "modern compact hatchback; the starter car"
+ },
+ {
+  "n": 2,
+  "slug": "dune-buggy",
+  "name": "Dune Buggy",
+  "length": 3.4,
+  "height": 1.7,
+  "clearance": 0.35,
+  "wheels": [
+   [
+    0.65,
+    0.85
+   ],
+   [
+    2.85,
+    0.72
+   ]
+  ],
+  "colour": "blue with grey roll cage",
+  "rider": "helmeted driver, fully visible",
+  "desc": "open tube-frame desert buggy, visible suspension arms and rear engine"
+ },
+ {
+  "n": 3,
+  "slug": "golf-cart",
+  "name": "Golf Cart",
+  "length": 2.4,
+  "height": 1.8,
+  "clearance": 0.15,
+  "wheels": [
+   [
+    0.45,
+    0.45
+   ],
+   [
+    2.05,
+    0.45
+   ]
+  ],
+  "colour": "white with green roof",
+  "rider": "relaxed driver in a cap",
+  "desc": "four-post canopy golf cart, golf bag on the back"
+ },
+ {
+  "n": 4,
+  "slug": "police-car",
+  "name": "Police Car",
+  "length": 4.9,
+  "height": 1.65,
+  "clearance": 0.16,
+  "wheels": [
+   [
+    1.05,
+    0.7
+   ],
+   [
+    3.95,
+    0.7
+   ]
+  ],
+  "colour": "black and white with a red/blue light bar",
+  "rider": "officer driving",
+  "desc": "generic police sedan; no real badges or city names"
+ },
+ {
+  "n": 5,
+  "slug": "race-car",
+  "name": "Race Car",
+  "length": 5.0,
+  "height": 1.05,
+  "clearance": 0.08,
+  "wheels": [
+   [
+    0.9,
+    0.7
+   ],
+   [
+    4.1,
+    0.66
+   ]
+  ],
+  "colour": "deep blue with yellow accent",
+  "rider": "driver helmet in the cockpit",
+  "desc": "open-wheel formula car; wings joined to the body by solid supports"
+ },
+ {
+  "n": 6,
+  "slug": "sports-car",
+  "name": "Sports Car",
+  "length": 4.5,
+  "height": 1.27,
+  "clearance": 0.11,
+  "wheels": [
+   [
+    0.95,
+    0.68
+   ],
+   [
+    3.55,
+    0.68
+   ]
+  ],
+  "colour": "metallic purple",
+  "rider": "driver seen through the window",
+  "desc": "low two-door sports coupe with a small rear spoiler"
+ },
+ {
+  "n": 7,
+  "slug": "taxi",
+  "name": "Taxi",
+  "length": 4.8,
+  "height": 1.65,
+  "clearance": 0.17,
+  "wheels": [
+   [
+    1.0,
+    0.66
+   ],
+   [
+    3.85,
+    0.66
+   ]
+  ],
+  "colour": "taxi yellow",
+  "rider": "driver seen through the window",
+  "desc": "four-door taxi sedan with a plain roof sign (no text)"
+ },
+ {
+  "n": 8,
+  "slug": "tuk-tuk",
+  "name": "Tuk Tuk",
+  "length": 2.65,
+  "height": 1.75,
+  "clearance": 0.18,
+  "wheels": [
+   [
+    0.55,
+    0.42
+   ],
+   [
+    2.3,
+    0.42
+   ]
+  ],
+  "colour": "green with yellow canopy",
+  "rider": "driver visible in the open cab",
+  "desc": "auto rickshaw: narrow pointed nose, single front wheel, open sides"
+ },
+ {
+  "n": 9,
+  "slug": "bus",
+  "name": "Bus",
+  "length": 10.5,
+  "height": 3.1,
+  "clearance": 0.32,
+  "wheels": [
+   [
+    2.6,
+    1.0
+   ],
+   [
+    8.4,
+    1.0
+   ]
+  ],
+  "colour": "teal and cream",
+  "rider": "driver and a few passengers in the windows",
+  "desc": "city bus with large windows and two doors"
+ },
+ {
+  "n": 10,
+  "slug": "camper",
+  "name": "Camper",
+  "length": 5.4,
+  "height": 2.5,
+  "clearance": 0.22,
+  "wheels": [
+   [
+    1.2,
+    0.68
+   ],
+   [
+    4.45,
+    0.68
+   ]
+  ],
+  "colour": "cream over orange",
+  "rider": "driver seen through the cab window",
+  "desc": "retro camper van with roof rack"
+ },
+ {
+  "n": 11,
+  "slug": "fire-truck",
+  "name": "Fire Truck",
+  "length": 8.0,
+  "height": 3.2,
+  "clearance": 0.35,
+  "wheels": [
+   [
+    1.8,
+    1.05
+   ],
+   [
+    6.5,
+    1.05
+   ]
+  ],
+  "colour": "fire red with chrome",
+  "rider": "firefighter driving",
+  "desc": "fire engine with ladder firmly mounted on the roof, lockers, light bar"
+ },
+ {
+  "n": 12,
+  "slug": "monster-truck",
+  "name": "Monster Truck",
+  "length": 5.2,
+  "height": 3.2,
+  "clearance": 0.95,
+  "wheels": [
+   [
+    1.05,
+    1.68
+   ],
+   [
+    4.15,
+    1.68
+   ]
+  ],
+  "colour": "orange with flame decal",
+  "rider": "helmeted driver in the window",
+  "desc": "pickup body lifted high on huge tyres; springs and axles clearly connect wheels to body"
+ },
+ {
+  "n": 13,
+  "slug": "pickup",
+  "name": "Pickup",
+  "length": 5.4,
+  "height": 1.95,
+  "clearance": 0.28,
+  "wheels": [
+   [
+    1.15,
+    0.8
+   ],
+   [
+    4.5,
+    0.8
+   ]
+  ],
+  "colour": "royal blue",
+  "rider": "driver seen through the window",
+  "desc": "crew-cab pickup with an open bed"
+ },
+ {
+  "n": 14,
+  "slug": "semi-truck",
+  "name": "Semi Truck",
+  "length": 11.0,
+  "height": 3.8,
+  "clearance": 0.4,
+  "wheels": [
+   [
+    1.2,
+    1.05
+   ],
+   [
+    2.5,
+    1.05
+   ],
+   [
+    9.6,
+    1.05
+   ]
+  ],
+  "colour": "white trailer with blue stripe, blue cab",
+  "rider": "driver in the cab",
+  "desc": "tractor unit plus short box trailer drawn as one piece; two rear trailer wheels and one front cab wheel"
+ },
+ {
+  "n": 15,
+  "slug": "tank",
+  "name": "Tank",
+  "length": 6.8,
+  "height": 2.4,
+  "clearance": 0.0,
+  "wheels": [],
+  "colour": "olive green",
+  "rider": "commander head and shoulders out of the hatch",
+  "desc": "friendly cartoon-proportioned tank; tracks with road wheels drawn as part of the body"
+ },
+ {
+  "n": 16,
+  "slug": "tractor",
+  "name": "Tractor",
+  "length": 4.0,
+  "height": 2.8,
+  "clearance": 0.4,
+  "wheels": [
+   [
+    1.0,
+    1.7
+   ],
+   [
+    3.35,
+    0.95
+   ]
+  ],
+  "colour": "leaf green with yellow wheel hubs",
+  "rider": "farmer in a straw hat",
+  "desc": "farm tractor: very large rear wheel, smaller front wheel, exhaust stack"
+ },
+ {
+  "n": 17,
+  "slug": "bicycle",
+  "name": "Bicycle",
+  "length": 1.8,
+  "height": 1.75,
+  "clearance": 0.28,
+  "wheels": [
+   [
+    0.34,
+    0.68
+   ],
+   [
+    1.46,
+    0.68
+   ]
+  ],
+  "colour": "red frame",
+  "rider": "cyclist with helmet, hands on bars, feet on pedals",
+  "desc": "mountain bike; complete frame, fork, chain and pedals joining both wheel centres"
+ },
+ {
+  "n": 18,
+  "slug": "motorcycle",
+  "name": "Motorcycle",
+  "length": 2.15,
+  "height": 1.7,
+  "clearance": 0.3,
+  "wheels": [
+   [
+    0.38,
+    0.65
+   ],
+   [
+    1.77,
+    0.7
+   ]
+  ],
+  "colour": "blue and white",
+  "rider": "helmeted rider leaning forward",
+  "desc": "dirt bike; rear swingarm and front fork must reach both wheel centres"
+ },
+ {
+  "n": 19,
+  "slug": "quad-atv",
+  "name": "Quad ATV",
+  "length": 2.1,
+  "height": 1.75,
+  "clearance": 0.28,
+  "wheels": [
+   [
+    0.4,
+    0.62
+   ],
+   [
+    1.7,
+    0.62
+   ]
+  ],
+  "colour": "red and black",
+  "rider": "helmeted rider gripping the handlebar",
+  "desc": "sport quad bike with fenders over both wheels"
+ },
+ {
+  "n": 20,
+  "slug": "scooter",
+  "name": "Scooter",
+  "length": 1.85,
+  "height": 1.65,
+  "clearance": 0.18,
+  "wheels": [
+   [
+    0.3,
+    0.42
+   ],
+   [
+    1.55,
+    0.42
+   ]
+  ],
+  "colour": "coral pink and cream",
+  "rider": "rider in a half helmet",
+  "desc": "classic step-through scooter with a rounded body"
+ },
+ {
+  "n": 21,
+  "slug": "sled",
+  "name": "Sled",
+  "length": 1.5,
+  "height": 1.2,
+  "clearance": 0.0,
+  "wheels": [],
+  "colour": "natural wood with red runners",
+  "rider": "cartoon rider in winter clothes, whole body and face visible",
+  "desc": "wooden snow sled with curved metal runners"
+ },
+ {
+  "n": 22,
+  "slug": "snowboard",
+  "name": "Snowboard",
+  "length": 1.6,
+  "height": 1.75,
+  "clearance": 0.0,
+  "wheels": [],
+  "colour": "teal board, red jacket",
+  "rider": "snowboarder, head joined to body, boots strapped to the board",
+  "desc": "snowboarder in a crouched riding pose"
+ },
+ {
+  "n": 23,
+  "slug": "snowmobile",
+  "name": "Snowmobile",
+  "length": 3.0,
+  "height": 1.5,
+  "clearance": 0.0,
+  "wheels": [],
+  "colour": "red and black",
+  "rider": "helmeted rider seated",
+  "desc": "snowmobile with front ski and rear track, drawn as one piece"
+ },
+ {
+  "n": 24,
+  "slug": "toboggan",
+  "name": "Toboggan",
+  "length": 2.2,
+  "height": 1.25,
+  "clearance": 0.0,
+  "wheels": [],
+  "colour": "warm yellow wood",
+  "rider": "rider sitting, legs forward under the curled front, face visible",
+  "desc": "classic curled-front wooden toboggan"
+ },
+ {
+  "n": 25,
+  "slug": "handcar",
+  "name": "Handcar",
+  "length": 2.2,
+  "height": 1.8,
+  "clearance": 0.12,
+  "wheels": [
+   [
+    0.45,
+    0.45
+   ],
+   [
+    1.75,
+    0.45
+   ]
+  ],
+  "colour": "yellow deck, red pivot, dark steel",
+  "rider": "railway worker holding the pump handle",
+  "desc": "railway pump trolley; lever solidly mounted on its post"
+ },
+ {
+  "n": 26,
+  "slug": "moon-rover",
+  "name": "Moon Rover",
+  "length": 3.1,
+  "height": 2.2,
+  "clearance": 0.4,
+  "wheels": [
+   [
+    0.55,
+    0.82
+   ],
+   [
+    2.55,
+    0.82
+   ]
+  ],
+  "colour": "white and silver with gold foil and cyan lights",
+  "rider": "astronaut seated",
+  "desc": "lunar rover with mesh wheels; the dish antenna sits on a solid mast"
+ },
+ {
+  "n": 27,
+  "slug": "shopping-cart",
+  "name": "Shopping Cart",
+  "length": 1.15,
+  "height": 1.6,
+  "clearance": 0.22,
+  "wheels": [
+   [
+    0.22,
+    0.24
+   ],
+   [
+    0.92,
+    0.24
+   ]
+  ],
+  "colour": "chrome wire with red handle",
+  "rider": "cartoon rider in a helmet sitting inside, laughing",
+  "desc": "supermarket trolley, wheels slightly enlarged so they read on screen"
+ }
+]

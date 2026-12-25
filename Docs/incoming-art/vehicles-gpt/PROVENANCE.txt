@@ -1,0 +1,169 @@
+00_style_master.png | ChatGPT built-in image_gen (model identifier not exposed) | 2026-12-25 | AI-generated original style reference; not yet inspector-approved.
+
+Initial generation prompt:
+Use case: stylized-concept. Asset type: original production-ready 2D mobile arcade hill-racing vehicle sprite, definitive art style reference. Generate ONE image, landscape 1536 x 1024, genuine transparent PNG alpha background. ONE complete original cheeky rally hatchback facing RIGHT, viewed in STRICT orthographic perfectly horizontal side profile, no perspective whatsoever, no top/front faces visible. Short bonnet, muscular flared arches, roof scoop, small roof spoiler, attached front skid plate and mud flaps, one round auxiliary bumper lamp. Bright saturated lime green paint, black lower cladding, two simple white bonnet-to-roof racing stripes visible only on the side-profile edges/side-facing portions, no logos. Grinning driver in an open-face helmet visible through side window, believable seat and steering wheel interior. Two complete attached chunky all-terrain tires, each with white six-spoke rally rim, wheel diameter ~23% total car length, centers at 20% and 80% of length. Total vehicle height approximately 45% of overall length, vehicle centered and occupying 85% canvas width, generous transparent margins. Art style: premium 2D arcade hill-racing art; hand-inked, digitally painted, crisp silhouette, punchy compressed proportions, oversized wheels, muscular arches, strong attitude, fun but mechanically believable. Dark charcoal thick outside silhouette outline and thinner inside panel lines. Three clear lime paint tones (light/mid/dark), short soft blends, crisp glossy highlight along upper edges, darker underside. Rich authentic parts: panel gaps, small bolts, vents, lamps, suspension springs, exhaust, glass diagonal reflection with visible interior, subtle wear and scratches concentrated along lower edges. Bold simple two-color livery, readable at 200 pixels wide on a phone. Upper-left illumination. Not flat clip art, pixel art, photograph or 3D render. Must be an original vehicle not a real model or existing game car. All parts visibly attached, no cutoffs. No background pixels except transparent alpha, no ground, no cast shadow, no reflection outside vehicle, no glow, smoke, dust, motion lines, labels, arrows, frames, grid, watermarks, captions, characters/letters/numbers, logos or badges. No extra objects or detached sprites.
+
+Final edit prompt (using first generated car as the reference):
+Edit this reference into a cleaner production style-master sprite. Keep the original lime-green rally hatchback identity, driver, charcoal inking, painted three-tone shading, all parts, wheel design and white stripes. Correct the geometry decisively: true 2D ORTHOGRAPHIC RIGHT-FACING SIDE ELEVATION as in an engineering side silhouette. No view of front grille surface, windshield front surface, top of bonnet, roof top, rear face or perspective surfaces. Side windows only, lamps seen in side profile, tyre faces perfectly circular. Front bumper auxiliary lamp mounted and seen strictly from side (its lens points right, not toward the viewer). Make car wider and lower relative to height; silhouette width approximately 1306px, total height approximately 588px, occupying 85% width on a 1536 x 1024 canvas, tire diameter about 300px and axle centers at 20% and 80% of total car width. Center the car with generous blank transparent margin. Wheels aligned with level bottom. Keep original hand-painted 2D art with premium crisp outlines, but simplify minor dirt/wear and preserve large readable shapes. Original generic model. Genuine PNG alpha transparency, all exterior pixels must be fully transparent; no color aura, glow, haze, shadow, ground, backdrop, text, logos or detached parts. One single complete car image only.
+
+Verification: PNG 1536x1024, alpha channel present, 853611 zero-alpha pixels; silhouette bounds at alpha >=128 are 1431x701 (~93% canvas width, ~49% height-to-length). Minor visible bevels; use as style reference pending review rather than as exact production geometry.
+
+
+00_driver_sheet.png | ChatGPT built-in image_gen (model identifier not exposed) | 2026-12-25 | AI-generated original driver puppet sheet; not yet inspector-approved.
+
+References (ordered):
+1. Docs/incoming-art/vehicles-gpt/00_style_master.png
+2. Docs/vehicle-art-brief/gpt-sheets/guides/00_driver.png
+
+Generation prompt (verbatim):
+Create one game-asset image: a cut-out puppet sheet of ONE cartoon rally driver. Landscape, 1536 x 1024, transparent background.
+These pieces are joined and animated by a game, like a paper puppet.
+
+REFERENCES
+- Image 1 = approved style master. Use exactly the driver from this car: same face, brown hair, cream open-face helmet with a red stripe, red racing suit, yellow harness, dark gloves. Same drawing style and outline.
+- Image 2 = layout guide. Copy the positions and sizes only. Never draw its boxes or words.
+
+Exactly 8 separate pieces, all in strict side view facing RIGHT, all at the SAME scale, with clear empty space between them. Nothing touches.
+Top row: the same head three times, with identical helmet, size, angle and neck position. Only the face changes.
+1. Head with a confident grin.
+2. Head scared: eyes wide, mouth open, teeth clenched.
+3. Head cheering: big open laughing mouth, happy eyes.
+Each head ends in a short neck.
+Bottom row:
+4. Upper body from neck to hips, upright, red suit and yellow harness. No head, no arms, no legs. The shoulder is a smooth rounded shape.
+5. Upper arm only, hanging straight down, from the shoulder to the elbow. Both ends rounded.
+6. Forearm with gloved hand, horizontal, elbow on the left, fist on the right, closed as if gripping a steering wheel. No wheel drawn.
+7. Thigh only, horizontal, hip on the left, knee on the right. Both ends rounded.
+8. Lower leg with a racing boot, upright, knee at the top, toe pointing right.
+Every joint end is a full rounded shape with suit colour and outline all round, so the pieces can overlap when they turn. No cut flesh, no holes, no sticks or pins.
+
+STYLE (same for every vehicle in this game)
+- Premium 2D arcade hill-racing game art: hand-inked and digitally painted, clean and crisp at the edges.
+- Chunky, punchy proportions: compressed body length, oversized wheels, muscular arches, strong attitude. Fun first, but mechanically believable.
+- Dark charcoal outline, thicker around the outside silhouette, thinner on the inner panel lines.
+- Three clear paint tones (light, mid, dark) with short soft blends, one crisp glossy highlight along the upper edges, darker underside.
+- Rich real parts: panel gaps, bolts, vents, lamps, springs, exhausts, glass with a diagonal reflection and a visible interior. Light wear and scratches on the lower edges.
+- Bold two-colour racing livery made of simple shapes. Saturated colours that stand out from a blue sky, green hills and a grey road.
+- Light from the upper left.
+- It is shown only about 200 pixels wide on a phone: big readable shapes first, small detail second.
+- Not flat clip-art, not pixel art, not a photo, not a 3D render.
+
+HARD RULES
+- Chunky cartoon proportions: large head, short strong limbs. It must read clearly when the head is only 25 pixels tall.
+- Real transparent background (alpha channel, PNG). Not white, not a drawn checkerboard.
+- No complete character anywhere, no vehicle, no seat, no steering wheel.
+- No shadow, glow, labels, frames, letters, numbers or logos.
+- An original character. Do not copy a character from another game.
+
+Verification: PNG 1536x1024, RGBA, 980671 zero-alpha pixels; maximum alpha 254/255. Saved unchanged. SHA-256: cf03335d2e588901ea6961dd9ed56ba549bbe509ec80ed9facda0c6671881078
+
+
+01_car_sheet.png | ChatGPT built-in image_gen (model identifier not exposed) | 2026-12-25 | AI-generated car body and wheel sheet; not yet inspector-approved.
+Entry and file added by Claude Code: ChatGPT could not save the file, so the original PNG bytes were copied from the ChatGPT app's local image cache.
+
+References (ordered):
+1. Docs/incoming-art/vehicles-gpt/00_style_master.png
+2. Docs/vehicle-art-brief/gpt-sheets/guides/01_car.png
+
+Requested override: keep the exact design of the car in reference 1, without its driver and without wheels on the body; front side window flat #FF00FF; wheel arches empty and dark; one separate wheel below the body.
+
+Prompt ChatGPT was told to use (from PROMPTS.md, vehicle 1; the exact text it passed on was not checked):
+Create one game-asset image: Car. Landscape, 1536 x 1024, transparent background.
+
+REFERENCES
+- Image 1 = approved style master. Copy its drawing style, outline weight, shading and light. Do NOT copy its shape, its colours or its driver.
+- Image 2 = layout guide. Copy its sizes and positions only. Never draw its lines, boxes, colours or words.
+
+VEHICLE: Car
+- Design: a cheeky rally hatchback: short bonnet, wide flared arches, roof scoop, small roof spoiler, front skid plate, mud flaps, one round auxiliary lamp on the bumper.
+- Paint: bright lime green, black lower cladding, two white bonnet-to-roof stripes.
+- Driver: NO DRIVER. Draw no person at all, because the game adds its own moving driver. Fill the whole front side window next to the steering wheel opening with flat solid magenta #FF00FF: no glass, no reflection, no seat, only the top of a black steering wheel rising from its lower front corner. Make this opening large. Use magenta nowhere else.
+- Overall height of the empty vehicle is about 45% of the length.
+
+LAYOUT: exactly 2 separate objects, with clear empty space between them
+1. BODY WITHOUT WHEELS: the complete empty vehicle, but every wheel, tyre and rim is missing. Wheel arches are open cut-outs with a dark inner well; axles, forks or suspension arms end at the empty wheel centres. The empty wheel positions, rear to front, are at 20% / 80% of the length, sized for wheels of 23% / 23% of the length.
+2. ONE wheel below the body: chunky all-terrain tyre, white 6-spoke rally rim. Seen exactly face-on, a perfect circle, evenly lit with no light side and no dark side, because it spins in the game. Spokes or bolts clearly visible.
+Do not attach any wheel to the body. Do not draw a second copy of the vehicle.
+
+STYLE (same for every vehicle in this game)
+- Premium 2D arcade hill-racing game art: hand-inked and digitally painted, clean and crisp at the edges.
+- Chunky, punchy proportions: compressed body length, oversized wheels, muscular arches, strong attitude. Fun first, but mechanically believable.
+- Dark charcoal outline, thicker around the outside silhouette, thinner on the inner panel lines.
+- Three clear paint tones (light, mid, dark) with short soft blends, one crisp glossy highlight along the upper edges, darker underside.
+- Rich real parts: panel gaps, bolts, vents, lamps, springs, exhausts, glass with a diagonal reflection and a visible interior. Light wear and scratches on the lower edges.
+- Bold two-colour racing livery made of simple shapes. Saturated colours that stand out from a blue sky, green hills and a grey road.
+- Light from the upper left.
+- It is shown only about 200 pixels wide on a phone: big readable shapes first, small detail second.
+- Not flat clip-art, not pixel art, not a photo, not a 3D render.
+
+HARD RULES
+- Strict orthographic side view, facing RIGHT, perfectly level. No perspective, no three-quarter angle, no front or top faces visible.
+- Real transparent background (alpha channel, PNG). Not white, not a drawn checkerboard.
+- No ground, no shadow under anything, no reflection, no glow, no smoke, no dust, no motion lines.
+- No labels, arrows, frames, grid lines, watermark or captions. No letters, numbers, badges or logos anywhere.
+- An original design. Do not copy any real car model, brand, or a vehicle from another game.
+- Nothing floats: every part is visibly attached. Nothing is cut off by the image edge.
+
+02_dune-buggy_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Dune Buggy
+
+12_monster-truck_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Monster Truck
+
+18_motorcycle_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Motorcycle
+
+07_taxi_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Taxi
+
+03_golf-cart_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Golf Cart
+
+04_police-car_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Police Car
+
+05_race-car_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Race Car
+
+06_sports-car_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Sports Car
+
+08_tuk-tuk_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Tuk Tuk
+
+09_bus_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Bus
+
+10_camper_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Camper
+
+11_fire-truck_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Fire Truck
+
+13_pickup_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Pickup
+
+14_semi-truck_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Semi Truck
+
+15_tank_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Tank
+
+16_tractor_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Tractor
+
+17_bicycle_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Bicycle
+
+19_quad-atv_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Quad ATV
+
+20_scooter_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Scooter
+
+21_sled_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Sled
+
+22_snowboard_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Snowboard
+
+23_snowmobile_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Snowmobile
+
+24_toboggan_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Toboggan
+
+25_handcar_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Handcar
+
+26_moon-rover_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Moon Rover
+
+27_shopping-cart_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Shopping Cart
+
+28_hovercraft_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Hovercraft
+
+29_jet-ski_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Jet Ski
+
+30_speedboat_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Speedboat
+
+31_rocket-sled_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Rocket Sled
+
+32_mine-cart_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Mine Cart
+
+33_skateboard_sheet.png | ChatGPT built-in image_gen | 2026-12-25 | Skateboard

@@ -26,7 +26,7 @@ namespace RoadBuilderGame.UI
         public void SetActive(bool active)
         {
             var theme = UIThemeManager.Current;
-            background.sprite = theme.GetSprite(active ? SpriteSlot.TabSelected : SpriteSlot.TabNormal);
+            background.sprite = theme.GetSprite(active ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonCalm);
             background.color = Color.white;
             label.color = theme.GetColor(active ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
         }

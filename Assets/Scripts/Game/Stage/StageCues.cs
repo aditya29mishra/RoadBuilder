@@ -25,7 +25,9 @@ namespace RoadBuilderGame
             BossPhase = "vo.rob0.boss.phase", BossRing = "vo.rob0.boss.ring", BossDefeat = "vo.rob0.boss.defeat", BossRetreat = "vo.rob0.boss.retreat", BossDeath = "vo.rob0.boss.death",
             Finish = "vo.rob0.finish";
         public const string EaterChew = "sfx.eater.chew", EaterJumpChew = "sfx.eater.jumpChew", EaterEscapeTick = "sfx.eater.escapeTick", EaterPushback = "sfx.eater.pushback",
-            FireBolt = "sfx.proj.fire.bolt", FireBomb = "sfx.proj.fire.bomb", FireSaw = "sfx.proj.fire.saw", PhaseFlare = "sfx.boss.phaseFlare";
+            FireBolt = "sfx.proj.fire.bolt", FireBomb = "sfx.proj.fire.bomb", FireSaw = "sfx.proj.fire.saw", PhaseFlare = "sfx.boss.phaseFlare",
+            EaterRoar = "sfx.eater.roar", EaterGrowl = "sfx.eater.growl", EaterBite = "sfx.eater.bite", EaterChomp = "sfx.eater.chomp", EaterGulp = "sfx.eater.gulp", EaterTired = "sfx.eater.tired",
+            EaterPepper = "sfx.eater.pepper", BossCharge = "sfx.boss.charge", BossThrow = "sfx.boss.throw", BossDodged = "sfx.boss.dodged", BossThud = "sfx.boss.thud", FireballFall = "sfx.fireball.fall", SecretFound = "sfx.secret.found";
 
         /// <summary>Every id this phase may fire. A test checks each definition's cue ids are in this set (and so in the registry doc).</summary>
         public static readonly HashSet<string> Registry = new HashSet<string>
@@ -35,7 +37,8 @@ namespace RoadBuilderGame
             EventClear,
             EaterSurge, EaterDanger, EaterSnap, EaterNear, EaterHit, EaterEscape, EaterRetreat, EaterEaten, ProjBolt, ProjBomb, ProjSaw,
             BossPhase, BossRing, BossDefeat, BossRetreat, BossDeath, Finish,
-            EaterChew, EaterJumpChew, EaterEscapeTick, EaterPushback, FireBolt, FireBomb, FireSaw, PhaseFlare
+            EaterChew, EaterJumpChew, EaterEscapeTick, EaterPushback, FireBolt, FireBomb, FireSaw, PhaseFlare,
+            EaterRoar, EaterGrowl, EaterBite, EaterChomp, EaterGulp, EaterTired, EaterPepper, BossCharge, BossThrow, BossDodged, BossThud, FireballFall, SecretFound
         };
 
         /// <summary>Event keys of the mutation pack (gap list A, batch A1). Each gets vo.rob0.s1.KEY, sfx.KEY.sign, sfx.KEY.cue, banner.KEY and a sign word.</summary>
@@ -103,7 +106,20 @@ namespace RoadBuilderGame
             else if (cueId == BossRing) { sfxKey = "ring"; volume = 0.8f; }
             else if (cueId == EaterNear) { sfxKey = "nearmiss"; volume = 0.8f; }
             else if (cueId == EaterHit || cueId == EaterEaten || cueId == BossDeath) { sfxKey = "explosion"; volume = 0.8f; }
-            else if (cueId.StartsWith("sfx.proj.fire.") || cueId == PhaseFlare) { sfxKey = "whoosh"; volume = 0.7f; }
+            else if (cueId == EaterRoar) { sfxKey = "eater_roar"; volume = 0.85f; }
+            else if (cueId == EaterGrowl || cueId == EaterChew) { sfxKey = "eater_growl"; volume = 0.6f; }
+            else if (cueId == EaterBite) { sfxKey = "eater_bite"; volume = 0.35f; }
+            else if (cueId == EaterChomp) { sfxKey = "eater_chomp"; volume = 0.95f; }
+            else if (cueId == EaterGulp || cueId == EaterJumpChew) { sfxKey = "eater_gulp"; volume = 0.7f; }
+            else if (cueId == EaterTired || cueId == EaterPushback) { sfxKey = "eater_tired"; volume = 0.75f; }
+            else if (cueId == EaterPepper) { sfxKey = "pepper"; volume = 0.8f; }
+            else if (cueId == BossCharge) { sfxKey = "robot_charge"; volume = 0.55f; }
+            else if (cueId == BossThrow || cueId.StartsWith("sfx.proj.fire.")) { sfxKey = "robot_throw"; volume = 0.8f; }
+            else if (cueId == BossDodged) { sfxKey = "boing"; volume = 0.6f; }
+            else if (cueId == BossThud) { sfxKey = "thud"; volume = 0.8f; }
+            else if (cueId == FireballFall) { sfxKey = "fireball"; volume = 0.75f; }
+            else if (cueId == SecretFound) { sfxKey = "secret"; volume = 0.9f; }
+            else if (cueId == PhaseFlare) { sfxKey = "whoosh"; volume = 0.7f; }
             else if (cueId.StartsWith("sfx.eater.")) { sfxKey = "open"; volume = 0.6f; }
         }
     }

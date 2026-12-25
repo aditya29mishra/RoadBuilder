@@ -1,0 +1,40 @@
+{
+ "neon-grid": {
+  "even": [
+   110,
+   420
+  ]
+ },
+ "wooden-bridge": {
+  "even": [
+   120,
+   420
+  ]
+ },
+ "rope-bridge": {
+  "even": [
+   240,
+   340
+  ],
+  "whole": true
+ },
+ "rail-track": {
+  "even": [
+   80,
+   420
+  ]
+ },
+ "conveyor": {
+  "even": [
+   80,
+   420
+  ]
+ },
+ "electric-rail": {
+  "even": [
+   250,
+   340
+  ],
+  "whole": true
+ }
+}

@@ -30,12 +30,6 @@ namespace RoadBuilderGame.UI
 
         private void Awake()
         {
-            // The scrap counter used to sit under the last tab (SCRAP) at the right edge: move it beside the gem pill, in the free space left of it.
-            if (scrapText != null)
-            {
-                var rt = scrapText.rectTransform; rt.anchoredPosition = new Vector2(-(36f + 220f + 16f), -168f);
-                scrapText.alignment = TextAlignmentOptions.MidlineRight; scrapText.textWrappingMode = TextWrappingModes.NoWrap;
-            }
             backButton.onClick.AddListener(() => Stack?.Pop());
             prevButton.onClick.AddListener(() => Turn(-1));
             nextButton.onClick.AddListener(() => Turn(1));
@@ -108,12 +102,12 @@ namespace RoadBuilderGame.UI
             var theme = UIThemeManager.Current;
             coinsText.SetText("{0}", m.Coins);
             gemsText.SetText("{0}", m.Gems);
-            scrapText.SetText("SCRAP {0}", m.Scrap);
+            scrapText.SetText("{0}", m.Scrap);
 
             for (int i = 0; i < tabs.Length; i++)
             {
                 bool on = i == (int)_page;
-                tabs[i].image.sprite = theme.GetSprite(on ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonPlate);
+                tabs[i].image.sprite = theme.GetSprite(on ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonCalm);
                 tabs[i].label.color = theme.GetColor(on ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
             }
 
@@ -147,7 +141,7 @@ namespace RoadBuilderGame.UI
                 r.buttonLabel.SetText(d.button);
                 r.buttonLabel.color = theme.GetColor(act ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
                 r.button.interactable = act;
-                r.buttonImage.sprite = theme.GetSprite(act ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonArcadeDisabled);
+                r.buttonImage.sprite = theme.GetSprite(act ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
             }
         }
     }

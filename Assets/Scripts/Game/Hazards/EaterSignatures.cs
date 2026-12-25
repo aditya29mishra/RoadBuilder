@@ -30,8 +30,12 @@ namespace RoadBuilderGame
         public void Begin(EaterVariantSO v, EaterHost h, uint seed) { V = v; H = h; Rng = new Pcg32(seed == 0u ? 7u : seed); State = Ph.Rest; T = 0f; RestLeft = v.firstAfterSeconds; Art = HazardArtSet.Load(); OnBegin(); }
 
         public void Stop() { State = Ph.Rest; for (int i = 0; i < _vis.Count; i++) if (_vis[i] != null) _vis[i].gameObject.SetActive(false); H.HideMaw = false; H.UseMawOverride = false; OnStop(); }
+        /// <summary>Breaks off a running attack (the player was just hit, or the Eater fell far behind); the next one needs a full rest first.</summary>
+        public void Interrupt() { if (!Busy) return; Stop(); T = 0f; RestLeft = V.everySeconds; }
         public void Destroy() { for (int i = 0; i < _vis.Count; i++) if (_vis[i] != null) UnityEngine.Object.Destroy(_vis[i].gameObject); _vis.Clear(); }
 
+        /// <summary>The special attack is being announced or is running.</summary>
+        public bool Busy => State != Ph.Rest;
         /// <param name="canStart">false while the Eater is frozen, snapping or not chasing: no attack starts then (fairness).</param>
         public void Tick(float dt, bool canStart)
         {

@@ -1,0 +1,10 @@
+Two sources in this folder:
+1. AI-generated: UI_Sky_Logo, UI_Sky_Brush and the painted icons (Calendar, Gift, Medal, Pin, Gear, Wrench, Globe, Coin, Sparkle).
+   ChatGPT built-in image generation, run on the user's ChatGPT account on 2026-12-26 from our own prompts (Docs/ui-art-brief/PROMPT_HOME_C_PIECES.md).
+   Originals, prompts and references: Docs/incoming-art/ui-gpt/ (PROVENANCE.txt). Cut, cleaned and scaled by tools/ui/clear_sky.py pieces.
+2. Own work, drawn by tools/ui/clear_sky.py plates: the buttons, pills, round plate, dot, play arrow, light line and glow.
+Rights for 1: the user, as operator, under OpenAI's terms of use (output belongs to the user as far as the law allows).
+User-approved exception to the no-generative-AI rule, for the Clear Sky UI (look C chosen by the user on 2026-12-26).
+The user should confirm the commercial terms before release. NOT yet reviewed by the asset-inspector.
+
+Second icon sheet (2026-12-26): 16 icons cut from Docs/incoming-art/ui-gpt/c_icons2.png (ChatGPT, same account, prompt PROMPT_ICONS_2.md). All other new files: own work, tools/ui/clear_sky.py plates.

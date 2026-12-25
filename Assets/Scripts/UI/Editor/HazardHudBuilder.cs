@@ -18,23 +18,23 @@ namespace RoadBuilderGame.UI.Editor
 
             // Compact themed plate in the top-right below the gems pill (about 12 percent of the screen height, never over the road band): tier name, a short horizontal meter, phase and hits on one line.
             var meter = Child(root, "BossMeter", typeof(Image), typeof(ThemedImage)); var mr = meter.GetComponent<RectTransform>();
-            mr.anchorMin = new Vector2(1f, 1f); mr.anchorMax = new Vector2(1f, 1f); mr.pivot = new Vector2(1f, 1f); mr.anchoredPosition = new Vector2(-32f, -250f); mr.sizeDelta = new Vector2(440f, 150f);
-            ThemeImg(meter, SpriteSlot.PanelBoard, ColorToken.Tint, false, 1f); meter.GetComponent<Image>().raycastTarget = false;
-            var tier = Label(meter, "Tier", 30, ColorToken.Accent, 0f, 0f, 340f, 38f); TopAnchor(tier, 18f);
+            mr.anchorMin = new Vector2(1f, 1f); mr.anchorMax = new Vector2(1f, 1f); mr.pivot = new Vector2(1f, 1f); mr.anchoredPosition = new Vector2(-32f, -240f); mr.sizeDelta = new Vector2(440f, 192f);
+            ThemeImg(meter, SpriteSlot.SkyPanel, ColorToken.Tint, false, 1f); meter.GetComponent<Image>().raycastTarget = false;
+            var tier = Label(meter, "Tier", 30, ColorToken.Accent, 0f, 0f, 340f, 38f); TopAnchor(tier, 34f);
             var frame = Child(meter, "BarFrame", typeof(Image), typeof(ThemedImage)); var fr = frame.GetComponent<RectTransform>();
-            fr.anchorMin = fr.anchorMax = new Vector2(0.5f, 1f); fr.pivot = new Vector2(0.5f, 1f); fr.anchoredPosition = new Vector2(0f, -62f); fr.sizeDelta = new Vector2(340f, 32f);
-            ThemeImg(frame, SpriteSlot.BarBackground, ColorToken.Ink, true, 0.9f); frame.GetComponent<Image>().raycastTarget = false;
-            var fill = Child(frame, "Fill", typeof(Image), typeof(ThemedImage)); Stretch(fill.GetComponent<RectTransform>(), 6f);
-            ThemeImg(fill, SpriteSlot.BarFill, ColorToken.Ink, true, 1f);
-            var fi = fill.GetComponent<Image>(); fi.raycastTarget = false; fi.type = Image.Type.Filled; fi.fillMethod = Image.FillMethod.Horizontal; fi.fillOrigin = 0; fi.fillAmount = 0f;
+            fr.anchorMin = fr.anchorMax = new Vector2(0.5f, 1f); fr.pivot = new Vector2(0.5f, 1f); fr.anchoredPosition = new Vector2(0f, -80f); fr.sizeDelta = new Vector2(340f, 32f);
+            ThemeImg(frame, SpriteSlot.SkyTrack, ColorToken.Tint, false, 1f); frame.GetComponent<Image>().raycastTarget = false; frame.GetComponent<Image>().pixelsPerUnitMultiplier = 40f / 32f;
+            var fill = Child(frame, "Fill", typeof(Image), typeof(ThemedImage)); Stretch(fill.GetComponent<RectTransform>());
+            ThemeImg(fill, SpriteSlot.SkyBarBlue, ColorToken.Tint, false, 1f);
+            var fi = fill.GetComponent<Image>(); fi.raycastTarget = false; fi.pixelsPerUnitMultiplier = 40f / 32f;
             var phase = Label(meter, "Phase", 26, ColorToken.TextPrimary, 0f, 0f, 170f, 34f);
             var hits = Label(meter, "Hits", 26, ColorToken.TextPrimary, 0f, 0f, 170f, 34f);
-            var pr = phase.rectTransform; pr.anchorMin = pr.anchorMax = new Vector2(0.28f, 0f); pr.pivot = new Vector2(0.5f, 0f); pr.anchoredPosition = new Vector2(0f, 16f);
-            var hr = hits.rectTransform; hr.anchorMin = hr.anchorMax = new Vector2(0.72f, 0f); hr.pivot = new Vector2(0.5f, 0f); hr.anchoredPosition = new Vector2(0f, 16f);
+            var pr = phase.rectTransform; pr.anchorMin = pr.anchorMax = new Vector2(0.28f, 0f); pr.pivot = new Vector2(0.5f, 0f); pr.anchoredPosition = new Vector2(0f, 36f);
+            var hr = hits.rectTransform; hr.anchorMin = hr.anchorMax = new Vector2(0.72f, 0f); hr.pivot = new Vector2(0.5f, 0f); hr.anchoredPosition = new Vector2(0f, 36f);
 
             var sub = Child(root, "Subtitle", typeof(CanvasGroup), typeof(Image), typeof(ThemedImage)); var sr = sub.GetComponent<RectTransform>();
             sr.anchorMin = new Vector2(0.5f, 0f); sr.anchorMax = new Vector2(0.5f, 0f); sr.pivot = new Vector2(0.5f, 0f); sr.anchoredPosition = new Vector2(0f, 190f); sr.sizeDelta = new Vector2(760f, 64f);
-            ThemeImg(sub, SpriteSlot.Pill, ColorToken.Ink, true, 0.85f); sub.GetComponent<Image>().raycastTarget = false;
+            ThemeImg(sub, SpriteSlot.Pill, ColorToken.Surface, true, 0.95f); sub.GetComponent<Image>().raycastTarget = false;
             var st = Label(sub, "Text", 34, ColorToken.TextPrimary, 0f, 0f, 0f, 0f); Stretch(st.GetComponent<RectTransform>(), 16f);
             sub.GetComponent<CanvasGroup>().alpha = 0f; sub.GetComponent<CanvasGroup>().blocksRaycasts = false;
 

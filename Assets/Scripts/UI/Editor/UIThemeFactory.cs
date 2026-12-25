@@ -49,6 +49,76 @@ namespace RoadBuilderGame.UI.Editor
             Debug.Log("[UIThemeFactory] Zone colour tokens set on " + ThemePath);
         }
 
+        /// <summary>Adds only the Clear Sky sprites and colour to the existing theme and leaves everything else untouched. Art: tools/ui/clear_sky.py.</summary>
+        [MenuItem("Road Builder/UI/Add Clear Sky Look")]
+        public static void AddClearSky()
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<UITheme>(ThemePath);
+            if (theme == null) { Debug.LogError("[UIThemeFactory] No theme at " + ThemePath); return; }
+            SetClearSky(theme);
+            EditorUtility.SetDirty(theme);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[UIThemeFactory] Clear Sky look set on " + ThemePath);
+        }
+
+        private static void SetClearSky(UITheme theme)
+        {
+            theme.SetColor(ColorToken.SkyInk, Hex("14284B"));
+            theme.SetColor(ColorToken.SkyShade, Hex("8C260899"));
+            theme.SetColor(ColorToken.SkySun, Hex("FFD23F"));
+            theme.SetColor(ColorToken.SkyVeil, Hex("DDF0FA"));
+            // Every screen now writes on cream plates: the general colours follow (text pairs keep at least 4.5:1 on cream).
+            theme.SetColor(ColorToken.Background, Hex("DDF0FA"));
+            theme.SetColor(ColorToken.Surface, Hex("FFFBF2"));
+            theme.SetColor(ColorToken.SurfaceAlt, Hex("F4E8D2"));
+            theme.SetColor(ColorToken.Primary, Hex("EE5A24"));
+            theme.SetColor(ColorToken.Secondary, Hex("1C6480"));
+            theme.SetColor(ColorToken.Accent, Hex("B8400E"));
+            theme.SetColor(ColorToken.Success, Hex("17693F"));
+            theme.SetColor(ColorToken.Danger, Hex("C02525"));
+            theme.SetColor(ColorToken.TextPrimary, Hex("14284B"));
+            theme.SetColor(ColorToken.TextSecondary, Hex("4F5C75"));
+            theme.SetColor(ColorToken.TextOnAccent, Hex("FFFFFF"));
+            theme.SetColor(ColorToken.Coin, Hex("8A5200"));
+            theme.SetColor(ColorToken.Ink, Hex("2670CE"));
+            theme.SetColor(ColorToken.Outline, Hex("14284B"));
+            const string dir = "Assets/Art/UI/ClearSky/UI_Sky_";
+            // The plates keep their round ends: the border is the corner radius plus the 16 px shadow margin.
+            theme.SetSprite(SpriteSlot.SkyButtonCream, ImportArt(dir + "Button_Cream.png", false, 88f));
+            theme.SetSprite(SpriteSlot.SkyButtonCoral, ImportArt(dir + "Button_Coral.png", false, 108f));
+            theme.SetSprite(SpriteSlot.SkyRound, ImportArt(dir + "Round_Cream.png", false));
+            theme.SetSprite(SpriteSlot.SkyPill, ImportArt(dir + "Pill_Cream.png", false, 49f));
+            theme.SetSprite(SpriteSlot.SkyPillYellow, ImportArt(dir + "Pill_Yellow.png", false, 41f));
+            theme.SetSprite(SpriteSlot.SkyDot, ImportArt(dir + "Dot.png", false));
+            var plates = new (SpriteSlot slot, string file, float border)[]
+            {
+                (SpriteSlot.SkyButtonOff, "Button_Off", 108f), (SpriteSlot.SkyButtonCalm, "Button_Calm", 108f),
+                (SpriteSlot.SkyPanel, "Panel", 72f), (SpriteSlot.SkyRow, "Row", 28f), (SpriteSlot.SkyCard, "Card", 54f),
+                (SpriteSlot.SkyCardFrame, "Card_Frame", 44f), (SpriteSlot.SkyCardWindow, "Card_Window", 24f),
+                (SpriteSlot.SkyTrack, "Track", 20f), (SpriteSlot.SkyBarBlue, "Bar_Blue", 20f), (SpriteSlot.SkyBarYellow, "Bar_Yellow", 20f),
+                (SpriteSlot.SkyPipOn, "Pip_On", 10f), (SpriteSlot.SkyPipOff, "Pip_Off", 10f),
+                (SpriteSlot.SkyToggleOn, "Toggle_On", 0f), (SpriteSlot.SkyToggleOff, "Toggle_Off", 0f),
+                (SpriteSlot.SkySpeedo, "Speedo", 0f), (SpriteSlot.SkyNeedle, "Needle", 0f), (SpriteSlot.SkyHub, "Hub", 0f),
+                (SpriteSlot.SkyHeartOn, "Icon_Heart", 0f), (SpriteSlot.SkyHeartOff, "Icon_Heart_Empty", 0f), (SpriteSlot.SkyIconLock, "Icon_Lock", 0f),
+                (SpriteSlot.SkyIconGem, "Icon_Gem", 0f), (SpriteSlot.SkyIconBoost, "Icon_Boost", 0f), (SpriteSlot.SkyIconEngine, "Icon_Engine", 0f),
+                (SpriteSlot.SkyIconSpring, "Icon_Spring", 0f), (SpriteSlot.SkyIconInk, "Icon_Ink", 0f), (SpriteSlot.SkyIconShield, "Icon_Shield", 0f),
+                (SpriteSlot.SkyIconSound, "Icon_Sound", 0f), (SpriteSlot.SkyIconAgain, "Icon_Again", 0f), (SpriteSlot.SkyIconHouse, "Icon_House", 0f),
+                (SpriteSlot.SkyIconPause, "Icon_Pause", 0f), (SpriteSlot.SkyIconBack, "Icon_Back", 0f), (SpriteSlot.SkyIconScrap, "Icon_Scrap", 0f),
+                (SpriteSlot.SkyIconFilm, "Icon_Film", 0f),
+            };
+            foreach (var p in plates) theme.SetSprite(p.slot, ImportArt(dir + p.file + ".png", false, p.border));
+            theme.SetSprite(SpriteSlot.SkyLogo, ImportArt(dir + "Logo.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconCalendar, ImportArt(dir + "Icon_Calendar.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconGift, ImportArt(dir + "Icon_Gift.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconMedal, ImportArt(dir + "Icon_Medal.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconPin, ImportArt(dir + "Icon_Pin.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconGear, ImportArt(dir + "Icon_Gear.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconWrench, ImportArt(dir + "Icon_Wrench.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconGlobe, ImportArt(dir + "Icon_Globe.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconCoin, ImportArt(dir + "Icon_Coin.png", false));
+            theme.SetSprite(SpriteSlot.SkyIconPlay, ImportArt(dir + "Icon_Play.png", false));
+        }
+
         [MenuItem("Road Builder/UI/Create Default Theme")]
         public static void CreateDefaultTheme()
         {
@@ -150,6 +220,7 @@ namespace RoadBuilderGame.UI.Editor
             theme.SetSprite(SpriteSlot.BgBeamTile, ImportArt(art + "UI_Bg_Beam_Tile.png", true, 0f, 20f, true));
             theme.SetSprite(SpriteSlot.BgDoor, ImportArt(art + "UI_Bg_Door.png", true, 0f, 20f, false));
             BuildPropSet();
+            SetClearSky(theme);
 
             EditorUtility.SetDirty(theme);
             AssetDatabase.SaveAssets();

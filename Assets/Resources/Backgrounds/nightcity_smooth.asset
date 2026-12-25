@@ -15,18 +15,37 @@ MonoBehaviour:
   displayName: Night City (Smooth)
   mood: 3
   artStyle: 1
-  sky: {fileID: 21300000, guid: f40f66f101e0e426db1ca739d0ac84c5, type: 3}
-  far: {fileID: 21300000, guid: 18fc0156c038c42f0a0def9eddbbb745, type: 3}
-  mid: {fileID: 21300000, guid: c7126bcd5195645e2ad65b03e301be3c, type: 3}
-  near: {fileID: 21300000, guid: ad01460734c914de993bf1a66b00e13d, type: 3}
-  sun: {fileID: 21300000, guid: 3ebb8cf267e034040bc0676100b14c41, type: 3}
+  excludeFromRemix: 0
+  sky: {fileID: 21300000, guid: be2e9168747ff4b8398b28fff45ba93a, type: 3}
+  far: {fileID: 21300000, guid: 0b1db69369ed14cf9af8896b7ad5f7c2, type: 3}
+  mid: {fileID: 21300000, guid: 3948043a8d6974b2a82e13604a3e5fba, type: 3}
+  near: {fileID: 21300000, guid: 1f6f701aff7a54c0c97e286e9fa84515, type: 3}
+  sun: {fileID: 21300000, guid: 57ce075668ce44ed38ecdc1e435de6e6, type: 3}
   clouds: []
   cloudScroll: 0.08
-  overlay: {fileID: 21300000, guid: 810b15e9b464f435dbd613c713539167, type: 3}
+  overlay: {fileID: 0}
   nearAlternates: []
-  groundFill: {r: 0.10980392, g: 0.1254902, b: 0.27450982, a: 1}
+  groundFill: {r: 0.36078432, g: 0.43137255, b: 0.22745098, a: 1}
+  ground: {fileID: 21300000, guid: 3aa43a34c232149719d2243eed57ce8c, type: 3}
+  verge: {fileID: 2800000, guid: 786172b313bdf499cad74f0d52379162, type: 3}
+  pillars: {fileID: 2800000, guid: d7a6c83833b5442c29dd8a6c300d751f, type: 3}
+  slim:
+    x: 4
+    y: 2
+    w: 121
+    h: 247
+    cap: 80.1
+    foot: 172.3
+  tower:
+    x: 135
+    y: 2
+    w: 231
+    h: 247
+    cap: 88.5
+    foot: 170.6
+  light: {r: 0.916489, g: 0.9471869, b: 0.85031396, a: 1}
   scroll:
   - 0
   - 0.2
   - 0.4
-  - 0.8
+  - 1

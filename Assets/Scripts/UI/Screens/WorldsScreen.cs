@@ -5,8 +5,8 @@ using UnityEngine.UI;
 namespace RoadBuilderGame.UI
 {
     /// <summary>
-    /// World select, built like the vehicle select: the garage door shows the live world with the showcase car on the chosen
-    /// road, one card rail along the floor, and two tabs on the left wall that switch the rail between worlds and roads.
+    /// World select, built like the vehicle select: the live world with the showcase car on the chosen
+    /// road, fills the screen, one card rail runs along the bottom, and two tabs switch the rail between worlds and roads.
     /// A tap equips at once; RACE starts a run. Views only.
     /// </summary>
     public class WorldsScreen : AnimatedScreen
@@ -21,7 +21,7 @@ namespace RoadBuilderGame.UI
         [SerializeField] private Button raceButton;
         [SerializeField] private TMP_Text summaryText;
         [SerializeField] private TMP_Text hintText;
-        [Tooltip("Dark banner behind the hint so it reads against the road; shown only while the hint has text.")]
+        [Tooltip("Pill behind the hint so it reads against the world; shown only while the hint has text.")]
         [SerializeField] private GameObject hintBanner;
         [SerializeField] private Button backButton;
 
@@ -91,7 +91,7 @@ namespace RoadBuilderGame.UI
             rail.ShakeLocked(e.id);
         }
 
-        /// <summary>The message line sits on a dark banner so it keeps its contrast over the road in the door.</summary>
+        /// <summary>The message line sits on its own pill so it keeps its contrast over the world.</summary>
         private void SetHint(string text, ColorToken colour)
         {
             bool has = text.Length > 0;
@@ -124,8 +124,8 @@ namespace RoadBuilderGame.UI
             rail.Refresh(m.SelectedId(_tab), null);
 
             bool worlds = _tab == CatalogKind.World;
-            worldTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.ButtonArcade : SpriteSlot.ButtonPlate);
-            roadTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.ButtonPlate : SpriteSlot.ButtonArcade);
+            worldTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonCalm);
+            roadTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyButtonCalm : SpriteSlot.SkyButtonCoral);
             worldTabLabel.SetText("WORLD\n<size=62%>" + world + "</size>");
             roadTabLabel.SetText("ROAD\n<size=62%>" + road + "</size>");
             var onAccent = theme.GetColor(ColorToken.TextOnAccent);

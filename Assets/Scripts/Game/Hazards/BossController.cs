@@ -21,7 +21,7 @@ namespace RoadBuilderGame
             public Transform Body, Tell; public SpriteRenderer BodySr, TellSr;
         }
 
-        private sealed class Trap { public bool Active; public int Stage; public float T, X, Y, MinD = 999f; public Transform Tr; public SpriteRenderer Sr; }
+        private sealed class Trap { public bool Active; public int Stage; public float T, X, Y, MinD = 999f; public Vector2 From; public Transform Tr, Pod; public SpriteRenderer Sr; }
         private sealed class Ring { public bool Active; public Vector2 Pos; public float Age; public Transform T; public SpriteRenderer Sr; }
 
         private readonly RoadBuilder _road;
@@ -57,6 +57,8 @@ namespace RoadBuilderGame
         public Action RingTaken;
         /// <summary>The boss won this round (three hits taken): no reward.</summary>
         public Action Overpowered;
+        /// <summary>A shield bounced a shot back into the robot.</summary>
+        public Action Returned;
         public BossTierSO Tier => _tier;
         public WorldProjectileRunner World => _world;
         public void SetTiers(BossTierSO[] tiers) { _tiers = tiers; }
@@ -69,7 +71,7 @@ namespace RoadBuilderGame
         {
             _road = road; _d = data; _model = new BossModel(data); _world = new WorldProjectileRunner(road);
             _world.CanDamage = () => CanHurt(); _world.Hit = r => Hit(r); _world.Cue = id => Cue?.Invoke(id); _world.Shake = a => Shake?.Invoke(a);
-            _world.Struck = shielded => _model.Resolve(shielded ? BossOutcome.HitShielded : BossOutcome.Hit);
+            _world.Struck = shielded => { _model.Resolve(shielded ? BossOutcome.HitShielded : BossOutcome.Hit); if (shielded) ReturnShot(CarPosCache, _world.Held(out _, out var hs, out var hc, out _) ? hs : null, hc); else _rig?.Laugh(); };
             _world.Passed = OnWorldPassed;
             _world.Fired = () => _rig?.Fire(); _world.Trail = (slot, pos, fam) => _fx?.Trail(16 + slot, pos, fam);
             _pool = new Proj[Count(data.bolt) + Count(data.bomb) + Count(data.roller)];
@@ -153,7 +155,7 @@ namespace RoadBuilderGame
                     var p = new Proj { Kind = (ProjectileKind)k, Def = def };
                     p.Body = SpriteFactory.CreateSprite("Prj" + k + "_" + i, null, _rob[k] != null ? _rob[k] : _skins[k].sprite != null ? _skins[k].sprite : SpriteFactory.Circle, _rob[k] != null ? Color.white : _skins[k].tint, 22).transform;
                     p.BodySr = p.Body.GetComponent<SpriteRenderer>();
-                    p.Tell = SpriteFactory.CreateSprite("Tell" + k + "_" + i, null, _skins[k].tellSprite != null ? _skins[k].tellSprite : (k == 0 ? SpriteFactory.Box(Color.white) : SpriteFactory.Circle), _skins[k].tellTint, 21).transform;
+                    p.Tell = SpriteFactory.CreateSprite("Tell" + k + "_" + i, null, _skins[k].tellSprite != null ? _skins[k].tellSprite : (k == 0 ? SpriteFactory.Box(Color.white) : HazardShapes.Target()), _skins[k].tellTint, 21).transform;
                     p.TellSr = p.Tell.GetComponent<SpriteRenderer>();
                     p.Body.gameObject.SetActive(false); p.Tell.gameObject.SetActive(false);
                     _pool[n++] = p;
@@ -169,6 +171,8 @@ namespace RoadBuilderGame
                 var t = new Trap(); t.Sr = SpriteFactory.CreateSprite("BossTrap" + i, null, _art != null && _art.trapStrip != null ? _art.trapStrip : SpriteFactory.Box(Color.white), new Color(1f, 0.25f, 0.2f, 0.8f), 13);
                 t.Tr = t.Sr.transform; t.Tr.gameObject.SetActive(false); _traps[i] = t;
             }
+            _retSr = SpriteFactory.CreateSprite("ReturnedShot", null, SpriteFactory.Circle, Color.white, 30); _ret = _retSr.transform; _ret.gameObject.SetActive(false);
+            for (int i = 0; i < _traps.Length; i++) { var pod = SpriteFactory.CreateSprite("TrapPod" + i, null, _art != null && _art.rob0Rock != null ? _art.rob0Rock : SpriteFactory.Circle, Color.white, 22); _traps[i].Pod = pod.transform; pod.gameObject.SetActive(false); }
             _boss = new GameObject("RO-B0").transform;
             _fx = new RoB0Fx(SpriteFactory.Circle);
             _rig = new RoB0Rig(_boss, _art, _fx) { Shake = a => Shake?.Invoke(a) };
@@ -192,7 +196,7 @@ namespace RoadBuilderGame
             Hover(dt, carPos);
             var muzzle = Muzzle;
             _world.Tick(dt, carPos, carVel, muzzle, _model.Phase);
-            TickTraps(dt, carPos, carVel);
+            TickTraps(dt, carPos, carVel); TickReturn(dt);
             for (int i = 0; i < _pool.Length; i++) { var p = _pool[i]; if (p.Active) UpdateProj(p, dt, carPos, carVel, i); }
             for (int i = 0; i < _rings.Length; i++) { var r = _rings[i]; if (r.Active) UpdateRing(r, dt, carPos); }
         }
@@ -248,14 +252,54 @@ namespace RoadBuilderGame
                 if (_hudCam != null) { float sz = _hudCam.orthographicSize; float maxY = _hudCam.transform.position.y + sz * 0.68f - RoB0Data.TopClearance; if (_pos.y > maxY) { _off.y -= _pos.y - maxY; _pos.y = maxY; _vel.y = Mathf.Min(_vel.y, 0f); } }
             }
             _boss.position = new Vector3(_pos.x, _pos.y, 0f);
+            ShowHeld();
             _rig.Tick(dt, _vel, _pos.x, car.x, telling, _model.Meter01, _model.Phase);
             if (_gone && (_rig.IsDefeated || Mathf.Abs(_pos.x - ax) < 1f)) { _rig.Hide(); _boss.gameObject.SetActive(false); }
         }
+
+        // ------------------------------------------------------------------ the throw: what is in the cannon, and shots that come back
+        private const float RollerLobSeconds = 0.75f, TrapLobSeconds = 0.55f, ReturnSeconds = 0.45f;
+        private bool _holding; private Transform _ret; private SpriteRenderer _retSr; private float _retT = -1f; private Vector2 _retFrom;
+
+        /// <summary>The shot closest to its release sits in the cannon and grows; every thrown thing leaves from there.</summary>
+        private void ShowHeld()
+        {
+            float k = -1f; Sprite s = null; Color c = Color.white; float size = 1f;
+            for (int i = 0; i < _pool.Length; i++)
+            {
+                var p = _pool[i]; if (!p.Active || p.Stage != 0 || p.Dud || p.Body.gameObject.activeSelf) continue;
+                float at = p.T / Mathf.Max(0.05f, p.Kind == ProjectileKind.Bomb ? p.Def.launchDelay : p.Kind == ProjectileKind.Roller ? p.Def.tellSeconds - RollerLobSeconds : p.Def.tellSeconds);
+                if (at > k) { k = at; s = p.BodySr.sprite; c = p.BodySr.color; size = _skins[(int)p.Kind].scale; }
+            }
+            if (_tier != null) for (int i = 0; i < _traps.Length; i++) { var t = _traps[i]; if (!t.Active || t.Stage != 0 || t.Pod.gameObject.activeSelf) continue; float at = t.T / Mathf.Max(0.05f, _tier.trapTellSeconds - TrapLobSeconds); if (at > k) { k = at; s = _art != null ? _art.rob0Rock : null; c = Color.white; size = 0.8f; } }
+            if (_world.Held(out float wk, out var ws, out var wc, out float wsz) && wk > k) { k = wk; s = ws; c = wc; size = wsz; }
+            if (k >= 0f && !_holding) Cue?.Invoke(StageCues.BossCharge);
+            _holding = k >= 0f; _rig.WindUp(k, s, c, size);
+        }
+
+        /// <summary>The shield bounces the shot back into the robot. A picture of what the shield did; the meter rules stay in the model.</summary>
+        private void ReturnShot(Vector2 from, Sprite s, Color c)
+        {
+            if (!_boss.gameObject.activeSelf || _rig.IsDefeated) return;
+            _retSr.sprite = s != null ? s : _art != null && _art.rob0Bolt != null ? _art.rob0Bolt : SpriteFactory.Circle; _retSr.color = s != null ? c : Color.white; _retFrom = from; _retT = 0f; _ret.position = from; _ret.localScale = Vector3.one; _ret.gameObject.SetActive(true); Cue?.Invoke(StageCues.BossDodged);
+        }
+
+        private void TickReturn(float dt)
+        {
+            if (_retT < 0f) return;
+            _retT += dt; float k = Mathf.Clamp01(_retT / ReturnSeconds); _ret.position = Vector2.Lerp(_retFrom, _pos, k) + Vector2.up * (3f * k * (1f - k)); _ret.Rotate(0f, 0f, 900f * dt);
+            if (k < 1f) return;
+            _retT = -1f; _ret.gameObject.SetActive(false); _rig.Hurt(); Shake?.Invoke(0.3f); Cue?.Invoke(StageCues.BossThud); Returned?.Invoke();
+            if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(_pos, new Color(1f, 0.8f, 0.3f), 22);
+        }
+
+        private void React(bool perfect) { _rig.Miffed(); if (perfect) Cue?.Invoke(StageCues.BossDodged); }
 
         // ------------------------------------------------------------------ world projectile outcomes and road traps
         private void OnWorldPassed(float minDist, float travel)
         {
             var def = _world.Definition; if (def == null) return;
+            if (minDist <= def.nearMissRadius) React(minDist <= def.PerfectEdge);
             if (minDist <= def.PerfectEdge) { _model.Resolve(BossOutcome.Perfect); NearMissed?.Invoke(def.NearMissSource, true, travel); }
             else if (minDist <= def.nearMissRadius) { _model.Resolve(BossOutcome.Near); NearMissed?.Invoke(def.NearMissSource, false, travel); }
             else _model.Resolve(BossOutcome.Dodged);
@@ -274,7 +318,13 @@ namespace RoadBuilderGame
                 var c = t.Stage == 0 ? new Color(1f, 0.7f, 0.2f, 0.35f + 0.4f * Mathf.Abs(Mathf.Sin(t.T * 12f))) : new Color(1f, 0.2f, 0.15f, 0.95f); t.Sr.color = c;
                 if (t.Stage == 0)
                 {
-                    if (t.T >= tier.trapTellSeconds) { t.Stage = 1; t.T = 0f; Shake?.Invoke(0.15f); Cue?.Invoke(StageCues.FireSaw); }
+                    float lob = (t.T - (tier.trapTellSeconds - TrapLobSeconds)) / TrapLobSeconds;                 // it is thrown onto the marked spot
+                    if (lob >= 0f)
+                    {
+                        if (!t.Pod.gameObject.activeSelf) { t.From = Muzzle; t.Pod.gameObject.SetActive(true); t.Pod.localScale = Vector3.one * 0.8f; _rig.Fire(); Cue?.Invoke(StageCues.BossThrow); }
+                        t.Pod.position = Vector2.Lerp(t.From, new Vector2(t.X, t.Y + 0.3f), lob) + Vector2.up * (9f * lob * (1f - lob)); t.Pod.Rotate(0f, 0f, -500f * dt);
+                    }
+                    if (t.T >= tier.trapTellSeconds) { t.Stage = 1; t.T = 0f; t.Pod.gameObject.SetActive(false); Shake?.Invoke(0.15f); Cue?.Invoke(StageCues.BossThud); if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(new Vector2(t.X, t.Y + 0.3f), new Color(1f, 0.6f, 0.3f), 10); }
                     continue;
                 }
                 float dx = Mathf.Abs(car.x - t.X), dist = Vector2.Distance(car, new Vector2(t.X, t.Y)); if (dist < t.MinD) t.MinD = dist;
@@ -286,7 +336,7 @@ namespace RoadBuilderGame
             }
         }
 
-        private static void Deactivate(Trap t) { t.Active = false; t.Tr.gameObject.SetActive(false); }
+        private static void Deactivate(Trap t) { t.Active = false; t.Tr.gameObject.SetActive(false); t.Pod.gameObject.SetActive(false); }
 
         private void SpawnTrap(Vector2 car, Vector2 vel, BossTierSO tier)
         {
@@ -303,7 +353,7 @@ namespace RoadBuilderGame
         {
             switch (e)
             {
-                case BossEvent.IntroStart: Banner?.Invoke(_tier != null ? "RO-B0 " + _tier.displayName.ToUpperInvariant() : "RO-B0"); Cue?.Invoke("vo.rob0.s1.boss"); break;
+                case BossEvent.IntroStart: _practiceLeft = _d.practiceShots; Banner?.Invoke(_tier != null ? "RO-B0 " + _tier.displayName.ToUpperInvariant() : "RO-B0"); Cue?.Invoke("vo.rob0.s1.boss"); break;
                 case BossEvent.RingDue: SpawnRing(); break;
                 case BossEvent.PhaseTelegraph: _rig.PhaseTelegraph(); Cue?.Invoke("vo.rob0.boss.phase"); Cue?.Invoke("sfx.boss.phaseFlare"); Shake?.Invoke(0.3f); Banner?.Invoke("PHASE " + _model.Phase); break;
                 case BossEvent.Cleared: ClearAll(); break;
@@ -321,8 +371,10 @@ namespace RoadBuilderGame
             return null;
         }
 
+        private int _practiceLeft;
         private void OnBeat(BeatRequest req)
         {
+            if (_practiceLeft > 0 && req.Kind == ProjectileKind.Bolt) { _practiceLeft--; req.WarningOnly = true; Banner?.Invoke("JUMP OR BOOST PAST HIS SHOTS!"); }
             if (req.Kind == ProjectileKind.Bolt && _world.Has)
             {
                 if (_world.Fire(Muzzle, CarPosCache, CarVelCache, req.WarningOnly, _seed ^ (uint)(_clock * 997f))) _lastFire[0] = _clock;
@@ -395,7 +447,8 @@ namespace RoadBuilderGame
                 default: UpdateRoller(p, def, dt, car); break;
             }
             int fam = _family[(int)p.Kind];
-            if (fam != 0 && p.Active && p.Stage >= 1 && p.Body.gameObject.activeSelf)
+            if (p.Active && p.Kind == ProjectileKind.Bomb && fam == 0) p.Body.Rotate(0f, 0f, -280f * dt);
+            if (fam != 0 && p.Active && p.Body.gameObject.activeSelf)                              // from the moment it leaves the cannon (a bomb and a roller fly during the tell)
             {
                 if (p.Kind == ProjectileKind.Bomb) p.Body.Rotate(0f, 0f, -280f * dt);                // the lobbed rock tumbles
                 _fx.Trail(slot < 16 ? slot : 15, p.Body.position, fam);
@@ -443,7 +496,7 @@ namespace RoadBuilderGame
                 if (!p.Dud)
                 {
                     float pulse = 0.65f + 0.35f * Mathf.Sin(p.T * 12f);
-                    p.Tell.position = new Vector3(p.Target.x, p.Target.y + 0.1f, 0f); p.Tell.localScale = new Vector3(def.hitRadius * 2f, 0.7f, 1f);
+                    p.Tell.position = new Vector3(p.Target.x, p.Target.y + 0.1f, 0f); { float in01 = Mathf.Clamp01(p.T / def.tellSeconds); p.Tell.localScale = new Vector3(def.hitRadius * 2f * (1.8f - 0.8f * in01), 0.95f * (1.5f - 0.5f * in01), 1f); }      // closes in on the landing spot
                     var tc = _skins[1].tellTint; tc.a = 0.35f + 0.45f * pulse * (p.T / def.tellSeconds + 0.3f); p.TellSr.color = tc;
                     if (p.T >= def.launchDelay)
                     {
@@ -476,13 +529,19 @@ namespace RoadBuilderGame
             if (p.Stage == 0)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Abs(Mathf.Sin(p.T * 16f));
-                p.Tell.position = new Vector3(p.Target.x, p.Target.y + 0.25f, 0f); p.Tell.localScale = new Vector3(1.6f, 0.5f, 1f);
+                p.Tell.position = new Vector3(p.Target.x, p.Target.y + 0.25f, 0f); p.Tell.localScale = new Vector3(2.4f, 0.8f, 1f);
                 var tc = _skins[2].tellTint; tc.a = 0.4f + 0.5f * pulse; p.TellSr.color = tc;
+                float lob = (p.T - (def.tellSeconds - RollerLobSeconds)) / RollerLobSeconds;              // thrown in a high arc onto the marker, then it rolls
+                if (lob >= 0f)
+                {
+                    if (!p.Body.gameObject.activeSelf) { p.Start = Muzzle; p.Body.gameObject.SetActive(true); p.Body.localScale = Vector3.one * _skins[2].scale; Cue?.Invoke(def.fireSfxId); _rig.Fire(); }
+                    lob = Mathf.Clamp01(lob); p.Body.position = Vector2.Lerp(p.Start, p.Target + Vector2.up * def.hitRadius, lob) + Vector2.up * (12f * lob * (1f - lob)); p.Body.Rotate(0f, 0f, 500f * dt);
+                }
                 if (p.T >= def.tellSeconds)
                 {
                     p.Stage = 1; p.Life = def.activeSeconds; p.Pos = p.Target; p.TravelM = car.x - p.SpawnCarX;
-                    p.Tell.gameObject.SetActive(false); p.Body.gameObject.SetActive(true); p.Body.localScale = Vector3.one * _skins[2].scale;
-                    Cue?.Invoke(def.fireSfxId);
+                    p.Tell.gameObject.SetActive(false); Shake?.Invoke(0.18f); Cue?.Invoke(StageCues.BossThud);
+                    if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(p.Target, _skins[2].tint, 14);
                 }
                 return;
             }
@@ -500,6 +559,7 @@ namespace RoadBuilderGame
         {
             bool shielded = Hit(reason);
             if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(p.Kind == ProjectileKind.Bomb ? p.Target : p.Pos, new Color(1f, 0.4f, 0.2f), 14);
+            if (shielded) ReturnShot(p.Kind == ProjectileKind.Bomb ? p.Target : p.Pos, p.BodySr.sprite, p.BodySr.color); else _rig.Laugh();
             Deactivate(p);
             _model.Resolve(shielded ? BossOutcome.HitShielded : BossOutcome.Hit);
         }
@@ -511,6 +571,7 @@ namespace RoadBuilderGame
             float travel = p.TravelM;
             Deactivate(p);
             if (!real) return;
+            if (md <= def.nearMissRadius) React(md <= def.PerfectEdge);
             if (md <= def.PerfectEdge) { _model.Resolve(BossOutcome.Perfect); NearMissed?.Invoke(def.NearMissSource, true, travel); }
             else if (md <= def.nearMissRadius) { _model.Resolve(BossOutcome.Near); NearMissed?.Invoke(def.NearMissSource, false, travel); }
             else _model.Resolve(BossOutcome.Dodged);
@@ -523,7 +584,8 @@ namespace RoadBuilderGame
             if (_pool == null) return;
             for (int i = 0; i < _pool.Length; i++) if (_pool[i] != null && _pool[i].Body != null) Deactivate(_pool[i]);
             _world.ClearAll();
-            for (int i = 0; i < _traps.Length; i++) if (_traps[i] != null) { _traps[i].Active = false; _traps[i].Tr.gameObject.SetActive(false); }
+            for (int i = 0; i < _traps.Length; i++) if (_traps[i] != null) Deactivate(_traps[i]);
+            _retT = -1f; if (_ret != null) _ret.gameObject.SetActive(false); _holding = false;
             for (int i = 0; i < _rings.Length; i++) if (_rings[i] != null) { _rings[i].Active = false; _rings[i].T.gameObject.SetActive(false); }
         }
 
@@ -557,7 +619,8 @@ namespace RoadBuilderGame
             if (!_built) return;
             for (int i = 0; i < _pool.Length; i++) { UnityEngine.Object.Destroy(_pool[i].Body.gameObject); UnityEngine.Object.Destroy(_pool[i].Tell.gameObject); }
             for (int i = 0; i < _rings.Length; i++) UnityEngine.Object.Destroy(_rings[i].T.gameObject);
-            for (int i = 0; i < _traps.Length; i++) if (_traps[i] != null) UnityEngine.Object.Destroy(_traps[i].Tr.gameObject);
+            for (int i = 0; i < _traps.Length; i++) if (_traps[i] != null) { UnityEngine.Object.Destroy(_traps[i].Tr.gameObject); UnityEngine.Object.Destroy(_traps[i].Pod.gameObject); }
+            UnityEngine.Object.Destroy(_ret.gameObject);
             _world.Destroy();
             _rig.Destroy(); UnityEngine.Object.Destroy(_boss.gameObject); _built = false;
         }

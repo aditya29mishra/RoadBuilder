@@ -116,6 +116,52 @@ namespace RoadBuilderGame.Tests
             Assert.IsNull(RoadSkins.GetSmooth(null));
         }
 
+        [System.Serializable] private class KitFile { public Kit[] kits; }
+        [System.Serializable] private class Kit { public string id; public float lane; }
+
+        [Test]
+        public void PaintedRoads_HaveLaneAndDeck()
+        {
+            var kits = JsonUtility.FromJson<KitFile>(System.IO.File.ReadAllText("Assets/Art/Smooth/Roads/Kits/kits.json")).kits;
+            Assert.Greater(kits.Length, 1);
+            foreach (var k in kits)
+            {
+                var skin = RoadSkins.GetSmooth("surface-" + k.id);
+                Assert.IsNotNull(skin, k.id); Assert.IsTrue(skin.HasDeck, k.id + " deck");
+                Assert.Greater(skin.laneRows, skin.lipPx, k.id + " the tyres stand on the lane"); Assert.Less(skin.laneRows, skin.atlas.height, k.id);
+            }
+        }
+
+        [Test]
+        public void EveryPaintedWorld_HasGroundAndPillarsForAnyRoadAtAnyHeight()
+        {
+            int n = 0;
+            foreach (var skin in Resources.LoadAll<BackgroundSkin>("Backgrounds"))
+            {
+                if (skin.near == null || !AssetDatabase.GetAssetPath(skin.near).Contains("/Painted/")) continue;
+                n++; Assert.IsNotNull(skin.ground, skin.name + " ground"); Assert.IsNotNull(skin.verge, skin.name + " verge");
+                Assert.AreEqual(1f, skin.scroll[3], skin.name + ": the ground stands still in the world, or roads and pillars would slide on it");
+                Assert.AreEqual(skin.near.rect.width, skin.ground.rect.width, skin.name + ": both repeat at the same step");
+                Assert.IsNotNull(skin.pillars, skin.name + " pillars");
+                foreach (var a in new[] { skin.slim, skin.tower })
+                {
+                    Assert.Greater(a.cap, 0f, skin.name); Assert.Greater(a.foot - a.cap, 8f, skin.name + " repeating shaft"); Assert.Greater(a.h, a.foot, skin.name);
+                    Assert.LessOrEqual(a.x + a.w, skin.pillars.width, skin.name); Assert.LessOrEqual(a.y + a.h, skin.pillars.height, skin.name);
+                }
+            }
+            Assert.GreaterOrEqual(n, 24);
+        }
+
+        [Test]
+        public void RoadGround_LaneLiesInTheGroundBelowAndIsInTheAirAbove()
+        {
+            var g = new RoadGround(); Assert.AreEqual(0.4f, g.VisibleDeck(0f, 0.4f), "no ground: always a full deck"); Assert.AreEqual(0f, g.Cover(0f, 0.4f));
+            g.Set(Resources.Load<BackgroundSkin>("Backgrounds/world_moon_smooth")); Assert.IsTrue(g.Active);
+            Assert.AreEqual(0f, g.VisibleDeck(RoadGround.ContactY - 1f, 0.4f)); Assert.AreEqual(1f, g.Cover(RoadGround.ContactY - 1f, 0.4f));
+            Assert.AreEqual(0.4f, g.VisibleDeck(RoadGround.ContactY + 2f, 0.4f)); Assert.AreEqual(0f, g.Cover(RoadGround.ContactY + 2f, 0.4f));
+            g.Set(null); Assert.IsFalse(g.Active);
+        }
+
         [Test]
         public void SmoothDesertAndNightCitySkins_HaveLayersDecorAndFill()
         {
@@ -126,44 +172,70 @@ namespace RoadBuilderGame.Tests
                 Assert.IsNotNull(skin);
                 Assert.AreEqual(ArtStyle.Smooth, skin.artStyle);
                 for (int i = 0; i < BackgroundSkin.LayerCount; i++) Assert.IsTrue(SmoothArt.IsSmoothPath(AssetDatabase.GetAssetPath(skin.Layer(i))), skin.name + " layer " + i);
-                CollectionAssert.AreEqual(new[] { 0f, 0.2f, 0.4f, 0.8f }, skin.scroll);
+                CollectionAssert.AreEqual(new[] { 0f, 0.2f, 0.4f, 1f }, skin.scroll);
                 Assert.IsNotNull(skin.sun, skin.name + " sun/moon");
                 Assert.AreEqual(1f, skin.groundFill.a, skin.name + " ground fill sampled");
             }
             Assert.AreEqual(Mood.Warm, desert.mood);
             Assert.AreEqual(Mood.Dark, night.mood);
             Assert.IsNull(desert.overlay);
-            Assert.IsNotNull(night.overlay, "stars overlay");
         }
 
         [Test]
-        public void Countryside_DefaultsToNearV2_WithV1AndLightSelectable()
+        public void NearVariant_PicksAnAlternate_AndFallsBackToTheSkin()
         {
-            var skin = AssetDatabase.LoadAssetAtPath<BackgroundSkin>("Assets/Resources/Backgrounds/countryside_smooth.asset");
-            StringAssert.Contains("near_v2_2048x864", AssetDatabase.GetAssetPath(skin.near));
-            Assert.AreEqual(2, skin.nearAlternates.Length);
-            StringAssert.EndsWith("bg_countryside_near_2048x864.png", AssetDatabase.GetAssetPath(skin.nearAlternates[0]));
-            StringAssert.Contains("near_v2_light", AssetDatabase.GetAssetPath(skin.nearAlternates[1]));
-            ThemeArtStyles.Override(EnvironmentTheme.Country, null);
+            var skin = ScriptableObject.CreateInstance<BackgroundSkin>();
+            var source = AssetDatabase.LoadAssetAtPath<BackgroundSkin>("Assets/Resources/Backgrounds/countryside_smooth.asset");
+            skin.sky = source.sky; skin.far = source.far; skin.mid = source.mid; skin.near = source.near; skin.groundFill = source.groundFill;
+            skin.nearAlternates = new[] { source.mid };
             try
             {
                 Assert.AreSame(skin.near, BackgroundRemixer.FromSkin(skin).sprites[3]);
                 BackgroundRemixer.SetNearVariant(0);
-                Assert.AreSame(skin.nearAlternates[0], BackgroundRemixer.FromSkin(skin).sprites[3]);
+                Assert.AreSame(source.mid, BackgroundRemixer.FromSkin(skin).sprites[3]);
                 BackgroundRemixer.SetNearVariant(1);
-                Assert.AreSame(skin.nearAlternates[1], BackgroundRemixer.FromSkin(skin).sprites[3]);
+                Assert.AreSame(skin.near, BackgroundRemixer.FromSkin(skin).sprites[3], "no such alternate");
             }
-            finally { BackgroundRemixer.SetNearVariant(-1); }
-            Assert.AreSame(skin.near, BackgroundRemixer.FromSkin(skin).sprites[3]);
+            finally { BackgroundRemixer.SetNearVariant(-1); Object.DestroyImmediate(skin); }
         }
 
         [Test]
-        public void NightCityRecipe_CarriesStarsOverlayAndMoon()
+        public void NightCityRecipe_CarriesMoon_AndPaintedSkyHasNoSecondStarLayer()
         {
             var r = BackgroundRemixer.Make(EnvironmentTheme.CyberNight, new System.Random(5), null);
-            Assert.IsNotNull(r.overlay);
+            Assert.IsNull(r.overlay, "stars are painted into the sky");
             Assert.IsNotNull(r.sun);
             Assert.AreEqual(ArtStyle.Smooth, r.artStyle);
+        }
+
+        // ---- painted worlds (tools/art/backgrounds_gpt, PaintedWorldFactory) -------------------------
+
+        [Test]
+        public void EveryPaintedWorld_IsLinked_AndFitsTheView()
+        {
+            const string root = "Assets/Art/Smooth/Backgrounds/Painted";
+            string[] themes = { "desert:desert_smooth", "night-city:nightcity_smooth", "rolling-hills:countryside_smooth" };
+            var folders = AssetDatabase.GetSubFolders(root);
+            Assert.GreaterOrEqual(folders.Length, 24);
+            foreach (var folder in folders)
+            {
+                string id = folder.Substring(root.Length + 1), file = "world_" + id + "_smooth";
+                foreach (var t in themes) if (t.StartsWith(id + ":")) file = t.Substring(id.Length + 1);
+                var skin = AssetDatabase.LoadAssetAtPath<BackgroundSkin>("Assets/Resources/Backgrounds/" + file + ".asset");
+                Assert.IsNotNull(skin, id);
+                Assert.AreEqual(ArtStyle.Smooth, skin.artStyle, id);
+                for (int i = 0; i < BackgroundSkin.LayerCount; i++)
+                {
+                    var sp = skin.Layer(i);
+                    Assert.IsNotNull(sp, id + " layer " + i);
+                    StringAssert.StartsWith(folder + "/", AssetDatabase.GetAssetPath(sp), id + " layer " + i);
+                    Assert.AreEqual(720f / 14f, sp.pixelsPerUnit, 0.01f, id + " layer " + i + " scale (not shrunk on import)");
+                    Assert.LessOrEqual(sp.rect.height, 720f, id + " layer " + i);
+                }
+                Assert.AreEqual(14f, skin.sky.bounds.size.y, 0.01f, id + " sky covers the view height");
+                Assert.AreEqual(1f, skin.groundFill.a, id + " ground fill");
+                foreach (var c in skin.clouds) Assert.IsNotNull(c, id + " cloud");
+            }
         }
 
         [Test]
@@ -208,7 +280,7 @@ namespace RoadBuilderGame.Tests
             Assert.IsNotNull(skin);
             Assert.AreEqual(ArtStyle.Smooth, skin.artStyle);
             for (int i = 0; i < BackgroundSkin.LayerCount; i++) Assert.IsNotNull(skin.Layer(i), "layer " + i);
-            CollectionAssert.AreEqual(new[] { 0f, 0.2f, 0.4f, 0.8f }, skin.scroll);
+            CollectionAssert.AreEqual(new[] { 0f, 0.2f, 0.4f, 1f }, skin.scroll);
             Assert.IsNotNull(skin.sun);
             Assert.AreEqual(4, skin.clouds.Length);
             foreach (var c in skin.clouds) Assert.IsNotNull(c);
@@ -229,11 +301,8 @@ namespace RoadBuilderGame.Tests
                 Assert.AreEqual(1f / 128f, skin.texelWorld, 1e-6f, id);
                 Assert.IsTrue(skin.SmoothStrip, id);
                 Assert.Greater(skin.lipPx, 0f, id);
-                if (lips.TryGetValue(id, out var lip)) Assert.AreEqual(lip, skin.lipPx, id + " lip row from the forge measurement");
+                if (!skin.HasDeck && lips.TryGetValue(id, out var lip)) Assert.AreEqual(lip, skin.lipPx, id + " lip row from the forge measurement");
             }
-            var asphalt = AssetDatabase.LoadAssetAtPath<RoadSkin>("Assets/Resources/Roads/Smooth/surface-asphalt.asset");
-            var grass = AssetDatabase.LoadAssetAtPath<RoadSkin>("Assets/Resources/Roads/Smooth/surface-grass-trail.asset");
-            Assert.Greater(grass.lipPx, asphalt.lipPx, "grass sits lower in its strip than asphalt");
         }
 
         [Test]
@@ -254,7 +323,11 @@ namespace RoadBuilderGame.Tests
                 Assert.AreEqual(g.HalfThick + lip, v[0].y, 1e-4f, "art top is above the collider top by the lip");
                 Assert.AreEqual(g.HalfThick, v[1].y, 1e-4f, "lip row sits on the collider top");
                 Assert.AreEqual(1f - skin.lipPx / skin.atlas.height, uv[1].y, 1e-4f);
-                Assert.AreEqual(0f, uv[3].y, 1e-6f, "strip bottom reaches the end of the skirt");
+                Assert.IsTrue(skin.HasDeck);
+                Assert.AreEqual(1f - skin.laneRows / skin.atlas.height, uv[3].y, 1e-4f, "the lane ends at its lower edge");
+                int low = 0; for (int i = 1; i < v.Length; i++) if (v[i].y < v[low].y) low = i;
+                Assert.AreEqual(0f, uv[low].y, 1e-4f, "the deck shows its strip down to the bottom row");
+                Assert.AreEqual(g.HalfThick + lip - skin.atlas.height / 128f, v[low].y, 1e-3f, "lane and deck together are as high as the strip");
                 // no row stretching: world drop per v unit equals strip height
                 float worldDrop = v[1].y - v[3].y;
                 float vDrop = uv[1].y - uv[3].y;

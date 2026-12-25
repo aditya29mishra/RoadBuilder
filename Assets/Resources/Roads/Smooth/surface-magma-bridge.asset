@@ -19,13 +19,14 @@ MonoBehaviour:
   roadColor: {r: 0.22, g: 0.24, b: 0.28, a: 1}
   underColor: {r: 0.46, g: 0.36, b: 0.26, a: 0.95}
   fadeColor: {r: 0.28, g: 0.2, b: 0.12, a: 0}
-  atlas: {fileID: 2800000, guid: 71bfe2a4d66a844229193f18e105c671, type: 3}
+  atlas: {fileID: 2800000, guid: 9fd405f6ff8044bbda5649fd5320ff10, type: 3}
   curbRows: 2
   bodyRows: 4
   skirtRows: 20
   texelWorld: 0.0078125
   tint: {r: 1, g: 1, b: 1, a: 1}
-  lipPx: 4
+  lipPx: 21.7
   surfaceId: surface-magma-bridge
-  skirtColor: {r: 0.667648, g: 0.1862705, b: 0.05686194, a: 1}
+  skirtColor: {r: 0, g: 0, b: 0, a: 0}
+  laneRows: 45.8
   frames: []

@@ -10,6 +10,8 @@ namespace RoadBuilderGame.Editor
     /// item says smooth_status = ready AND whose files exist are linked; everything else (needs_work, sent back, not yet imported)
     /// keeps its old art. Touches only the smooth* fields: widthUnits, mass, torque, speed and the old wheels stay as built by CatalogBuilder.
     /// Wheel geometry: vehicles marked changed in wheels_v5.json, else wheels_v4.json use those anchors (canvas px, own radius per wheel, 3 wheels allowed); the rest use the old Catalog/wheels.json times the smooth scale S (checked by SmoothVehicleTests).
+    /// Vehicles listed in Vehicles4/wheels_v6.json use the redrawn set instead: own folder, own world width and wheel layout (none for sleds, tank and tracks).
+    /// Vehicles listed in Vehicles5/wheels_v7.json use the arcade set cut from the ChatGPT sheets, and get the shared animated driver when they have a seat.
     /// Safe to re-run.
     /// </summary>
     public static class SmoothVehicleLinker
@@ -30,8 +32,15 @@ namespace RoadBuilderGame.Editor
         /// <summary>wheels_v5.json (pickup and semi-truck redesign, same schema): wins over wheels_v4.json for vehicles it marks changed.</summary>
         public const string V5Json = Folder + "wheels_v5.json";
 
+        /// <summary>wheels_v6.json (redrawn set, written by tools/art/vehicles4): wins over everything for the vehicles it lists.</summary>
+        public const string V6Json = SmoothArt.Vehicles4Folder + "wheels_v6.json";
+
+        /// <summary>wheels_v7.json (arcade set, same schema plus the driver's seat): wins over wheels_v6.json for the vehicles it lists.</summary>
+        public const string V7Json = SmoothArt.Vehicles5Folder + "wheels_v7.json";
+        public const string DriverAsset = SmoothArt.Vehicles5Folder + "driver/DriverArt.asset";
+
         [System.Serializable] public class V4Wheel { public float cx, cy, r, size, worldX, worldY, worldR; }
-        [System.Serializable] public class V4Car { public int canvasW, canvasH, S; public float widthUnits; public bool changed; public List<V4Wheel> wheels; }
+        [System.Serializable] public class V4Car { public int canvasW, canvasH, S; public float widthUnits; public bool changed; public List<V4Wheel> wheels; public bool hasSeat; public DriverSeat seat; }
 
         /// <summary>Parses wheels_v4.json (id -> entry). JsonUtility cannot read a dictionary, so the top-level keys are split by hand.</summary>
         public static Dictionary<string, V4Car> ReadV4(string path = V4Json)
@@ -53,11 +62,15 @@ namespace RoadBuilderGame.Editor
             return map;
         }
 
-        /// <summary>Wheel layout per vehicle: wheels_v5.json (changed) over wheels_v4.json (changed). Old wheels.json x S applies to vehicles in neither.</summary>
+        /// <summary>Wheel layout per vehicle: wheels_v7.json over wheels_v6.json over wheels_v5.json (changed) over wheels_v4.json (changed). Old wheels.json x S applies to vehicles in none.</summary>
         public static Dictionary<string, V4Car> ReadLayout()
         {
             var map = ReadV4();
             foreach (var kv in ReadV4(V5Json))
+                if (kv.Value != null && kv.Value.changed) map[kv.Key] = kv.Value;
+            foreach (var kv in ReadV4(V6Json))
+                if (kv.Value != null && kv.Value.changed) map[kv.Key] = kv.Value;
+            foreach (var kv in ReadV4(V7Json))
                 if (kv.Value != null && kv.Value.changed) map[kv.Key] = kv.Value;
             return map;
         }
@@ -84,23 +97,28 @@ namespace RoadBuilderGame.Editor
             if (File.Exists(OldWheels))
                 foreach (var c in JsonUtility.FromJson<WheelFile>(File.ReadAllText(OldWheels)).vehicles) old[c.id] = c;
             var v4 = ReadLayout();
+            var v6 = ReadV4(V6Json); var v7 = ReadV4(V7Json);
+            var driverArt = AssetDatabase.LoadAssetAtPath<DriverArt>(DriverAsset);
             int linked = 0;
             foreach (var e in catalog.entries)
             {
                 if (e.kind != CatalogKind.Vehicle) continue;
                 e.centerMassOnWheels = CenterMassVehicles.Contains(e.id);
-                e.smoothPreview = null; e.smoothBody = null; e.smoothWheels = null; e.smoothScale = 1; e.smoothV4 = false;
+                e.smoothPreview = null; e.smoothBody = null; e.smoothWheels = null; e.smoothScale = 1; e.smoothV4 = false; e.smoothWidthUnits = 0f; e.driver = new DriverSeat();
                 string mf = ManifestDir + e.id + ".json";
                 if (!File.Exists(mf)) continue;
                 var m = JsonUtility.FromJson<Manifest>(File.ReadAllText(mf));
                 if (m.smooth_status != "ready" || m.smooth_scale < 1) continue;
-                string dir = string.IsNullOrEmpty(m.smooth_project_path) ? Folder : (m.smooth_project_path.EndsWith("/") ? m.smooth_project_path : m.smooth_project_path + "/");   // Vehicles3 for the snow vehicles
+                bool arcade = v7.TryGetValue(e.id, out var own) && own.changed;
+                bool redrawn = arcade || v6.TryGetValue(e.id, out own) && own.changed;
+                string dir = arcade ? SmoothArt.Vehicles5Folder : redrawn ? SmoothArt.Vehicles4Folder
+                    : string.IsNullOrEmpty(m.smooth_project_path) ? Folder : (m.smooth_project_path.EndsWith("/") ? m.smooth_project_path : m.smooth_project_path + "/");   // Vehicles3 for the snow vehicles
                 var prev = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "previews/" + e.id + ".png");
                 var body = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "bodies/" + e.id + ".png");
                 if (prev == null || body == null) continue;
                 var list = new List<WheelArt>();
                 bool ok = true;
-                bool useV4 = v4.TryGetValue(e.id, out var vc) && vc.changed && vc.wheels != null && vc.wheels.Count >= 2 && vc.S == m.smooth_scale;
+                bool useV4 = v4.TryGetValue(e.id, out var vc) && vc.changed && vc.wheels != null && (redrawn || vc.wheels.Count >= 2 && vc.S == m.smooth_scale);
                 if (useV4)
                 {
                     for (int i = 0; i < vc.wheels.Count && ok; i++)
@@ -122,7 +140,14 @@ namespace RoadBuilderGame.Editor
                     }
                 if (!ok) { Debug.LogWarning("[SmoothVehicleLinker] " + e.id + ": wheel sprites missing, keeps old art"); continue; }
                 e.smoothV4 = useV4;
-                e.smoothPreview = prev; e.smoothBody = body; e.smoothWheels = list.ToArray(); e.smoothScale = m.smooth_scale;
+                e.smoothPreview = prev; e.smoothBody = body; e.smoothWheels = list.ToArray(); e.smoothScale = redrawn ? 1 : m.smooth_scale;
+                e.smoothWidthUnits = redrawn ? own.widthUnits : 0f;
+                if (arcade && own.hasSeat)
+                {
+                    if (driverArt == null) Debug.LogWarning("[SmoothVehicleLinker] " + DriverAsset + " missing: " + e.id + " has an empty seat");
+                    e.driver = own.seat; e.driver.art = driverArt;
+                    e.driver.backdrop = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "backdrops/" + e.id + ".png");
+                }
                 linked++;
             }
             return linked;

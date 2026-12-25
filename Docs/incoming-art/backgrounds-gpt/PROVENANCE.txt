@@ -1,0 +1,427 @@
+File: 00_style_master.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+References: none
+Prompt:
+Create one image that sets the art style for all backgrounds of a mobile side-scrolling hill-racing game. Landscape, 1536 x 1024, fully opaque.
+
+SCENE: summer countryside. A bright, warm summer morning in rolling farm country, seen from the side as one complete background with clear depth.
+From back to front:
+1. Sky, top 40%: clear saturated blue, paler and warmer near the horizon, a few soft sunlit cumulus clouds. A small bright sun, upper right.
+2. Far land: layered blue-green hills and one low mountain range in morning haze. Pale and soft.
+3. Middle ground: rolling meadows in several greens with hedgerows, clumps of round leafy trees and small golden wheat fields. Medium contrast.
+4. Near ground, bottom 25%: a grassy bank with wildflowers, low bushes and a few mossy boulders. Two or three full leafy oaks stand in it, towards the left and right, with a wide open view in the middle.
+The four depths are clearly separate, because later each one becomes its own moving layer.
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+File: 00_style_master_v2.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+Reference image 1: Docs/incoming-art/backgrounds-gpt/00_style_master.png
+Prompt:
+Create a new version of image 1 for a mobile game where the player draws a road through the AIR, high above the land. Landscape, 1536 x 1024, fully opaque.
+
+REFERENCE: image 1 = the first version. Keep its painting style, colours, light, sky, clouds, sun and hazy blue mountains.
+
+THE CHANGE: there must be NO ground surface near the viewer, nothing that looks as if a car could stand or drive on it.
+- Remove the whole foreground: the grass bank, flowers, boulders, bushes and the big trees.
+- We look out level from high in the air, over a wide, deep valley. All land is far away and far below.
+- From back to front: sky (top 40%); pale mountains; layered hazy hills; then small, distant meadows, wheat fields and tiny round woods on the valley sides, far below us.
+- In the bottom 25% the land drops away into a deep valley filled with soft, sunlit morning mist, pale blue-green, with only a few faint treetops showing through. The bottom edge is plain soft mist, almost one even colour.
+- Everything looks small and distant, so it feels high and open, and falling feels dangerous.
+- No cliff edge, ledge, floor, plateau or flat top in the foreground.
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+File: summer_clouds.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+Reference image 1: Docs/incoming-art/backgrounds-gpt/00_style_master.png
+Prompt:
+Create one game-asset image: a single parallax layer cut out of an approved scene. Landscape, 1536 x 1024, transparent background.
+
+REFERENCE: image 1 = the approved full scene. Copy its painting style, colours, light and level of detail exactly, so this layer can stand in for that part of the scene.
+
+LAYER: CLOUDS ONLY: exactly 4 separate clouds from image 1, with clear empty space between them, in a 2 x 2 arrangement: one large, two medium, one long and thin. Each is complete, not cut by an edge.
+- Same soft sunlit cumulus look as image 1, warm white with pale lilac-blue shadows, soft edges.
+- No sky, no sun, no land.
+- Real transparent background (alpha channel, PNG) everywhere above and between the objects. Not white, not a drawn checkerboard, no sky painted in, no halo or glow round the edges.
+
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+File: summer_far.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+Reference image 1: Docs/incoming-art/backgrounds-gpt/00_style_master.png
+Prompt:
+Create one game-asset image: a single parallax layer cut out of an approved scene. As wide as possible: 3:1 landscape if you can, otherwise 1536 x 1024, transparent background.
+
+REFERENCE: image 1 = the approved full scene. Copy its painting style, colours, light and level of detail exactly, so this layer can stand in for that part of the scene.
+
+LAYER: FAR LAND ONLY: the hazy blue mountains and the layered blue hills of image 1, and nothing nearer.
+- One continuous band across the full width. The skyline lies between 25% and 45% of the image height from the top, with no single tall peak. Below it the band is solid down to the bottom edge, fading into pale blue-green haze.
+- No sky, clouds, sun, meadows, wheat fields or near trees.
+- Real transparent background (alpha channel, PNG) everywhere above and between the objects. Not white, not a drawn checkerboard, no sky painted in, no halo or glow round the edges.
+- It repeats left to right for ever: the left and right edges must join with no visible step. Ground height, colour and light are the same at both edges, no object is cut by an edge, and there is no single eye-catching landmark. Light is even across the whole width.
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+File: summer_mid.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+Reference image 1: Docs/incoming-art/backgrounds-gpt/00_style_master.png
+Prompt:
+Create one game-asset image: a single parallax layer cut out of an approved scene. As wide as possible: 3:1 landscape if you can, otherwise 1536 x 1024, transparent background.
+
+REFERENCE: image 1 = the approved full scene. Copy its painting style, colours, light and level of detail exactly, so this layer can stand in for that part of the scene.
+
+LAYER: MIDDLE GROUND ONLY: the rolling green meadows, golden wheat fields, hedgerows and clumps of round trees of image 1.
+- One continuous band across the full width. Its skyline (hilltops and tree clumps) lies between 25% and 45% of the image height from the top. Below it the band is solid meadow down to the bottom edge, with no holes.
+- Slightly hazy, softer and cooler than the front ground.
+- No sky, clouds, mountains, big front trees, boulders or flowers.
+- Real transparent background (alpha channel, PNG) everywhere above and between the objects. Not white, not a drawn checkerboard, no sky painted in, no halo or glow round the edges.
+- It repeats left to right for ever: the left and right edges must join with no visible step. Ground height, colour and light are the same at both edges, no object is cut by an edge, and there is no single eye-catching landmark. Light is even across the whole width.
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+File: summer_near.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-25
+Reference image 1: Docs/incoming-art/backgrounds-gpt/00_style_master.png
+Prompt:
+Create one game-asset image: a single parallax layer cut out of an approved scene. As wide as possible: 3:1 landscape if you can, otherwise 1536 x 1024, transparent background.
+
+REFERENCE: image 1 = the approved full scene. Copy its painting style, colours, light and level of detail exactly, so this layer can stand in for that part of the scene.
+
+LAYER: FRONT GROUND ONLY: the grass bank of image 1 with its mossy boulders, bushes, wildflowers and big oak trees.
+- The grass bank fills the bottom 30% across the full width and is fully solid, with a gently rolling grassy top edge.
+- Three oaks of different sizes stand on it, unevenly spaced, with wide empty gaps between them. Every tree is complete: not cut at the top, the left or the right. The tallest reaches 8% from the top.
+- Paint the leaves a little deeper and calmer green than in image 1, because a bright lime-green car drives in front of them.
+- The lowest 6% of the image is plain, even, dark grass green with no flowers or stones.
+- Between and behind the trees, and in the gaps between the leaves: fully transparent. No meadows, hills or sky.
+- Real transparent background (alpha channel, PNG) everywhere above and between the objects. Not white, not a drawn checkerboard, no sky painted in, no halo or glow round the edges.
+- It repeats left to right for ever: the left and right edges must join with no visible step. Ground height, colour and light are the same at both edges, no object is cut by an edge, and there is no single eye-catching landmark. Light is even across the whole width.
+
+STYLE (same for every world in this game)
+- Premium arcade racing-game background: painterly, semi-realistic digital painting. Believable plants, rock, water and clouds, with natural shapes and real materials, pushed a little brighter and richer than life.
+- NO OUTLINES anywhere. No ink lines, no cel shading, no flat vector shapes. Forms are made only by light, colour and soft brush edges.
+- Rich light from the upper left: warm lit sides, cool soft shadows, gentle glow in the haze.
+- Strong depth from air: the farther away, the paler, cooler, softer and lower in contrast.
+- Calm and readable: large clear masses first, small detail second. Most detail is low in the picture. The zone from 40% to 65% of the height (measured from the top) stays quiet and soft, because small bright cartoon cars with dark outlines drive in front of it.
+- Not a photo, not a 3D render, not pixel art, not clip-art.
+
+HARD RULES
+- Side-on view for a side-scrolling game, camera level, horizon perfectly horizontal. No road, track, path or bridge, nothing leading into the distance.
+- No vehicles, no people, no animals, no user interface.
+- No text, letters, numbers, signs, logos, frames or watermark.
+- An original scene. Do not copy a real place, a photo or a background from another game.
+
+sky_discs.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / Sky discs
+
+desert_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Desert / Scene
+
+desert_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: desert_scene.png | prompt: PROMPTS.md / Group 1 / World: Desert / Layer clouds
+
+desert_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: desert_scene.png | prompt: PROMPTS.md / Group 1 / World: Desert / Layer far
+
+desert_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: desert_scene.png | prompt: PROMPTS.md / Group 1 / World: Desert / Layer mid
+
+desert_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: desert_scene.png | prompt: PROMPTS.md / Group 1 / World: Desert / Layer near
+
+winter_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Winter / Scene
+
+winter_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: winter_scene.png | prompt: PROMPTS.md / Group 1 / World: Winter / Layer clouds
+
+winter_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: winter_scene.png | prompt: PROMPTS.md / Group 1 / World: Winter / Layer far
+
+winter_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: winter_scene.png | prompt: PROMPTS.md / Group 1 / World: Winter / Layer mid
+
+winter_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: winter_scene.png | prompt: PROMPTS.md / Group 1 / World: Winter / Layer near
+
+night-city_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Night City / Scene
+
+night-city_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: night-city_scene.png | prompt: PROMPTS.md / Group 1 / World: Night City / Layer sky
+
+night-city_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: night-city_scene.png | prompt: PROMPTS.md / Group 1 / World: Night City / Layer far
+
+night-city_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: night-city_scene.png | prompt: PROMPTS.md / Group 1 / World: Night City / Layer mid
+
+night-city_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: night-city_scene.png | prompt: PROMPTS.md / Group 1 / World: Night City / Layer near
+
+autumn-leaves_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Autumn Leaves / Scene
+
+autumn-leaves_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: autumn-leaves_scene.png | prompt: PROMPTS.md / Group 1 / World: Autumn Leaves / Layer clouds
+
+autumn-leaves_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: autumn-leaves_scene.png | prompt: PROMPTS.md / Group 1 / World: Autumn Leaves / Layer far
+
+autumn-leaves_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: autumn-leaves_scene.png | prompt: PROMPTS.md / Group 1 / World: Autumn Leaves / Layer mid
+
+autumn-leaves_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: autumn-leaves_scene.png | prompt: PROMPTS.md / Group 1 / World: Autumn Leaves / Layer near
+
+jungle_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Jungle / Scene
+
+jungle_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: jungle_scene.png | prompt: PROMPTS.md / Group 1 / World: Jungle / Layer clouds
+
+jungle_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: jungle_scene.png | prompt: PROMPTS.md / Group 1 / World: Jungle / Layer far
+
+jungle_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: jungle_scene.png | prompt: PROMPTS.md / Group 1 / World: Jungle / Layer mid
+
+jungle_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: jungle_scene.png | prompt: PROMPTS.md / Group 1 / World: Jungle / Layer near
+
+volcano_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Scene
+
+volcano_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: volcano_scene.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Layer clouds
+
+volcano_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: volcano_scene.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Layer far
+
+volcano_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: volcano_scene.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Layer mid
+
+volcano_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: volcano_scene.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Layer near
+
+volcano_mid_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: volcano_scene.png | prompt: PROMPTS.md / Group 1 / World: Volcano / Layer mid
+
+canyon_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Scene
+
+canyon_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer clouds
+
+canyon_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer far
+
+canyon_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer mid
+
+canyon_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer near
+
+coast_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Coast / Scene
+
+coast_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: coast_scene.png | prompt: PROMPTS.md / Group 2 / World: Coast / Layer clouds
+
+coast_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: coast_scene.png | prompt: PROMPTS.md / Group 2 / World: Coast / Layer far
+
+coast_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: coast_scene.png | prompt: PROMPTS.md / Group 2 / World: Coast / Layer mid
+
+coast_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: coast_scene.png | prompt: PROMPTS.md / Group 2 / World: Coast / Layer near
+
+farm_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Farm / Scene
+
+farm_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: farm_scene.png | prompt: PROMPTS.md / Group 2 / World: Farm / Layer clouds
+
+farm_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: farm_scene.png | prompt: PROMPTS.md / Group 2 / World: Farm / Layer far
+
+farm_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: farm_scene.png | prompt: PROMPTS.md / Group 2 / World: Farm / Layer mid
+
+farm_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: farm_scene.png | prompt: PROMPTS.md / Group 2 / World: Farm / Layer near
+
+rolling-hills_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Rolling Hills / Scene
+
+rolling-hills_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: rolling-hills_scene.png | prompt: PROMPTS.md / Group 2 / World: Rolling Hills / Layer clouds
+
+rolling-hills_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: rolling-hills_scene.png | prompt: PROMPTS.md / Group 2 / World: Rolling Hills / Layer far
+
+rolling-hills_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: rolling-hills_scene.png | prompt: PROMPTS.md / Group 2 / World: Rolling Hills / Layer mid
+
+rolling-hills_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: rolling-hills_scene.png | prompt: PROMPTS.md / Group 2 / World: Rolling Hills / Layer near
+
+spring-blossom_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Spring Blossom / Scene
+
+spring-blossom_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: spring-blossom_scene.png | prompt: PROMPTS.md / Group 2 / World: Spring Blossom / Layer clouds
+
+spring-blossom_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: spring-blossom_scene.png | prompt: PROMPTS.md / Group 2 / World: Spring Blossom / Layer far
+
+spring-blossom_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: spring-blossom_scene.png | prompt: PROMPTS.md / Group 2 / World: Spring Blossom / Layer mid
+
+spring-blossom_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: spring-blossom_scene.png | prompt: PROMPTS.md / Group 2 / World: Spring Blossom / Layer near
+
+arctic_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 2 / World: Arctic / Scene
+
+arctic_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: arctic_scene.png | prompt: PROMPTS.md / Group 2 / World: Arctic / Layer sky
+
+arctic_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: arctic_scene.png | prompt: PROMPTS.md / Group 2 / World: Arctic / Layer far
+
+arctic_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: arctic_scene.png | prompt: PROMPTS.md / Group 2 / World: Arctic / Layer mid
+
+arctic_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: arctic_scene.png | prompt: PROMPTS.md / Group 2 / World: Arctic / Layer near
+
+christmas_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Christmas / Scene
+
+christmas_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: christmas_scene.png | prompt: PROMPTS.md / Group 3 / World: Christmas / Layer sky
+
+christmas_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: christmas_scene.png | prompt: PROMPTS.md / Group 3 / World: Christmas / Layer far
+
+christmas_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: christmas_scene.png | prompt: PROMPTS.md / Group 3 / World: Christmas / Layer mid
+
+christmas_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: christmas_scene.png | prompt: PROMPTS.md / Group 3 / World: Christmas / Layer near
+
+haunted-halloween_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Haunted Halloween / Scene
+
+haunted-halloween_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: haunted-halloween_scene.png | prompt: PROMPTS.md / Group 3 / World: Haunted Halloween / Layer clouds
+
+haunted-halloween_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: haunted-halloween_scene.png | prompt: PROMPTS.md / Group 3 / World: Haunted Halloween / Layer far
+
+haunted-halloween_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: haunted-halloween_scene.png | prompt: PROMPTS.md / Group 3 / World: Haunted Halloween / Layer mid
+
+haunted-halloween_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: haunted-halloween_scene.png | prompt: PROMPTS.md / Group 3 / World: Haunted Halloween / Layer near
+
+wild-west_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Wild West / Scene
+
+wild-west_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: wild-west_scene.png | prompt: PROMPTS.md / Group 3 / World: Wild West / Layer clouds
+
+wild-west_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: wild-west_scene.png | prompt: PROMPTS.md / Group 3 / World: Wild West / Layer far
+
+wild-west_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: wild-west_scene.png | prompt: PROMPTS.md / Group 3 / World: Wild West / Layer mid
+
+wild-west_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: wild-west_scene.png | prompt: PROMPTS.md / Group 3 / World: Wild West / Layer near
+
+mars_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Mars / Scene
+
+mars_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: mars_scene.png | prompt: PROMPTS.md / Group 3 / World: Mars / Layer clouds
+
+mars_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: mars_scene.png | prompt: PROMPTS.md / Group 3 / World: Mars / Layer far
+
+mars_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: mars_scene.png | prompt: PROMPTS.md / Group 3 / World: Mars / Layer mid
+
+mars_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: mars_scene.png | prompt: PROMPTS.md / Group 3 / World: Mars / Layer near
+
+moon_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Moon / Scene
+
+moon_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: moon_scene.png | prompt: PROMPTS.md / Group 3 / World: Moon / Layer sky
+
+moon_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: moon_scene.png | prompt: PROMPTS.md / Group 3 / World: Moon / Layer far
+
+moon_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: moon_scene.png | prompt: PROMPTS.md / Group 3 / World: Moon / Layer mid
+
+moon_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: moon_scene.png | prompt: PROMPTS.md / Group 3 / World: Moon / Layer near
+
+industrial_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 3 / World: Industrial / Scene
+
+industrial_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: industrial_scene.png | prompt: PROMPTS.md / Group 3 / World: Industrial / Layer clouds
+
+industrial_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: industrial_scene.png | prompt: PROMPTS.md / Group 3 / World: Industrial / Layer far
+
+industrial_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: industrial_scene.png | prompt: PROMPTS.md / Group 3 / World: Industrial / Layer mid
+
+industrial_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: industrial_scene.png | prompt: PROMPTS.md / Group 3 / World: Industrial / Layer near
+
+canyon_mid_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png, canyon_mid.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer mid + repair override: low plain matching edges
+
+canyon_near_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: canyon_scene.png, canyon_near.png | prompt: PROMPTS.md / Group 2 / World: Canyon / Layer near + repair override: low plain matching edges
+
+synthwave_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 4 / World: Synthwave / Scene
+
+synthwave_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: synthwave_scene.png | prompt: PROMPTS.md / Group 4 / World: Synthwave / Layer sky
+
+synthwave_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: synthwave_scene.png | prompt: PROMPTS.md / Group 4 / World: Synthwave / Layer far
+
+synthwave_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: synthwave_scene.png | prompt: PROMPTS.md / Group 4 / World: Synthwave / Layer mid
+
+synthwave_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: synthwave_scene.png | prompt: PROMPTS.md / Group 4 / World: Synthwave / Layer near
+
+candy-land_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 4 / World: Candy Land / Scene
+
+candy-land_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: candy-land_scene.png | prompt: PROMPTS.md / Group 4 / World: Candy Land / Layer clouds
+
+candy-land_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: candy-land_scene.png | prompt: PROMPTS.md / Group 4 / World: Candy Land / Layer far
+
+candy-land_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: candy-land_scene.png | prompt: PROMPTS.md / Group 4 / World: Candy Land / Layer mid
+
+candy-land_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: candy-land_scene.png | prompt: PROMPTS.md / Group 4 / World: Candy Land / Layer near
+
+cave_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 4 / World: Cave / Scene
+
+cave_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cave_scene.png | prompt: PROMPTS.md / Group 4 / World: Cave / Layer sky
+
+cave_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cave_scene.png | prompt: PROMPTS.md / Group 4 / World: Cave / Layer far
+
+cave_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cave_scene.png | prompt: PROMPTS.md / Group 4 / World: Cave / Layer mid
+
+cave_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cave_scene.png | prompt: PROMPTS.md / Group 4 / World: Cave / Layer near
+
+cloud-kingdom_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 4 / World: Cloud Kingdom / Scene
+
+cloud-kingdom_clouds.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cloud-kingdom_scene.png | prompt: PROMPTS.md / Group 4 / World: Cloud Kingdom / Layer clouds
+
+cloud-kingdom_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cloud-kingdom_scene.png | prompt: PROMPTS.md / Group 4 / World: Cloud Kingdom / Layer far
+
+cloud-kingdom_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cloud-kingdom_scene.png | prompt: PROMPTS.md / Group 4 / World: Cloud Kingdom / Layer mid
+
+cloud-kingdom_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: cloud-kingdom_scene.png | prompt: PROMPTS.md / Group 4 / World: Cloud Kingdom / Layer near
+
+underwater_scene.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: 00_style_master.png | prompt: PROMPTS.md / Group 4 / World: Underwater / Scene
+
+underwater_sky.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: underwater_scene.png | prompt: PROMPTS.md / Group 4 / World: Underwater / Layer sky
+
+underwater_far.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: underwater_scene.png | prompt: PROMPTS.md / Group 4 / World: Underwater / Layer far
+
+underwater_mid.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: underwater_scene.png | prompt: PROMPTS.md / Group 4 / World: Underwater / Layer mid
+
+underwater_near.png | ChatGPT built-in image generation (image_gen) | 2026-12-25 | reference: underwater_scene.png | prompt: PROMPTS.md / Group 4 / World: Underwater / Layer near
+
+cave_mid_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-26 | references: cave_scene.png, cave_mid.png | prompt: seamless repaint; outer 15% plain matching ground; Rock ledges and turquoise/violet crystals are entirely in the central 70%, at BOTH edges only low plain rock at the water line, no tall ledge, no crystal. The waterline must be straight and at the same height on both edges; match muted blue rock and blue water exactly.
+
+cave_near_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-26 | references: cave_scene.png, cave_near.png | prompt: seamless repaint; outer 15% plain matching ground; Stalagmites, crystals and mushrooms away from the edges, completely inside the central 70%. At both edges only low dark rock floor, no mound, rock boulder, moss patch or object. Match identical floor silhouette and darkness.
+
+candy-land_mid_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-26 | references: candy-land_scene.png, candy-land_mid.png | prompt: seamless repaint; outer 15% plain matching ground; Cake hills and gumdrops entirely away from the edges, inside the central 70%. At both edges only one low plain pale frosting hill, identical pale frosting color and height. Retry: wider 20% plain frosting margins with hills confined to center.
+
+candy-land_near_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-26 | references: candy-land_scene.png, candy-land_near.png | prompt: seamless repaint; outer 15% plain matching ground; Lollipops, wafers and gumdrops completely inside the central 70%. At both edges flat plain white-pink icing at the same height, same drip shape and same color. Under icing golden sponge cake continues ALL THE WAY TO THE BOTTOM of the image, no pink strip below it. No separate colored base strip.
+
+industrial_mid_v2.png | ChatGPT built-in image generation (image_gen) | 2026-12-26 | references: industrial_scene.png, industrial_mid.png | prompt: seamless repaint; outer 15% plain matching ground; All factory buildings, tanks, pipes, and cranes entirely inside the central 70%. At both edges only a low plain hazy concrete wall of precisely the same height, color and brightness. No building facade, pipes, equipment or lamps can extend into the outer 15% on either side.

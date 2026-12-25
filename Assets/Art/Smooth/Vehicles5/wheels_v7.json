@@ -1,0 +1,1586 @@
+{
+  "vehicle-bicycle" : {
+    "canvasH" : 492,
+    "canvasW" : 510,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 189.43,
+        "y" : 400.6
+      },
+      "foot" : {
+        "x" : 268.91,
+        "y" : 396.18
+      },
+      "grip" : {
+        "x" : 297.17,
+        "y" : 192.62
+      },
+      "hip" : {
+        "x" : 180.6,
+        "y" : 223.97
+      },
+      "showLeg" : true,
+      "torsoLength" : 108
+    },
+    "wheels" : [
+      {
+        "cx" : 85.22,
+        "cy" : 408.1,
+        "r" : 83.9,
+        "size" : 174,
+        "worldR" : 0.2797,
+        "worldX" : -0.5659,
+        "worldY" : -0.5403
+      },
+      {
+        "cx" : 424.78,
+        "cy" : 406.34,
+        "r" : 83.9,
+        "size" : 174,
+        "worldR" : 0.2797,
+        "worldX" : 0.5659,
+        "worldY" : -0.5345
+      }
+    ],
+    "widthUnits" : 1.7
+  },
+  "vehicle-bus" : {
+    "canvasH" : 441,
+    "canvasW" : 900,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 723.94,
+        "y" : 176.6
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 758.51,
+        "y" : 203.01
+      },
+      "hip" : {
+        "x" : 703.77,
+        "y" : 290.4
+      },
+      "showLeg" : false,
+      "torsoLength" : 79.12
+    },
+    "wheels" : [
+      {
+        "cx" : 149.59,
+        "cy" : 368.36,
+        "r" : 72.64,
+        "size" : 152,
+        "worldR" : 0.2421,
+        "worldX" : -1.0014,
+        "worldY" : -0.4929
+      },
+      {
+        "cx" : 709.17,
+        "cy" : 368.36,
+        "r" : 72.64,
+        "size" : 152,
+        "worldR" : 0.2421,
+        "worldX" : 0.8639,
+        "worldY" : -0.4929
+      }
+    ],
+    "widthUnits" : 3
+  },
+  "vehicle-camper" : {
+    "canvasH" : 520,
+    "canvasW" : 840,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 631.02,
+        "y" : 231.46
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 673.07,
+        "y" : 258.46
+      },
+      "hip" : {
+        "x" : 609.74,
+        "y" : 347.81
+      },
+      "showLeg" : false,
+      "torsoLength" : 80.89
+    },
+    "wheels" : [
+      {
+        "cx" : 173.46,
+        "cy" : 436.68,
+        "r" : 83.32,
+        "size" : 174,
+        "worldR" : 0.2777,
+        "worldX" : -0.8218,
+        "worldY" : -0.5889
+      },
+      {
+        "cx" : 659.02,
+        "cy" : 436.68,
+        "r" : 83.32,
+        "size" : 174,
+        "worldR" : 0.2777,
+        "worldX" : 0.7967,
+        "worldY" : -0.5889
+      }
+    ],
+    "widthUnits" : 2.8
+  },
+  "vehicle-car" : {
+    "canvasH" : 376,
+    "canvasW" : 765,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 393.69999999999999,
+        "y" : 96.760000000000005
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 440.33999999999997,
+        "y" : 123.68000000000001
+      },
+      "hip" : {
+        "x" : 360.93000000000001,
+        "y" : 213.80000000000001
+      },
+      "showLeg" : false,
+      "torsoLength" : 81.689999999999998
+    },
+    "wheels" : [
+      {
+        "cx" : 156.19999999999999,
+        "cy" : 289.47000000000003,
+        "r" : 79,
+        "size" : 164,
+        "worldR" : 0.26329999999999998,
+        "worldX" : -0.75429999999999997,
+        "worldY" : -0.3382
+      },
+      {
+        "cx" : 604.53999999999996,
+        "cy" : 289.47000000000003,
+        "r" : 79,
+        "size" : 164,
+        "worldR" : 0.26329999999999998,
+        "worldX" : 0.74009999999999998,
+        "worldY" : -0.3382
+      }
+    ],
+    "widthUnits" : 2.5499999999999998
+  },
+  "vehicle-dune-buggy" : {
+    "canvasH" : 387,
+    "canvasW" : 660,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 388.72,
+        "y" : 178.28
+      },
+      "hip" : {
+        "x" : 322.05,
+        "y" : 238.79
+      },
+      "showLeg" : false,
+      "torsoLength" : 78
+    },
+    "wheels" : [
+      {
+        "cx" : 115.9,
+        "cy" : 298.79,
+        "r" : 88.21,
+        "size" : 184,
+        "worldR" : 0.294,
+        "worldX" : -0.7137,
+        "worldY" : -0.351
+      },
+      {
+        "cx" : 538.46,
+        "cy" : 298.79,
+        "r" : 76.92,
+        "size" : 160,
+        "worldR" : 0.2564,
+        "worldX" : 0.6949,
+        "worldY" : -0.351
+      }
+    ],
+    "widthUnits" : 2.2
+  },
+  "vehicle-fire-truck" : {
+    "canvasH" : 524,
+    "canvasW" : 900,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 664.9,
+        "y" : 226.58
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 705.96,
+        "y" : 254.35
+      },
+      "hip" : {
+        "x" : 640.94,
+        "y" : 346.23
+      },
+      "showLeg" : false,
+      "torsoLength" : 83.18
+    },
+    "wheels" : [
+      {
+        "cx" : 177.84,
+        "cy" : 435.08,
+        "r" : 88.92,
+        "size" : 184,
+        "worldR" : 0.2964,
+        "worldX" : -0.9072,
+        "worldY" : -0.5769
+      },
+      {
+        "cx" : 686.45,
+        "cy" : 435.08,
+        "r" : 88.92,
+        "size" : 184,
+        "worldR" : 0.2964,
+        "worldX" : 0.7882,
+        "worldY" : -0.5769
+      }
+    ],
+    "widthUnits" : 3
+  },
+  "vehicle-golf-cart" : {
+    "canvasH" : 451,
+    "canvasW" : 600,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 369.89,
+        "y" : 329.98
+      },
+      "grip" : {
+        "x" : 357.95,
+        "y" : 188.5
+      },
+      "hip" : {
+        "x" : 262.5,
+        "y" : 244.75
+      },
+      "showLeg" : true,
+      "torsoLength" : 82
+    },
+    "wheels" : [
+      {
+        "cx" : 118.18,
+        "cy" : 377.14,
+        "r" : 73.86,
+        "size" : 154,
+        "worldR" : 0.2462,
+        "worldX" : -0.6061,
+        "worldY" : -0.5055
+      },
+      {
+        "cx" : 494.32,
+        "cy" : 377.14,
+        "r" : 73.86,
+        "size" : 154,
+        "worldR" : 0.2462,
+        "worldX" : 0.6477,
+        "worldY" : -0.5055
+      }
+    ],
+    "widthUnits" : 2
+  },
+  "vehicle-handcar" : {
+    "canvasH" : 516,
+    "canvasW" : 615,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 88.46,
+        "y" : 322.23
+      },
+      "foot" : {
+        "x" : 130.58,
+        "y" : 322.23
+      },
+      "grip" : {
+        "x" : 157.66,
+        "y" : 132.68
+      },
+      "hip" : {
+        "x" : 79.43,
+        "y" : 219.93
+      },
+      "showLeg" : true,
+      "torsoLength" : 84
+    },
+    "wheels" : [
+      {
+        "cx" : 148.03,
+        "cy" : 446.8,
+        "r" : 69.2,
+        "size" : 146,
+        "worldR" : 0.2307,
+        "worldX" : -0.5316,
+        "worldY" : -0.6293
+      },
+      {
+        "cx" : 469.37,
+        "cy" : 446.8,
+        "r" : 69.2,
+        "size" : 146,
+        "worldR" : 0.2307,
+        "worldX" : 0.5396,
+        "worldY" : -0.6293
+      }
+    ],
+    "widthUnits" : 2.05
+  },
+  "vehicle-hovercraft" : {
+    "canvasH" : 383,
+    "canvasW" : 720,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 441.56,
+        "y" : 134.38
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 499.04,
+        "y" : 166.32
+      },
+      "hip" : {
+        "x" : 408.03,
+        "y" : 263.52
+      },
+      "showLeg" : false,
+      "torsoLength" : 88
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.4
+  },
+  "vehicle-jet-ski" : {
+    "canvasH" : 420,
+    "canvasW" : 720,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 312.23,
+        "y" : 338.25
+      },
+      "grip" : {
+        "x" : 364.43,
+        "y" : 157.51
+      },
+      "hip" : {
+        "x" : 274.31,
+        "y" : 256.99
+      },
+      "showLeg" : true,
+      "torsoLength" : 90
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.4
+  },
+  "vehicle-monster-truck" : {
+    "canvasH" : 637,
+    "canvasW" : 858,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 530.04,
+        "y" : 155.44
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 573.65,
+        "y" : 181.95
+      },
+      "hip" : {
+        "x" : 504.6,
+        "y" : 269.65
+      },
+      "showLeg" : false,
+      "torsoLength" : 79.4
+    },
+    "wheels" : [
+      {
+        "cx" : 177.63,
+        "cy" : 469.96,
+        "r" : 167.04,
+        "size" : 342,
+        "worldR" : 0.5568,
+        "worldX" : -0.8379,
+        "worldY" : -0.5049
+      },
+      {
+        "cx" : 688.52,
+        "cy" : 469.96,
+        "r" : 167.04,
+        "size" : 342,
+        "worldR" : 0.5568,
+        "worldX" : 0.8651,
+        "worldY" : -0.5049
+      }
+    ],
+    "widthUnits" : 2.86
+  },
+  "vehicle-moon-rover" : {
+    "canvasH" : 578,
+    "canvasW" : 705,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 506.43,
+        "y" : 409.41
+      },
+      "grip" : {
+        "x" : 435.13,
+        "y" : 330.12
+      },
+      "hip" : {
+        "x" : 330.51,
+        "y" : 356.1
+      },
+      "showLeg" : true,
+      "torsoLength" : 84
+    },
+    "wheels" : [
+      {
+        "cx" : 156.59,
+        "cy" : 478.05,
+        "r" : 99.95,
+        "size" : 206,
+        "worldR" : 0.3332,
+        "worldX" : -0.653,
+        "worldY" : -0.6302
+      },
+      {
+        "cx" : 589.05,
+        "cy" : 478.05,
+        "r" : 99.95,
+        "size" : 206,
+        "worldR" : 0.3332,
+        "worldX" : 0.7885,
+        "worldY" : -0.6302
+      }
+    ],
+    "widthUnits" : 2.35
+  },
+  "vehicle-motorcycle" : {
+    "canvasH" : 516,
+    "canvasW" : 600,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 249.15,
+        "y" : 419.65
+      },
+      "grip" : {
+        "x" : 327.98,
+        "y" : 193.86
+      },
+      "hip" : {
+        "x" : 240.88,
+        "y" : 260.53
+      },
+      "showLeg" : true,
+      "torsoLength" : 88
+    },
+    "wheels" : [
+      {
+        "cx" : 91.48,
+        "cy" : 425.98,
+        "r" : 90.02,
+        "size" : 188,
+        "worldR" : 0.3001,
+        "worldX" : -0.6951,
+        "worldY" : -0.5599
+      },
+      {
+        "cx" : 508.52,
+        "cy" : 424.03,
+        "r" : 90.02,
+        "size" : 188,
+        "worldR" : 0.3001,
+        "worldX" : 0.6951,
+        "worldY" : -0.5534
+      }
+    ],
+    "widthUnits" : 2
+  },
+  "vehicle-pickup" : {
+    "canvasH" : 438,
+    "canvasW" : 870,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 477.97,
+        "y" : 144.37
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 514.89,
+        "y" : 170.04
+      },
+      "hip" : {
+        "x" : 456.44,
+        "y" : 254.98
+      },
+      "showLeg" : false,
+      "torsoLength" : 76.9
+    },
+    "wheels" : [
+      {
+        "cx" : 183.09,
+        "cy" : 343.34,
+        "r" : 94.66,
+        "size" : 196,
+        "worldR" : 0.3155,
+        "worldX" : -0.8397,
+        "worldY" : -0.4145
+      },
+      {
+        "cx" : 663.24,
+        "cy" : 343.34,
+        "r" : 94.66,
+        "size" : 196,
+        "worldR" : 0.3155,
+        "worldX" : 0.7608,
+        "worldY" : -0.4145
+      }
+    ],
+    "widthUnits" : 2.9
+  },
+  "vehicle-police-car" : {
+    "canvasH" : 410,
+    "canvasW" : 810,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 432.49,
+        "y" : 152.96
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 469.4,
+        "y" : 171.49
+      },
+      "hip" : {
+        "x" : 410.95,
+        "y" : 232.81
+      },
+      "showLeg" : false,
+      "torsoLength" : 55.51
+    },
+    "wheels" : [
+      {
+        "cx" : 171.94,
+        "cy" : 323.44,
+        "r" : 86.56,
+        "size" : 180,
+        "worldR" : 0.2885,
+        "worldX" : -0.7769,
+        "worldY" : -0.3948
+      },
+      {
+        "cx" : 641.57,
+        "cy" : 323.44,
+        "r" : 86.56,
+        "size" : 180,
+        "worldR" : 0.2885,
+        "worldX" : 0.7886,
+        "worldY" : -0.3948
+      }
+    ],
+    "widthUnits" : 2.7
+  },
+  "vehicle-quad-atv" : {
+    "canvasH" : 523,
+    "canvasW" : 630,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 283.77,
+        "y" : 430.51
+      },
+      "grip" : {
+        "x" : 372.38,
+        "y" : 227.61
+      },
+      "hip" : {
+        "x" : 254.23,
+        "y" : 308.48
+      },
+      "showLeg" : true,
+      "torsoLength" : 94
+    },
+    "wheels" : [
+      {
+        "cx" : 119.61,
+        "cy" : 436.8,
+        "r" : 86.2,
+        "size" : 180,
+        "worldR" : 0.2873,
+        "worldX" : -0.6513,
+        "worldY" : -0.5843
+      },
+      {
+        "cx" : 498.29,
+        "cy" : 436.8,
+        "r" : 86.2,
+        "size" : 180,
+        "worldR" : 0.2873,
+        "worldX" : 0.611,
+        "worldY" : -0.5843
+      }
+    ],
+    "widthUnits" : 2.1
+  },
+  "vehicle-race-car" : {
+    "canvasH" : 282,
+    "canvasW" : 810,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 477.59,
+        "y" : 91.97
+      },
+      "hip" : {
+        "x" : 418.17,
+        "y" : 155.31
+      },
+      "showLeg" : false,
+      "torsoLength" : 74
+    },
+    "wheels" : [
+      {
+        "cx" : 174.89,
+        "cy" : 192.31,
+        "r" : 89.69,
+        "size" : 186,
+        "worldR" : 0.299,
+        "worldX" : -0.767,
+        "worldY" : -0.171
+      },
+      {
+        "cx" : 606.52,
+        "cy" : 193.43,
+        "r" : 84.08,
+        "size" : 176,
+        "worldR" : 0.2803,
+        "worldX" : 0.6717,
+        "worldY" : -0.1748
+      }
+    ],
+    "widthUnits" : 2.7
+  },
+  "vehicle-rocket-sled" : {
+    "canvasH" : 318,
+    "canvasW" : 720,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 499.71,
+        "y" : 95.25
+      },
+      "hip" : {
+        "x" : 401.15,
+        "y" : 166.71
+      },
+      "showLeg" : false,
+      "torsoLength" : 80
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.4
+  },
+  "vehicle-scooter" : {
+    "canvasH" : 484,
+    "canvasW" : 510,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 289.49,
+        "y" : 379.57
+      },
+      "grip" : {
+        "x" : 314.74,
+        "y" : 189.66
+      },
+      "hip" : {
+        "x" : 216.63,
+        "y" : 256.69
+      },
+      "showLeg" : true,
+      "torsoLength" : 98
+    },
+    "wheels" : [
+      {
+        "cx" : 121.91,
+        "cy" : 415.51,
+        "r" : 67.03,
+        "size" : 142,
+        "worldR" : 0.2234,
+        "worldX" : -0.4436,
+        "worldY" : -0.5784
+      },
+      {
+        "cx" : 441.51,
+        "cy" : 416.97,
+        "r" : 67.03,
+        "size" : 142,
+        "worldR" : 0.2234,
+        "worldX" : 0.6217,
+        "worldY" : -0.5832
+      }
+    ],
+    "widthUnits" : 1.7
+  },
+  "vehicle-semi-truck" : {
+    "canvasH" : 438,
+    "canvasW" : 900,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 616.69,
+        "y" : 175.53
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 642.7,
+        "y" : 194.71
+      },
+      "hip" : {
+        "x" : 602.99,
+        "y" : 258.19
+      },
+      "showLeg" : false,
+      "torsoLength" : 57.47
+    },
+    "wheels" : [
+      {
+        "cx" : 106.36,
+        "cy" : 372.69,
+        "r" : 65.31,
+        "size" : 138,
+        "worldR" : 0.2177,
+        "worldX" : -1.1455,
+        "worldY" : -0.5123
+      },
+      {
+        "cx" : 264.34,
+        "cy" : 372.69,
+        "r" : 65.31,
+        "size" : 138,
+        "worldR" : 0.2177,
+        "worldX" : -0.6189,
+        "worldY" : -0.5123
+      },
+      {
+        "cx" : 753.21,
+        "cy" : 372.69,
+        "r" : 65.31,
+        "size" : 138,
+        "worldR" : 0.2177,
+        "worldX" : 1.0107,
+        "worldY" : -0.5123
+      }
+    ],
+    "widthUnits" : 3
+  },
+  "vehicle-shopping-cart" : {
+    "canvasH" : 507,
+    "canvasW" : 480,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 294.34,
+        "y" : 265.19
+      },
+      "hip" : {
+        "x" : 194.72,
+        "y" : 305.94
+      },
+      "showLeg" : false,
+      "torsoLength" : 80
+    },
+    "wheels" : [
+      {
+        "cx" : 122.26,
+        "cy" : 460.81,
+        "r" : 46.19,
+        "size" : 100,
+        "worldR" : 0.154,
+        "worldX" : -0.3925,
+        "worldY" : -0.691
+      },
+      {
+        "cx" : 362.26,
+        "cy" : 460.81,
+        "r" : 46.19,
+        "size" : 100,
+        "worldR" : 0.154,
+        "worldX" : 0.4075,
+        "worldY" : -0.691
+      }
+    ],
+    "widthUnits" : 1.6
+  },
+  "vehicle-skateboard" : {
+    "canvasH" : 487,
+    "canvasW" : 666,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 308.04,
+        "y" : 357.47
+      },
+      "foot" : {
+        "x" : 385.75,
+        "y" : 369.72
+      },
+      "grip" : {
+        "x" : 446.98,
+        "y" : 205.81
+      },
+      "hip" : {
+        "x" : 333.94,
+        "y" : 264.69
+      },
+      "showLeg" : true,
+      "torsoLength" : 96
+    },
+    "wheels" : [
+      {
+        "cx" : 162.03,
+        "cy" : 449.32,
+        "r" : 37.68,
+        "size" : 82,
+        "worldR" : 0.1256,
+        "worldX" : -0.5699,
+        "worldY" : -0.6861
+      },
+      {
+        "cx" : 503.5,
+        "cy" : 449.32,
+        "r" : 37.68,
+        "size" : 82,
+        "worldR" : 0.1256,
+        "worldX" : 0.5683,
+        "worldY" : -0.6861
+      }
+    ],
+    "widthUnits" : 2.22
+  },
+  "vehicle-sled" : {
+    "canvasH" : 516,
+    "canvasW" : 630,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 366.33,
+        "y" : 410.71
+      },
+      "grip" : {
+        "x" : 304.91,
+        "y" : 308.92
+      },
+      "hip" : {
+        "x" : 221.55,
+        "y" : 380
+      },
+      "showLeg" : true,
+      "torsoLength" : 86
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.1
+  },
+  "vehicle-snowboard" : {
+    "canvasH" : 487,
+    "canvasW" : 600,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 157.85,
+        "y" : 446.92
+      },
+      "foot" : {
+        "x" : 393.99,
+        "y" : 446.92
+      },
+      "grip" : {
+        "x" : 381.56,
+        "y" : 254.27
+      },
+      "hip" : {
+        "x" : 260.38,
+        "y" : 313.31
+      },
+      "showLeg" : true,
+      "torsoLength" : 96
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2
+  },
+  "vehicle-snowmobile" : {
+    "canvasH" : 508,
+    "canvasW" : 810,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 378.92,
+        "y" : 383.17
+      },
+      "grip" : {
+        "x" : 365.05,
+        "y" : 199.53
+      },
+      "hip" : {
+        "x" : 277.4,
+        "y" : 272.21
+      },
+      "showLeg" : true,
+      "torsoLength" : 92
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.7
+  },
+  "vehicle-speedboat" : {
+    "canvasH" : 292,
+    "canvasW" : 720,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 361.94,
+        "y" : 97.44
+      },
+      "hip" : {
+        "x" : 279.46,
+        "y" : 160.52
+      },
+      "showLeg" : false,
+      "torsoLength" : 80
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.4
+  },
+  "vehicle-sports-car" : {
+    "canvasH" : 277,
+    "canvasW" : 795,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 460.99,
+        "y" : 80.73
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 501.8,
+        "y" : 98.54
+      },
+      "hip" : {
+        "x" : 437.18,
+        "y" : 157.44
+      },
+      "showLeg" : false,
+      "torsoLength" : 53.33
+    },
+    "wheels" : [
+      {
+        "cx" : 175.56,
+        "cy" : 195.84,
+        "r" : 80.05,
+        "size" : 168,
+        "worldR" : 0.2668,
+        "worldX" : -0.7398,
+        "worldY" : -0.1911
+      },
+      {
+        "cx" : 617.23,
+        "cy" : 196.95,
+        "r" : 80.05,
+        "size" : 168,
+        "worldR" : 0.2668,
+        "worldX" : 0.7324,
+        "worldY" : -0.1948
+      }
+    ],
+    "widthUnits" : 2.65
+  },
+  "vehicle-tank" : {
+    "canvasH" : 499,
+    "canvasW" : 840,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 391.57,
+        "y" : 128.83
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 443.15,
+        "y" : 134.98
+      },
+      "hip" : {
+        "x" : 380.43,
+        "y" : 168.39
+      },
+      "showLeg" : false,
+      "torsoLength" : 84
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.8
+  },
+  "vehicle-taxi" : {
+    "canvasH" : 451,
+    "canvasW" : 810,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.2,
+      "backdropCenter" : {
+        "x" : 436.52,
+        "y" : 177.73
+      },
+      "behindBody" : true,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "grip" : {
+        "x" : 483.91,
+        "y" : 203.24
+      },
+      "hip" : {
+        "x" : 408.88,
+        "y" : 287.67
+      },
+      "showLeg" : false,
+      "torsoLength" : 76.43
+    },
+    "wheels" : [
+      {
+        "cx" : 184.36,
+        "cy" : 366.55,
+        "r" : 84.45,
+        "size" : 176,
+        "worldR" : 0.2815,
+        "worldX" : -0.7355,
+        "worldY" : -0.4702
+      },
+      {
+        "cx" : 632.78,
+        "cy" : 366.55,
+        "r" : 84.45,
+        "size" : 176,
+        "worldR" : 0.2815,
+        "worldX" : 0.7593,
+        "worldY" : -0.4702
+      }
+    ],
+    "widthUnits" : 2.7
+  },
+  "vehicle-toboggan" : {
+    "canvasH" : 416,
+    "canvasW" : 720,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 527.14,
+        "y" : 283.83
+      },
+      "grip" : {
+        "x" : 414,
+        "y" : 214.4
+      },
+      "hip" : {
+        "x" : 311.14,
+        "y" : 255.54
+      },
+      "showLeg" : true,
+      "torsoLength" : 88
+    },
+    "wheels" : [
+
+    ],
+    "widthUnits" : 2.4
+  },
+  "vehicle-tractor" : {
+    "canvasH" : 512,
+    "canvasW" : 690,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 369.39,
+        "y" : 331.86
+      },
+      "grip" : {
+        "x" : 359.63,
+        "y" : 186.84
+      },
+      "hip" : {
+        "x" : 278.34,
+        "y" : 234.31
+      },
+      "showLeg" : true,
+      "torsoLength" : 80
+    },
+    "wheels" : [
+      {
+        "cx" : 190.55,
+        "cy" : 368.93,
+        "r" : 143.07,
+        "size" : 294,
+        "worldR" : 0.4769,
+        "worldX" : -0.5148,
+        "worldY" : -0.3764
+      },
+      {
+        "cx" : 563.19,
+        "cy" : 383.23,
+        "r" : 92.35,
+        "size" : 192,
+        "worldR" : 0.3078,
+        "worldX" : 0.7273,
+        "worldY" : -0.4241
+      }
+    ],
+    "widthUnits" : 2.3
+  },
+  "vehicle-tuk-tuk" : {
+    "canvasH" : 500,
+    "canvasW" : 630,
+    "changed" : true,
+    "hasSeat" : true,
+    "S" : 1,
+    "seat" : {
+      "armScale" : 1.1,
+      "backdropCenter" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "behindBody" : false,
+      "farFoot" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "foot" : {
+        "x" : 442.14,
+        "y" : 381.54
+      },
+      "grip" : {
+        "x" : 429.57,
+        "y" : 233.76
+      },
+      "hip" : {
+        "x" : 366.15,
+        "y" : 295.98
+      },
+      "showLeg" : true,
+      "torsoLength" : 80
+    },
+    "wheels" : [
+      {
+        "cx" : 135.21,
+        "cy" : 425.21,
+        "r" : 74.79,
+        "size" : 156,
+        "worldR" : 0.2493,
+        "worldX" : -0.5993,
+        "worldY" : -0.584
+      },
+      {
+        "cx" : 553.42,
+        "cy" : 425.21,
+        "r" : 74.79,
+        "size" : 156,
+        "worldR" : 0.2493,
+        "worldX" : 0.7947,
+        "worldY" : -0.584
+      }
+    ],
+    "widthUnits" : 2.1
+  }
+}

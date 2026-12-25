@@ -1,7 +1,35 @@
 # UI Design Bible: Retro Arcade Workshop
 
 Single source of truth for the Road Builder Racer UI. Do not change an approved direction without asking.
-Status: Home approved (pegboard redrawn). Garage, Worlds, HUD, Result, Settings and Collection rebuilt in the same look; awaiting review.
+**Direction change, 2026-12-26: the owner chose look C "Clear Sky"** (`Docs/incoming-art/ui-gpt/home_concept_C.png`). It replaces the workshop look
+on every screen and allows AI-made UI art. All screens were rebuilt on 2026-12-26 at the owner's request ("Yes, all screens") and wait for review.
+The workshop sections further down are history.
+
+## Clear Sky (current direction)
+- **Idea:** the painted world is the screen. No backdrop, no frames: the live world, the equipped car and the road fill Home, and a magic brush draws the
+  end of the road with a line of light. Few controls, much free space.
+- **Shapes:** cream plates with fully round ends, a thin darker bottom edge and one soft shadow. One coral button per screen: the main action.
+  Round plate plus label pill for secondary entries; a plain pill (no round plate) is information and is not tappable. Yellow pill: a reward amount.
+  Red dot with a white ring: something waits.
+- **Colours:** cream #FFFDF6 to #FAF0DE, coral #F76A34 to #E24E1C (white lettering only at large sizes), yellow #FFD54A to #FABA22, lettering `SkyInk` #14284B,
+  teal-blue icons #1C6480. Plates and icons keep their own colours (`ColorToken.Tint`, slots `Sky*`).
+- **Type:** Lilita One for everything on Home; RACE! 122, GARAGE and WORLDS 58, labels 40, numbers 34 to 50. All words and numbers are TextMeshPro; only the logo is a picture.
+- **Icons:** painted, dark thin edge, soft light from above, 104 to 112 units.
+- **Motion:** logo drops in (0.45 s), controls pop in (0.35 s, 70 ms apart, RACE! first), press squash. The brush sways slowly (2.8 s), sparkles rise from the line.
+- **Framing:** `RoadGameManager.FrameHome` (closer camera, car left of the middle, road end right of it; fields under "Home framing"); brush: `HomeRoadPainter`.
+- **Build:** `tools/ui/clear_sky.py` (art), menus Road Builder > UI > Add Clear Sky Look, Build Home Brush, Build Home Only; layout in `UIPrefabBuilder.Home.cs`.
+- **Checked at:** 1280x720, 1920x1080, 2400x1080, 1440x1080, 1080x2400, 1536x2048.
+
+### The other screens
+- **Two kinds of screen.** Garage and Worlds: the live world and the equipped car fill the screen (`RoadGameManager.FrameShowcase`, fields under "Garage and Worlds framing"),
+  boards stand at the sides, the card rail at the bottom. Rewards, Progress, Collection, Result: cream boards over the world under a pale veil (`SkyVeil`). Pause, Settings: one board over a navy dim.
+- **Header** is the same everywhere: round back button, title plate, counters at the right.
+- **Buttons:** coral = the action, cream = secondary, already chosen or a tab that is not open, grey = not possible now. White words on coral, `SkyInk` words on cream and grey.
+- **Cards:** cream, picture with round corners, coral frame and a lift when selected, golden padlock when locked.
+- **Words straight on the world** (race messages): bright colour with a navy outline, material `LilitaOne SDF Outline` (a keyword set in code would be stripped from a phone build).
+- **Bars** grow by width, never by `Image.fillAmount` (ThemedImage makes round sprites Sliced).
+- **Code:** `UIPrefabBuilder.Sky.cs` (blocks), `.Garage.cs`, `.Race.cs`, `.Boards.cs`, `.Progress.cs`; menus Build Garage and Worlds Only, Build Race Screens Only, Build Menu Boards Only, Build Hazard HUD Prefab.
+- **Checked:** 1920x1080, 2400x1080, 1440x1080, 1080x2400 (all screens; race display also 1280x720 and 1536x2048). Not checked on a phone.
 
 ## 1. Theme metaphor
 A retro arcade racing garage: pegboard tools, hanging lamps, a roll-up garage door, license plates, steel plates, race

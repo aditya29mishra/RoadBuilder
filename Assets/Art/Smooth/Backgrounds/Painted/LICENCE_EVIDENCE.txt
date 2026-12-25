@@ -1,0 +1,7 @@
+Source: AI-generated. ChatGPT built-in image generation, run on the user's ChatGPT account on 2026-12-25 from our own prompts
+(Docs/background-art-brief/PROMPTS.md). Originals, prompts and references: Docs/incoming-art/backgrounds-gpt/ (PROVENANCE.txt).
+Looped, cleaned and scaled by tools/art/backgrounds_gpt/build_layers.py and export_unity.py. The plain sun disc and the
+gradient skies are drawn by build_layers.py (sky colours are sampled from the generated scenes).
+Rights: the user, as operator, under OpenAI's terms of use (output belongs to the user as far as the law allows).
+User-approved exception to the no-generative-AI rule, for world backgrounds (2026-12-25).
+The user should confirm the commercial terms before release. NOT yet reviewed by the asset-inspector.

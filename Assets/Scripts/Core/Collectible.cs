@@ -13,6 +13,9 @@ namespace RoadBuilderGame
         public static Transform MagnetTarget;
         /// <summary>Road-Eater: pickups left of this world x lie over eaten road and vanish (gap list B). Reset to negative infinity at run start.</summary>
         public static float EatenBeforeX = float.NegativeInfinity;
+        /// <summary>World position of the Road-Eater's throat: swallowed pickups fly there.</summary>
+        public static Vector3 EaterMouth;
+        private const float SwallowSeconds = 0.28f; private float _swallow = -1f; private Vector3 _swallowFrom, _swallowScale;
         public static float MagnetRadius = 5f;
         /// <summary>While set (Coin Vacuum), coins inside <see cref="RepelRadius"/> drift away from this point, at most <see cref="RepelMaxDriftM"/> from where they were placed.</summary>
         public static Transform RepelTarget;
@@ -50,7 +53,14 @@ namespace RoadBuilderGame
 
         private void Update()
         {
-            if (_startPos.x < EatenBeforeX) { Destroy(gameObject); return; }
+            if (_swallow >= 0f || _startPos.x < EatenBeforeX)
+            {   // sucked into the mouth, spinning and shrinking; it can no longer be collected
+                if (_swallow < 0f) { _swallow = 0f; _swallowFrom = transform.position; _swallowScale = transform.localScale; if (TryGetComponent<Collider2D>(out var touch)) touch.enabled = false; }
+                _swallow += Time.deltaTime; float k = _swallow / SwallowSeconds;
+                if (k >= 1f || (_swallowFrom - EaterMouth).sqrMagnitude > 400f) { Destroy(gameObject); return; }
+                transform.position = Vector3.Lerp(_swallowFrom, EaterMouth, k * k); transform.localScale = _swallowScale * (1f - 0.7f * k); transform.Rotate(0f, 0f, 900f * Time.deltaTime);
+                return;
+            }
             // Floating bounce + gentle spin/pulse
             if (MagnetTarget != null && (itemType == Type.Coin || itemType == Type.Gem))
             {

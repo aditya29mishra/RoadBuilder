@@ -13,6 +13,17 @@ namespace RoadBuilderGame
     {
         private const int SortingOrder = 5;
 
+        /// <summary>The ground this road is built on (null or inactive = none).</summary>
+        public RoadGround Ground;
+        private const float VergeTile = 8f, VergeUp = 0.13f, VergeDown = 0.37f;      // the verge strip: 8 m long, laid over the lower edge of the lane
+        private const int VergeOrder = SortingOrder + 1;
+        private Mesh _vergeMesh;
+        private MeshRenderer _vergeRenderer;
+        private static readonly List<Vector3> VVerts = new List<Vector3>();
+        private static readonly List<Color> VCols = new List<Color>();
+        private static readonly List<Vector2> VUvs = new List<Vector2>();
+        private static readonly List<int> VTris = new List<int>();
+
         private Mesh _mesh;
         private MeshRenderer _meshRenderer;
         private readonly List<Vector3> _verts = new List<Vector3>();
@@ -29,7 +40,7 @@ namespace RoadBuilderGame
         private float _uScale;        // u units per world metre along the road
         private float _vCapMid;       // a point in the middle of the slab body, used for the flat end caps
 
-        private void OnDestroy() { if (_mesh != null) Destroy(_mesh); }      // the mesh is created in code, so it is ours to free
+        private void OnDestroy() { if (_mesh != null) Destroy(_mesh); if (_vergeMesh != null) Destroy(_vergeMesh); }      // the mesh is created in code, so it is ours to free
 
         private readonly List<Color> _baseColors = new List<Color>();
 
@@ -146,6 +157,15 @@ namespace RoadBuilderGame
                 _vCapMid = vSurface - g.Thickness * 0.5f / (skin.texelWorld * texH);
             }
 
+            bool deck = skin.HasDeck;
+            float laneBelow = 0f, vLane = 0f;
+            if (deck)
+            {
+                laneBelow = (skin.laneRows - skin.lipPx) * skin.texelWorld;      // lane below the tyres
+                vLane = 1f - skin.laneRows / texH;
+                skirtDepth = (texH - skin.laneRows) * skin.texelWorld;           // height of the deck
+            }
+
             Color tint = skin.tint;
             // The strip is mapped by WORLD x (minus a whole number of tiles, for float precision) so every chunk joins the next with the same
             // texture phase: a chunk-local arc length restarted the art at each join (clipped craters, a tone step and a lip step).
@@ -162,7 +182,12 @@ namespace RoadBuilderGame
                 Vector2 v2 = p - norm * g.HalfThick;                  // bottom of the slab
                 Vector2 v3 = v2 + new Vector2(0f, -skirtDepth);       // end of the shadow skirt below
 
-                if (smooth)
+                if (deck)
+                {
+                    Vector2 vs = p + norm * g.HalfThick, vl = vs - norm * laneBelow;
+                    Add(v0, tint, u, vTop); Add(vs, tint, u, vSurface); Add(vl, tint, u, vLane); Add(vl, tint, u, vLane);
+                }
+                else if (smooth)
                 {
                     Vector2 vs = p + norm * g.HalfThick;                   // where tyres roll
                     float f = FrayFactor(g, i, freeStart, freeEnd);        // 1 = full slab, smaller = crumbled end
@@ -216,14 +241,22 @@ namespace RoadBuilderGame
 
             // Backing under the slab: opaque at the slab bottom, clear BackingDepth lower, drawn before the strip (submesh 0),
             // so the strip's own fading skirt no longer lets background props show through right under the road.
-            bool backing = smooth && skin.skirtColor.a > 0f;
+            bool backing = deck || (smooth && skin.skirtColor.a > 0f);
             int backStart = _verts.Count;
             if (backing)
             {
                 Color bc = skin.skirtColor; bc.a = 1f;
                 Color bz = skin.skirtColor; bz.a = 0f;
                 float bd = Mathf.Min(skirtDepth, BackingDepth);
-                for (int i = 0; i < g.Count; i++)
+                for (int i = 0; deck && i < g.Count; i++)
+                {
+                    // The deck hangs straight down from the lane; where the road comes down it stands in the ground, which hides its lower part. Toward a free end it tapers.
+                    Vector2 vl = g.Spine[i] + g.Normals[i] * (g.HalfThick - laneBelow);
+                    float ff = FrayFactor(g, i, freeStart, freeEnd), u = g.Spine[i].x * _uScale - _uBase;
+                    float show = Ground != null ? Ground.VisibleDeck(vl.y + transform.position.y, skirtDepth) : skirtDepth;
+                    for (int k = 0; k < 4; k++) { float t = k / 3f * (ff * show + 0.02f) - 0.02f; Add(vl - new Vector2(0f, t), tint, u, vLane * (1f - t / skirtDepth)); }      // starts 2 cm behind the lane, so no seam opens
+                }
+                for (int i = 0; !deck && i < g.Count; i++)
                 {
                     float ff = FrayFactor(g, i, freeStart, freeEnd);
                     Vector2 vTopB = g.Spine[i] + g.Normals[i] * g.HalfThick - g.Normals[i] * (g.Thickness * ff);
@@ -258,7 +291,7 @@ namespace RoadBuilderGame
                 _mesh.SetTriangles(_backTris, 0);   // backing first, then the strip over it
                 _mesh.SetTriangles(_tris, 1);
                 if (_mats2 == null) _mats2 = new Material[2];
-                _mats2[0] = SpriteFactory.MeshMaterial;
+                _mats2[0] = deck ? skin.GetMaterial() : SpriteFactory.MeshMaterial;
                 _mats2[1] = skin.GetMaterial();
                 _meshRenderer.sharedMaterials = _mats2;
             }
@@ -269,6 +302,40 @@ namespace RoadBuilderGame
                 _meshRenderer.sharedMaterial = skin.GetMaterial();
             }
             _mesh.RecalculateBounds();
+            BuildVerge(g, deck ? laneBelow : 0f, skirtDepth, deck);
+        }
+
+        // The world's own ground laid over the foot of the road wherever it touches the ground, so it looks built into it.
+        private void BuildVerge(RoadGeometry g, float laneBelow, float deckHeight, bool deck)
+        {
+            bool on = deck && Ground != null && Ground.Active;
+            if (on)
+            {
+                VVerts.Clear(); VCols.Clear(); VUvs.Clear(); VTris.Clear();
+                float oy = transform.position.y, baseU = Mathf.Floor(g.Spine[0].x / VergeTile); bool any = false;
+                for (int i = 0; i < g.Count; i++)
+                {
+                    Vector2 vl = g.Spine[i] + g.Normals[i] * (g.HalfThick - laneBelow);
+                    float a = Ground.Cover(vl.y + oy, deckHeight), u = g.Spine[i].x / VergeTile - baseU; any |= a > 0.01f; vl.y -= Ground.VisibleDeck(vl.y + oy, deckHeight);
+                    var c = new Color(1f, 1f, 1f, a);
+                    VVerts.Add(new Vector3(vl.x, vl.y + VergeUp, 0f)); VCols.Add(c); VUvs.Add(new Vector2(u, 1f));
+                    VVerts.Add(new Vector3(vl.x, vl.y - VergeDown, 0f)); VCols.Add(c); VUvs.Add(new Vector2(u, 0f));
+                    if (i == 0) continue;
+                    int b = i * 2;
+                    VTris.Add(b - 2); VTris.Add(b); VTris.Add(b - 1); VTris.Add(b - 1); VTris.Add(b); VTris.Add(b + 1);
+                }
+                on = any;
+            }
+            if (!on) { if (_vergeRenderer != null) _vergeRenderer.enabled = false; return; }
+            if (_vergeRenderer == null)
+            {
+                var go = new GameObject("Verge"); go.transform.SetParent(transform, false);
+                _vergeMesh = new Mesh { name = "RoadVergeMesh" }; _vergeMesh.MarkDynamic();
+                go.AddComponent<MeshFilter>().sharedMesh = _vergeMesh;
+                _vergeRenderer = go.AddComponent<MeshRenderer>(); _vergeRenderer.sortingOrder = VergeOrder;
+            }
+            _vergeRenderer.enabled = true; _vergeRenderer.sharedMaterial = Ground.Verge;
+            _vergeMesh.Clear(); _vergeMesh.SetVertices(VVerts); _vergeMesh.SetColors(VCols); _vergeMesh.SetUVs(0, VUvs); _vergeMesh.SetTriangles(VTris, 0); _vergeMesh.RecalculateBounds();
         }
 
         // 1 inside the chunk; toward a free end the slab thins to ~15 % with a deterministic ragged jitter (no allocation, no randomness at run time).

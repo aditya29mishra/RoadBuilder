@@ -20,8 +20,9 @@ namespace RoadBuilderGame
         public float meterDodge = 3f, meterNear = 5f, meterPerfect = 6f, meterRing = 8f, meterHitPenalty = -8f;
         public float[] phaseThresholds = { 33f, 66f };
         public float phaseTelegraph = 2f, phaseQuiet = 2.5f;
-        public float lullSeconds = 3f;
-        public float hitLullSeconds = 3f, hitGraceSeconds = 0.5f;
+        public float lullSeconds = 1.8f;
+        [Tooltip("The first throws of every fight are practice: they look real but cannot cost a life.")] public int practiceShots = 1;
+        public float hitLullSeconds = 4.5f, hitGraceSeconds = 0.5f;
         [Header("Fairness")]
         public int maxAlive = 2;
         public float sameTypeMinSeparation = 1.5f;

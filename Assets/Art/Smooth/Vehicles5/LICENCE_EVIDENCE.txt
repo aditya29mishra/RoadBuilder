@@ -1,0 +1,6 @@
+Source: AI-generated. ChatGPT built-in image generation, run on the user's ChatGPT account on 2026-12-25 from our own prompts
+(Docs/vehicle-art-brief/gpt-sheets/PROMPTS.md). Originals, prompts and references: Docs/incoming-art/vehicles-gpt/ (PROVENANCE.txt).
+Cut, cleaned and scaled by tools/art/vehicles_gpt/cut_sheets.swift. backdrops/ (window glass and seat) is drawn by that script.
+Rights: the user, as operator, under OpenAI's terms of use (output belongs to the user as far as the law allows).
+User-approved exception to the no-generative-AI rule, for vehicles and their driver (2026-12-25).
+The user should confirm the commercial terms before release. NOT yet reviewed by the asset-inspector.

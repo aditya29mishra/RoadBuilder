@@ -22,13 +22,25 @@
    "from": "have",
    "to": "have",
    "note": "inspector (smooth restyle, status unchanged, smooth_status=ready): smooth restyle reviewed and imported"
+  },
+  {
+   "date": "2026-12-03",
+   "from": "have",
+   "to": "have",
+   "note": "implementer, at the user's request: smooth art replaced by the code-drawn Vehicles4 redraw (was Assets/Art/Smooth/Vehicles2/); self-rated 3; NOT inspector-reviewed"
+  },
+  {
+   "date": "2026-12-25",
+   "from": "have",
+   "to": "have",
+   "note": "implementer, at the user's request: smooth art replaced by the arcade set cut from the user's ChatGPT sheet, with the shared animated driver (was Assets/Art/Smooth/Vehicles4/); NOT inspector-reviewed"
   }
  ],
  "smooth_status": "ready",
- "smooth_quality": 3,
- "smooth_scale": 11,
- "smooth_ppu": 176,
- "smooth_project_path": "Assets/Art/Smooth/Vehicles2/",
- "smooth_licence": "own work (procedural, tools/art/make_vehicles2.py)",
- "smooth_licence_evidence": "Assets/Art/Smooth/Vehicles2/LICENCE_EVIDENCE.txt"
+ "smooth_quality": 4,
+ "smooth_scale": 1,
+ "smooth_ppu": 300,
+ "smooth_project_path": "Assets/Art/Smooth/Vehicles5/",
+ "smooth_licence": "AI-generated (ChatGPT, user's account); user-approved exception",
+ "smooth_licence_evidence": "Assets/Art/Smooth/Vehicles5/LICENCE_EVIDENCE.txt"
 }

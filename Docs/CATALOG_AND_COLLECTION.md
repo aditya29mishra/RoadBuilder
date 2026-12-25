@@ -76,8 +76,41 @@ entries carry an "UNREVIEWED" badge, quality 2 or lower a "PLACEHOLDER" badge. T
 - Wheels spin: `tools/assets/find_wheels.py` finds the drawn wheels in each vehicle preview and cuts them into round sprites (`Assets/Art/Catalog/Wheels/`, list in `wheels.json`). Build Catalog links them to the entry (`CatalogEntry.wheels`); `RoadCar` puts the physics wheels exactly at the outermost drawn wheels and the cut-out discs rotate on top. A middle wheel (pickup) stays still. Vehicles without a found pair (moon rover, boats, sleds, tank, handcar, skateboard) keep the old invisible wheels at 30% from each end and do not spin.
 - Not tested on a touch device. Balance of masses, torque and costs is a first guess.
 
-## Smooth vehicle wheel layout v4 (2026-11-17)
+## Smooth vehicle art: Vehicles4 redraw (2026-12-03)
+The 27 release vehicles use `Assets/Art/Smooth/Vehicles4/` (previews, bodies, wheels, `wheels_v6.json`), drawn from code by
+`tools/art/vehicles4/build.sh` (macOS, Swift). Canvas width = world width x 300 px, bottom row = ground, ppu 300.
+`SmoothVehicleLinker` uses this set for every vehicle listed in `wheels_v6.json` (manifest `smooth_status` must still be
+`ready`) and writes `CatalogEntry.smoothWidthUnits`; `MakeRig(Smooth)` takes that width and the v6 wheels (one physics wheel
+per entry; none for sled, snowboard, snowmobile, toboggan, tank, which keep invisible default wheels). `widthUnits`, mass,
+torque and speed are unchanged. Skateboard (unreviewed) and the Vehicles2/3 files are untouched and kept for rollback:
+remove an id from `wheels_v6.json`, point its manifest `smooth_*` fields back, and re-run Link Smooth Vehicles.
+The wheel spin floor in `RoadCar` is now `MinWheelRadius` (0.12, was 0.25), so wheels under 0.25 reach full road speed.
+Checked in the Editor on a scripted 190 m course against the previous art: all 27 finish within about 1 s of the old
+time, no flips, head hits or stalls. Not checked on a phone, with hand-drawn roads, or by the asset inspector.
+
+## Smooth vehicle wheel layout v4 (2026-11-17, superseded by v6 for the release vehicles)
 `SmoothVehicleLinker.ReadLayout()` reads `wheels_v5.json` (wins) over `wheels_v4.json`, both in `Assets/Art/Smooth/Vehicles2/`: vehicles with `changed: true` get their wheels from it (v5: pickup = 2 wheels, semi-truck = 3 equal wheels) (canvas px of the smooth body, own radius per wheel, `CatalogEntry.smoothV4`); the rest keep old `wheels.json` x S. `VehicleRig.perWheelPhysics` makes `RoadCar` build one physics wheel and spring joint per listed wheel (semi-truck has 3, tandem rear axle; pickup 2), each driven at its own rolling speed; pixel builds keep the old "outer two, rear radius" rule. The 1.25x `visualScale` hack is gone (field kept, always 0); centre of mass stays mid outer axle for bus, semi, camper, fire truck, tractor. Verification probe: `VehicleWheelProbe` (Editor/dev builds, Physics2D script mode).
 
 
 Mastery sticker (`CosmeticApplier`): a small star badge (0.2 of body height) on the lower front body panel, tinted from the vehicle hue; no longer a large flat disc at the seat.
+
+## Shared animated driver (2026-12-25)
+- `DriverArt` (ScriptableObject) holds one cut-out driver: head with three faces, torso, upper arm, forearm, thigh, shin.
+- `CatalogEntry.driver` (`DriverSeat`) says where he sits in a vehicle: hip, grip, foot, size, and whether he is drawn behind the body (window, cockpit) or in front (bikes, sleds). Copied to `VehicleRig.driver` for smooth art only.
+- `DriverRig` moves him: leans with acceleration and slope, floats in the air, squashes on landing, hands fixed on the grip, scared or happy face. Visual only: no collider, no physics change.
+- `DriverSeat.backdrop` is the glass and seat drawn behind him; `armScale` gives longer arms and bigger gloves.
+- Used by the Car. The other vehicles keep their painted-in drivers until they get an empty-seat body from a ChatGPT sheet.
+
+## Arcade vehicles: Vehicles5 (2026-12-25)
+`Assets/Art/Smooth/Vehicles5/` holds 32 vehicles cut from the user's ChatGPT sheets, and the shared animated driver: all 27 release
+vehicles, the skateboard, and four that are pictures only until their physics exists (hovercraft, jet ski, speedboat, rocket sled).
+The mine cart is drawn (`Docs/incoming-art/vehicles-gpt/32_mine-cart_sheet.png`) but has no catalogue entry.
+- `wheels_v7.json` has wheel layout and seat, and wins over `wheels_v6.json` in `SmoothVehicleLinker`. World width stays as in Vehicles4.
+- **To change a vehicle:** edit its line in `tools/art/vehicles_gpt/vehicles.json` (wheels, hip, grip, feet in sheet pixels), run
+  `tools/art/vehicles_gpt/cut_sheets.swift` (build line at its top; it rewrites `wheels_v7.json`), then in Unity run
+  Road Builder > Catalog > Link Smooth Vehicles and Render Arcade Vehicle Previews.
+- `window` = pink driver window: cut out, glass drawn behind. `open` = hatch outline whose inside is moved behind the driver (tank).
+- Imported with mipmaps (`SmoothArt.UsesMipmaps`; not the previews), because the art is shown about 4 times smaller on a phone.
+- **To go back for one vehicle:** remove it from `wheels_v7.json`, point its manifest `smooth_*` fields back to the older folder, link again.
+- Check on a 190 m test course, 6.5 and 11 m/s: times within 3 percent of the older versions. The sled and the snowboard flip when
+  started at 11 m/s, exactly as before.
