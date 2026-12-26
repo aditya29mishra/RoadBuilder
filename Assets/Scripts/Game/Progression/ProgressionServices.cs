@@ -254,9 +254,12 @@ namespace RoadBuilderGame
         /// <summary>An ad finished loading: offers that were hidden may be possible now.</summary>
         public event Action ReadyChanged { add { _ads.ReadyChanged += value; } remove { _ads.ReadyChanged -= value; } }
 
+        /// <summary>Never throws: this runs while the game starts, and a broken ad SDK must only cost the ads, not the game.</summary>
         public static IAdService CreateDefaultService()
         {
-            var sdk = ServiceFactory != null ? ServiceFactory() : null;
+            IAdService sdk = null;
+            try { sdk = ServiceFactory != null ? ServiceFactory() : null; }
+            catch (Exception e) { Debug.LogException(e); }
             if (sdk != null) return sdk;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             return new EditorFakeAdService();

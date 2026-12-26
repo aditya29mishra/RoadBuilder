@@ -1,6 +1,6 @@
 # Website, admin page and live settings
 
-Status 2026-12-26: the **website is live** at https://road-builder-racer.web.app (home, /privacy, /terms). The Firestore database is live in Mumbai (`asia-south1`, free plan, no backups) with `firestore.rules` deployed and checked from outside. Google sign-in is on (public support email: scarryfornight@gmail.com) and the owner's two accounts are admins, so `/admin` works. **No settings are published yet**, so the game still uses its built-in ones.
+Status 2026-12-26: the **website is live** at https://road-builder-racer.web.app (home, /privacy, /terms). The Firestore database is live in Mumbai (`asia-south1`, free plan, no backups) with `firestore.rules` deployed and checked from outside. Google sign-in is on (public support email: scarryfornight@gmail.com) and the owner's two accounts are admins, so `/admin` works. Checked on a real phone (Galaxy S21 FE): a published price arrived and was restored. **Version 2 is live and equals the built-in settings.** Because something is published, new built-in gifts, ad limits or daily challenge coins in a game update only count after they are published too (unchanged car and world prices are not stored, so those do follow the update).
 
 ## Parts
 - `Website/public/`: home page, `/privacy`, `/terms`, `/admin`, `app-ads.txt` (AdMob). Fonts and pictures are the game's own, reduced for the web. No tracking.

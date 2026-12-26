@@ -41,6 +41,8 @@ namespace RoadBuilderGame.Tests
                 var stub = new StubAds();
                 AdOffers.ServiceFactory = () => stub; Assert.AreSame(stub, AdOffers.CreateDefaultService());
                 AdOffers.ServiceFactory = () => null; Assert.IsNotNull(AdOffers.CreateDefaultService());
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Exception, "InvalidOperationException: broken SDK");
+                AdOffers.ServiceFactory = () => throw new InvalidOperationException("broken SDK"); Assert.IsNotNull(AdOffers.CreateDefaultService(), "a broken ad SDK must not stop the game from starting");
             }
             finally { AdOffers.ServiceFactory = before; }
         }

@@ -47,17 +47,22 @@ namespace RoadBuilderGame.Ads
         private AdMobAdService(string unit)
         {
             _unit = unit;
-            // Must be set before Initialize, which may already ask for ads.
-            MobileAds.SetRequestConfiguration(new RequestConfiguration
+            MobileAds.SetRequestConfiguration(ChildSafe());          // before Initialize, which may already ask for ads
+            _loading = true;                                         // no load before the SDK is up and the first-party id is off
+            MobileAds.Initialize(_ => OnMain(() =>
             {
-                AgeRestrictedTreatment = AgeRestrictedTreatment.Child,
-                MaxAdContentRating = MaxAdContentRating.G,
-                PublisherPrivacyPersonalizationState = PublisherPrivacyPersonalizationState.Disabled,
-                PublisherFirstPartyIdEnabled = false,
-            });
-            _loading = true;                                         // no load before the SDK is up
-            MobileAds.Initialize(_ => OnMain(() => { _loading = false; Load(); }));
+                var c = ChildSafe(); c.PublisherFirstPartyIdEnabled = false;      // on a phone the SDK throws when this one is set before it has started
+                MobileAds.SetRequestConfiguration(c);
+                _loading = false; Load();
+            }));
         }
+
+        private static RequestConfiguration ChildSafe() => new RequestConfiguration
+        {
+            AgeRestrictedTreatment = AgeRestrictedTreatment.Child,
+            MaxAdContentRating = MaxAdContentRating.G,
+            PublisherPrivacyPersonalizationState = PublisherPrivacyPersonalizationState.Disabled,
+        };
 
         private static void OnMain(Action a) { MobileAdsEventExecutor.ExecuteInUpdate(a); }
 

@@ -9,7 +9,7 @@
 
 ## How analytics works
 - `GameAnalytics` (`RB.Game`) is all the game knows. `RB.Analytics` (`Assets/Scripts/Analytics`) sets its `Sink` on a phone; in the Editor nothing is sent.
-- Events: `run_start` (vehicle, world, daily, revived), `run_end` (vehicle, world, metres, seconds, coins, outcome), `ad_reward` (placement). Firebase adds sessions, first open and engagement itself. A revive is a second `run_start`/`run_end` pair.
+- Events: `run_start` (vehicle, world, daily, revived), `run_end` (vehicle, world, metres, seconds, coins, outcome), `reward_watched` (placement; Google reserves `ad_reward` and drops it). Firebase adds sessions, first open and engagement itself. A revive is a second `run_start`/`run_end` pair.
 - To see the extra values in reports, register them as custom dimensions and metrics in Google Analytics.
 - Config: `Assets/Firebase/google-services.json`. A test fails if its package id differs from the project's.
 - Packages: `Packages/Firebase/*.tgz`, from dl.google.com. In the app package one line of `package.json` was changed: it now depends on `com.unity.external-dependency-manager` 2.1.1, which the ads package already uses. Google's original names an older copy that would clash. Repeat this when updating Firebase.

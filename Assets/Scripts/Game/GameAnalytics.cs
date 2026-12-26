@@ -32,7 +32,7 @@ namespace RoadBuilderGame
         public static void AdReward(AdPlacement placement)
         {
             if (Sink == null) return;
-            Send("ad_reward", new Dictionary<string, object> { { "placement", Text(placement.ToString()) } });
+            Send("reward_watched", new Dictionary<string, object> { { "placement", Text(placement.ToString()) } });
         }
 
         private static string Text(string s)

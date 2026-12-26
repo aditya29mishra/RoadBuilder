@@ -24,7 +24,7 @@ namespace RoadBuilderGame.Tests
             GameAnalytics.RunStart("a", new string('x', 200), true, false);
             Assert.AreEqual("run_start", name); Assert.AreEqual(1L, got["daily"]); Assert.AreEqual(0L, got["revived"]); Assert.AreEqual(100, ((string)got["world"]).Length);
             GameAnalytics.AdReward(AdPlacement.Revive);
-            Assert.AreEqual("ad_reward", name); Assert.AreEqual("revive", got["placement"]);
+            Assert.AreEqual("reward_watched", name); Assert.AreEqual("revive", got["placement"]);
         }
 
         [Test]
