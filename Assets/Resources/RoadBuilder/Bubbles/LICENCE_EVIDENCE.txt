@@ -1,0 +1,5 @@
+Soap bubbles bubble_0 to bubble_3.
+Source: AI-generated with ChatGPT image generation on the user's account, 2026-12-26.
+Prompt: Docs/ui-art-brief/PROMPT_GIFT_AND_BUBBLES.md. Original: Docs/incoming-art/ui-gpt/gift/bubbles.png.
+Cut, and film plus highlight added, by tools/ui/gift_art.py.
+Rights: the user (operator of the generated output). User-approved exception to the no-AI rule.

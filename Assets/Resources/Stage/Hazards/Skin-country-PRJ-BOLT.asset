@@ -15,7 +15,7 @@ MonoBehaviour:
   worldId: country
   archetypeId: PRJ-BOLT
   displayName: Corn Shot
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: e64ffbb1de71b43879e363aae49944c3, type: 3}
   tellSprite: {fileID: 0}
   tint: {r: 1, g: 0.85, b: 0.2, a: 1}
   tellTint: {r: 1, g: 0.2, b: 0.15, a: 0.85}

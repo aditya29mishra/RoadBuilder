@@ -14,7 +14,7 @@ namespace RoadBuilderGame
 
         public RoB0Fx(Sprite sprite)
         {
-            _root = new GameObject("RoB0Fx").transform;
+            _root = RuntimeParts.Group("BossFx");
             for (int i = 0; i < Size; i++)
             {
                 var sr = SpriteFactory.CreateSprite("P" + i, _root, sprite, Color.white, RoB0Data.OrderFx);

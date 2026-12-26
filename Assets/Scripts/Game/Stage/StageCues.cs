@@ -91,36 +91,36 @@ namespace RoadBuilderGame
         public static string SignText(string bannerKey) { return bannerKey != null && Sign.TryGetValue(bannerKey, out var t) ? t : string.Empty; }
 
         /// <summary>Placeholder sound for a cue id: the existing SFX file name, and a voice key if a recorded line exists (only meteor today).</summary>
-        public static void Placeholder(string cueId, out string sfxKey, out string voiceKey, out float volume)
+        public static void Placeholder(string cueId, out string sfxKey, out string voiceKey)
         {
-            voiceKey = null; volume = 0.8f; sfxKey = null;
+            voiceKey = null; sfxKey = null;
             if (string.IsNullOrEmpty(cueId)) return;
             if (cueId == S1Meteor) { sfxKey = "meteor_warn"; voiceKey = "meteor"; return; }
             if (cueId.StartsWith("vo.rob0.s1.")) { sfxKey = cueId == S1Rings ? "ring" : "whoosh"; return; }
             if (cueId.EndsWith(".sign")) { sfxKey = "open"; return; }
-            if (cueId.EndsWith(".cue")) { sfxKey = "nearmiss"; volume = 0.9f; return; }
-            if (cueId == EventClear) { sfxKey = "claim"; volume = 0.7f; return; }
+            if (cueId.EndsWith(".cue")) { sfxKey = "nearmiss"; return; }
+            if (cueId == EventClear) { sfxKey = "claim"; return; }
             // hazard cues (B2): tells use the alarm, results the claim or ring sound, fire cues a whoosh, eater loops the soft open sound
-            if (cueId == EaterSurge || cueId == EaterDanger || cueId == EaterSnap || cueId == ProjBolt || cueId == ProjBomb || cueId == ProjSaw || cueId == BossPhase) { sfxKey = "meteor_warn"; volume = 0.85f; }
-            else if (cueId == EaterEscape || cueId == EaterRetreat || cueId == BossDefeat || cueId == BossRetreat || cueId == Finish) { sfxKey = "claim"; volume = 0.8f; }
-            else if (cueId == BossRing) { sfxKey = "ring"; volume = 0.8f; }
-            else if (cueId == EaterNear) { sfxKey = "nearmiss"; volume = 0.8f; }
-            else if (cueId == EaterHit || cueId == EaterEaten || cueId == BossDeath) { sfxKey = "explosion"; volume = 0.8f; }
-            else if (cueId == EaterRoar) { sfxKey = "eater_roar"; volume = 0.85f; }
-            else if (cueId == EaterGrowl || cueId == EaterChew) { sfxKey = "eater_growl"; volume = 0.6f; }
-            else if (cueId == EaterBite) { sfxKey = "eater_bite"; volume = 0.35f; }
-            else if (cueId == EaterChomp) { sfxKey = "eater_chomp"; volume = 0.95f; }
-            else if (cueId == EaterGulp || cueId == EaterJumpChew) { sfxKey = "eater_gulp"; volume = 0.7f; }
-            else if (cueId == EaterTired || cueId == EaterPushback) { sfxKey = "eater_tired"; volume = 0.75f; }
-            else if (cueId == EaterPepper) { sfxKey = "pepper"; volume = 0.8f; }
-            else if (cueId == BossCharge) { sfxKey = "robot_charge"; volume = 0.55f; }
-            else if (cueId == BossThrow || cueId.StartsWith("sfx.proj.fire.")) { sfxKey = "robot_throw"; volume = 0.8f; }
-            else if (cueId == BossDodged) { sfxKey = "boing"; volume = 0.6f; }
-            else if (cueId == BossThud) { sfxKey = "thud"; volume = 0.8f; }
-            else if (cueId == FireballFall) { sfxKey = "fireball"; volume = 0.75f; }
-            else if (cueId == SecretFound) { sfxKey = "secret"; volume = 0.9f; }
-            else if (cueId == PhaseFlare) { sfxKey = "whoosh"; volume = 0.7f; }
-            else if (cueId.StartsWith("sfx.eater.")) { sfxKey = "open"; volume = 0.6f; }
+            if (cueId == EaterSurge || cueId == EaterDanger || cueId == EaterSnap || cueId == ProjBolt || cueId == ProjBomb || cueId == ProjSaw || cueId == BossPhase) { sfxKey = "meteor_warn"; }
+            else if (cueId == EaterEscape || cueId == EaterRetreat || cueId == BossDefeat || cueId == BossRetreat || cueId == Finish) { sfxKey = "claim"; }
+            else if (cueId == BossRing) { sfxKey = "ring"; }
+            else if (cueId == EaterNear) { sfxKey = "nearmiss"; }
+            else if (cueId == EaterHit || cueId == EaterEaten || cueId == BossDeath) { sfxKey = "explosion"; }
+            else if (cueId == EaterRoar) { sfxKey = "eater_roar"; }
+            else if (cueId == EaterGrowl || cueId == EaterChew) { sfxKey = "eater_growl"; }
+            else if (cueId == EaterBite) { sfxKey = "eater_bite"; }
+            else if (cueId == EaterChomp) { sfxKey = "eater_chomp"; }
+            else if (cueId == EaterGulp || cueId == EaterJumpChew) { sfxKey = "eater_gulp"; }
+            else if (cueId == EaterTired || cueId == EaterPushback) { sfxKey = "eater_tired"; }
+            else if (cueId == EaterPepper) { sfxKey = "pepper"; }
+            else if (cueId == BossCharge) { sfxKey = "robot_charge"; }
+            else if (cueId == BossThrow || cueId.StartsWith("sfx.proj.fire.")) { sfxKey = "robot_throw"; }
+            else if (cueId == BossDodged) { sfxKey = "boing"; }
+            else if (cueId == BossThud) { sfxKey = "thud"; }
+            else if (cueId == FireballFall) { sfxKey = "fireball"; }
+            else if (cueId == SecretFound) { sfxKey = "secret"; }
+            else if (cueId == PhaseFlare) { sfxKey = "whoosh"; }
+            else if (cueId.StartsWith("sfx.eater.")) { sfxKey = "open"; }
         }
     }
 }

@@ -37,10 +37,10 @@ namespace RoadBuilderGame
         public void Init(RoadBuilder road)
         {
             _road = road;
-            var go = new GameObject("RoadPillars"); go.transform.SetParent(transform, false);
+            _renderer = RuntimeParts.Mesh("RoadPillarsMesh", transform);
             _mesh = new Mesh { name = "RoadPillarsMesh" }; _mesh.MarkDynamic();
-            go.AddComponent<MeshFilter>().sharedMesh = _mesh;
-            _renderer = go.AddComponent<MeshRenderer>(); _renderer.sortingOrder = Order; _renderer.enabled = false;
+            _renderer.GetComponent<MeshFilter>().sharedMesh = _mesh;
+            _renderer.sortingOrder = Order; _renderer.enabled = false;
         }
 
         private void OnDestroy() { if (_mesh != null) Destroy(_mesh); }

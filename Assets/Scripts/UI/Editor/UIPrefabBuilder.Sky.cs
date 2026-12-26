@@ -105,6 +105,7 @@ namespace RoadBuilderGame.UI.Editor
             try { _port.Clear(); build(); }
             finally { EditorSceneManager.ClosePreviewScene(_scene); }
             AssetDatabase.SaveAssets();
+            MotionPrefabBuilder.Reapply();
             Debug.Log("[UIPrefabBuilder] rebuilt: " + what);
         }
 
@@ -123,12 +124,12 @@ namespace RoadBuilderGame.UI.Editor
         });
 
         [MenuItem("Road Builder/UI/Build Menu Boards Only")]
-        public static void BuildBoardsOnly() => Rebuild("Rewards, Progress, Settings, Collection", () =>
+        public static void BuildBoardsOnly() => Rebuild("Calendar, Shop, Reward popup, Settings, Collection", () =>
         {
             var card = AssetDatabase.LoadAssetAtPath<GameObject>(ComponentsDir + "/CollectionCard.prefab").GetComponent<CollectionCard>();
             var tab = SaveComponent<CollectionTab>(BuildTab(), "CollectionTab");
-            Save(BuildRewards(), "RewardsScreen"); Save(BuildProgressHub(), "ProgressHubScreen");
-            Save(BuildSettings(), "SettingsScreen"); Save(BuildCollection(card, tab), "CollectionScreen");
+            Save(BuildCalendar(), "CalendarScreen"); Save(BuildShop(), "ShopScreen"); Save(BuildRewardPopup(), "RewardPopup");
+            Save(BuildSettings(), "SettingsScreen"); Save(BuildLegal(), "LegalScreen"); Save(BuildCollection(card, tab), "CollectionScreen");
         });
     }
 }

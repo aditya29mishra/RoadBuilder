@@ -182,6 +182,14 @@ namespace RoadBuilderGame.Tests
         }
 
         [Test]
+        public void R21b_Bounce_NeverThrowsTheCarOffTheStartLine()
+        {
+            var rt = Rt(new FakeRoad(), Set(S(SurfaceModuleKind.Bounce, 5f, 0.6f))); float early = 0f, later = 0f;
+            for (float x = 0f; x < 40f; x += 0.4f) { rt.Tick(0.05f, Car(x), 8f); if (x <= 6f) early += rt.Out.Impulse; else later += rt.Out.Impulse; }
+            Assert.AreEqual(0f, early, 0f, "entry platform"); Assert.Greater(later, 0f, "the bounce works after it");
+        }
+
+        [Test]
         public void R22_Cloud_DissolvesTwoSecondsAfterContactEvenWhenTheCarMovedOn()
         {
             var road = new FakeRoad(); var rt = Rt(road, Set(S(SurfaceModuleKind.Dissolve, 2f, 0f)));

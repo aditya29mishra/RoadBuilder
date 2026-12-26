@@ -10,12 +10,11 @@ namespace RoadBuilderGame.Tests
         private static UpgradeTreeSO Tree() => ScriptableObject.CreateInstance<UpgradeTreeSO>();
         private static ProgressionTuningSO Tun() => ScriptableObject.CreateInstance<ProgressionTuningSO>();
 
-        [Test] public void Hooks_IncrementTheGateCounters_AndOpenTheGate()
+        [Test] public void Hooks_IncrementTheCounters()
         {
-            var p = new PlayerProfile { lifetimeDistance = 3000f }; var g = ScriptableObject.CreateInstance<WorldGateSO>();
-            Assert.IsFalse(GateService.World(p, g, "world-desert").ExtraMet);
+            var p = new PlayerProfile();
             ProgressionEvents.Record(p, ProgressionEvent.MonsterReached);
-            Assert.IsTrue(GateService.World(p, g, "world-desert").ExtraMet);
+            Assert.AreEqual(1, p.Counter("gate:FirstMonster"));
             for (int i = 0; i < 3; i++) ProgressionEvents.Record(p, ProgressionEvent.MissionCompleted);
             ProgressionEvents.Record(p, ProgressionEvent.BossReached);
             ProgressionEvents.Record(p, ProgressionEvent.StageEventCompleted, 10);
@@ -59,27 +58,25 @@ namespace RoadBuilderGame.Tests
         [Test] public void UpgradeCost_PerVehicle_Scales_AndBuyUsesIt()
         {
             var t = Tree();
-            Assert.AreEqual(500, t.Cost(0, "vehicle-car")); Assert.AreEqual(400, t.Cost(0, "vehicle-bicycle")); Assert.AreEqual(750, t.Cost(0, "vehicle-tank"));
+            Assert.AreEqual(100, t.Cost(0, "vehicle-car")); Assert.AreEqual(80, t.Cost(0, "vehicle-bicycle")); Assert.AreEqual(150, t.Cost(0, "vehicle-tank"));
             Assert.AreEqual(-1, t.Cost(5, "vehicle-tank"));
-            var p = new PlayerProfile { coins = 749 };
+            var p = new PlayerProfile { coins = 149 };
             Assert.IsFalse(UpgradeService.TryBuy(p, "vehicle-tank", UpgradeBranch.Shield, t));
-            p.coins = 750; Assert.IsTrue(UpgradeService.TryBuy(p, "vehicle-tank", UpgradeBranch.Shield, t));
+            p.coins = 150; Assert.IsTrue(UpgradeService.TryBuy(p, "vehicle-tank", UpgradeBranch.Shield, t));
             Assert.AreEqual(1, UpgradeService.Level(p, "vehicle-tank", UpgradeBranch.Shield)); Assert.AreEqual(0, p.coins);
         }
 
-        [Test] public void GateText_ShowsRequirement_OwnedAndUngatedStayOpen()
+        [Test] public void GateText_ShowsPrice_OwnedAndUngatedStayOpen()
         {
             var g = ScriptableObject.CreateInstance<WorldGateSO>(); var p = new PlayerProfile();
-            Assert.AreEqual("REACH 1000 m", GateText.World(p, g, "world-desert"));
-            p.lifetimeDistance = 1500f; Assert.AreEqual("MEET THE ROAD-EATER", GateText.World(p, g, "world-desert"));
-            ProgressionEvents.Record(p, ProgressionEvent.MonsterReached); Assert.AreEqual("2000 COINS", GateText.World(p, g, "world-desert"));
+            Assert.AreEqual("3500 COINS", GateText.World(p, g, "world-desert"));
             Assert.IsTrue(GateText.WorldLocked(p, g, "world-desert"));
-            Assert.IsFalse(GateText.WorldLocked(p, g, "world-rolling-hills"));          // free and met
+            Assert.IsFalse(GateText.WorldLocked(p, g, WorldGateSO.StartWorld));          // free and met
             Assert.IsFalse(GateText.WorldLocked(p, g, "world-not-in-table"));             // not in the table (every catalogue world is gated now)
             p.unlockedWorldIds.Add("world-moon"); Assert.AreEqual("", GateText.World(p, g, "world-moon"));   // owned stays unlocked
             Assert.IsFalse(GateText.WorldLocked(p, g, "world-moon"));
             var v = ScriptableObject.CreateInstance<VehicleGateSO>();
-            Assert.AreEqual("REACH 8000 m", GateText.Vehicle(p, v, "vehicle-tank")); Assert.AreEqual("", GateText.Vehicle(p, v, "vehicle-car"));
+            Assert.AreEqual("", GateText.Vehicle(p, v, "vehicle-car"));
         }
 
         [Test] public void Daily_MatrixFilter_SkipsForbiddenPairs_RewardUnchanged()

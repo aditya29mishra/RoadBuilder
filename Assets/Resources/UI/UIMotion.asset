@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfdd89bb654fa4604a12afb4b2b0bac9, type: 3}
+  m_Name: UIMotion
+  m_EditorClassIdentifier: RB.UI::RoadBuilderGame.UI.UIMotionSO
+  wipeCover: 0.22
+  wipeReveal: 0.26
+  wipeOverscan: 0.03
+  wipeMaxSqueeze: 1.6
+  wipeBrushHeight: 0.5
+  bootLeave: 0.55
+  bootMinShow: 2.4
+  bootReadyTimeout: 4
+  bootTimeout: 30
+  introLogoAt: 0.15
+  introLogoTime: 0.5
+  introLogoDrop: 420
+  introButtonsAt: 0.35
+  introButtonGap: 0.08
+  introButtonTime: 0.32
+  introPlayAt: 1
+  introPlayTime: 0.4
+  introPlayOvershoot: 2.6
+  introSeenAt: 1.75
+  homeLogoTime: 0.35
+  homeLogoDrop: 160
+  homeButtonsAt: 0.04
+  homeButtonGap: 0.03
+  homeButtonTime: 0.26
+  homeButtonScale: 0.7
+  playBreatheScale: 1.035
+  playBreatheTime: 0.95
+  lifeEvery: 5
+  sparkleTime: 0.7
+  sparkleSpots:
+  - {x: -0.4, y: 0.22}
+  - {x: 0.28, y: 0.3}
+  - {x: 0.44, y: -0.12}
+  - {x: -0.12, y: 0.34}
+  dotWiggleDegrees: 22
+  dotWiggleTime: 0.6
+  coinCountTime: 0.6
+  coinCountDelay: 0.35
+  coinIconPop: 0.35
+  gearTurnTime: 0.5
+  levelBubbleTime: 3
+  rewardPopupDelay: 0.25
+  rewardPopupAfterTap: 0.6
+  giftDrop: 0.4
+  giftBubbleGap: 0.14
+  giftBubbleTime: 0.3
+  giftRayTurn: 14
+  hudSlideTime: 0.34
+  hudSlideDistance: 260
+  readyPopTime: 0.22
+  readyGrace: 1.5
+  goPopTime: 0.16
+  goHold: 0.4
+  goHoldRetry: 0.18
+  goFade: 0.22
+  goScaleFrom: 1.7
+  resultVeilTime: 0.2
+  resultPanelTime: 0.32
+  resultPanelSlide: 260
+  resultPanelFade: 0.16
+  resultStarsAt: 0.5
+  resultStarGap: 0.16
+  resultDistanceAt: 0.24
+  resultCoinsAt: 0.55
+  resultGemsAt: 0.95
+  resultPopTime: 0.24
+  countMin: 0.4
+  countMax: 1.1
+  metresPerSecond: 700
+  coinsPerSecond: 160
+  resultTapSkipAfter: 0.7
+  stampAt: 0.45
+  stampTime: 0.17
+  stampScaleFrom: 2.6
+  stampShakeTime: 0.28
+  stampShake: 14
+  confettiTime: 1.1
+  confettiReach: 560
+  confettiFall: 620
+  confettiSpin: 540

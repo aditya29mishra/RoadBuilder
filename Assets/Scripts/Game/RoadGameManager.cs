@@ -16,14 +16,10 @@ namespace RoadBuilderGame
         [SerializeField] private BackgroundDirector _background;
         [SerializeField] private SoundManager _soundManager;
         [SerializeField] private ParticleManager _particleManager;
-        [SerializeField] private EventSystem _eventSystem;
+        [SerializeField, Tooltip("Parent of every pickup.")] private Transform _pickupRoot;
+        [SerializeField] private RoadTipMarker _tipMarker;
 
         [Header("Gameplay Dynamics")]
-        public float baseStartSpeed = 4.2f;
-        public float baseMaxSpeed = 11.5f;
-        public float speedGainPerMetre = 0.02f;
-        public float cameraSize = 7.0f;
-
         [Header("Home framing (menu only)")]
         [Tooltip("Half of the view height on Home in landscape; smaller shows a bigger car.")] public float homeHalfHeight = 3.3f;
         [Tooltip("Home never shows less than this half width in landscape.")] public float homeHalfWidth = 5.4f;
@@ -41,7 +37,6 @@ namespace RoadBuilderGame
         [Tooltip("How far below the middle the road lies (share of the half height).")] public float showcaseRoadLow01 = 0.27f;
         public float showcaseRoadLowPortrait01 = 0.28f;
         public float dragSpacing = 0.28f;
-        public float fallDistance = 7.0f;
         public float flipLoseTime = 1.3f;
 
         [Header("Ink & Economy")]
@@ -50,7 +45,7 @@ namespace RoadBuilderGame
         public float inkCostPerMeter = 1.2f;
         public int maxLives = 3;
         public int currentLives = 3;
-        public int totalCoins = 150;
+        public int totalCoins;
         public int sessionCoins = 0;
 
         [Header("Player Upgrades")]
@@ -69,6 +64,7 @@ namespace RoadBuilderGame
         private int _powerKey = -1;
         private string _powerText = "";
         private PlayerProfile _profile;
+        private GroundFall _fall;
         private bool _soundEnabled = true;
         private AudioDirector _audio;
         private MeteorSpawner _meteors;
@@ -121,6 +117,10 @@ namespace RoadBuilderGame
         private BrushController _brush;
         private PickupSpawner _pickups;
         private GameCameraRig _cameraRig;
+        private CarFeel _feel;
+        private StuckWatch _stuck;
+        private readonly RunIntro _intro = new RunIntro();      // the held start of a run
+        private HomeArrival _arrival;                           // the showcase car drives in on the first Home
 
         [Header("Smooth Brush Settings")]
         [Tooltip("Higher values follow finger faster; lower values create silkier macro curves")]
@@ -150,72 +150,15 @@ namespace RoadBuilderGame
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            // 1. Ensure Camera is assigned or found
-            if (_cam == null) _cam = Camera.main;
-            if (_cam == null)
-            {
-                var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
-                _cam = camGo.AddComponent<Camera>();
-            }
+            // Every scene object is assigned in the Inspector (Main scene). Nothing is searched for or created here.
+            _tuning = GameplayTuning.Load();
             _cam.orthographic = true;
-            _cam.orthographicSize = cameraSize;
+            _cam.orthographicSize = _tuning.cameraHalfHeight;
             _cam.clearFlags = CameraClearFlags.SolidColor;
-
-            // 2. Ensure EventSystem exists with both modern and legacy input modules for clicks!
-            if (_eventSystem == null) _eventSystem = FindAnyObjectByType<EventSystem>();
-            if (_eventSystem == null)
-            {
-                var esGo = new GameObject("EventSystem");
-                _eventSystem = esGo.AddComponent<EventSystem>();
-                esGo.AddComponent<InputSystemUIInputModule>();
-                esGo.AddComponent<StandaloneInputModule>();
-            }
-            else
-            {
-                if (_eventSystem.GetComponent<InputSystemUIInputModule>() == null)
-                {
-                    _eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
-                }
-                if (_eventSystem.GetComponent<StandaloneInputModule>() == null)
-                {
-                    _eventSystem.gameObject.AddComponent<StandaloneInputModule>();
-                }
-            }
-
-            // 3. Ensure Managers exist
-            if (_soundManager == null) _soundManager = FindAnyObjectByType<SoundManager>();
-            if (_soundManager == null)
-            {
-                var smGo = new GameObject("SoundManager");
-                _soundManager = smGo.AddComponent<SoundManager>();
-            }
             _soundManager.Init();
-
-            if (_particleManager == null) _particleManager = FindAnyObjectByType<ParticleManager>();
-            if (_particleManager == null)
-            {
-                var pmGo = new GameObject("ParticleManager");
-                _particleManager = pmGo.AddComponent<ParticleManager>();
-            }
             _particleManager.Init();
-
-            // 4. Ensure RoadBuilder exists
-            if (_road == null) _road = FindAnyObjectByType<RoadBuilder>();
-            if (_road == null)
-            {
-                var rGo = new GameObject("Road");
-                _road = rGo.AddComponent<RoadBuilder>();
-            }
             _roadMaterial = new PhysicsMaterial2D("Road") { friction = 1.25f, bounciness = 0f };
             _road.Init(_roadMaterial);
-
-            // 5. Ensure the background director exists
-            if (_background == null) _background = FindAnyObjectByType<BackgroundDirector>();
-            if (_background == null)
-            {
-                var bgGo = new GameObject("Background");
-                _background = bgGo.AddComponent<BackgroundDirector>();
-            }
             _background.Init();
 
             _brush = new BrushController(_cam, _road)
@@ -227,12 +170,11 @@ namespace RoadBuilderGame
                     UpdateInkUI();
                 }
             };
-            _tuning = GameplayTuning.Load();
             _run = new RunDirector(_tuning);
             _run.Bonus += OnRunBonus;
             _audio = new AudioDirector();
             _audio.Bind(_run);
-            _pickups = new PickupSpawner(_road)
+            _pickups = new PickupSpawner(_road, PickupSetSO.Load(), _pickupRoot)
             {
                 Tuning = _tuning,
                 Ink01 = () => maxInk > 0f ? currentInk / maxInk : 1f,
@@ -240,7 +182,10 @@ namespace RoadBuilderGame
                 InkPerMeter = () => inkCostPerMeter * _trackInk * _vp.ink,
                 NeedsHeart = () => currentLives < maxLives
             };
-            _cameraRig = new GameCameraRig(_cam, _background);
+            _cameraRig = new GameCameraRig(_cam, _background, _tuning);
+            _feel = new CarFeel(_tuning, _cameraRig, _audio);
+            _arrival = new HomeArrival(_tuning, _feel);
+            _stuck = new StuckWatch(_tuning);
             _meteors = new MeteorSpawner(_road, _tuning);
             _meteors.Warned += () => _audio.MeteorWarning();
             _meteors.NearMissed += () => { if (!_stageOn) _run.NearMiss(); };      // stage mode pays through the near-miss ledger instead
@@ -254,7 +199,7 @@ namespace RoadBuilderGame
             _surf.Debris = (p, c, n) => { if (ParticleManager.Instance == null) return; if (_road.TryGetRoadYAtX(p.x, out float ry)) p.y = ry + 0.3f; ParticleManager.Instance.SpawnBurst(p, c, n); };
             ProjectileSurfaceHooks.Current = new SurfaceProjectileHook(_surf);
             _surf.FragileBroken = () => { if (!_runEnding) ProgressionEvents.Record(_profile, ProgressionEvent.FragileBroken); };
-            if (_tuning != null && _tuning.cheatsEnabled) gameObject.AddComponent<CheatPanel>().Init(this);   // cheat/dev panel: must be off (cheatsEnabled false) in a release build, see PLAY_STORE_READINESS.md
+            if (_tuning.cheatsEnabled && Debug.isDebugBuild) gameObject.AddComponent<CheatPanel>().Init(this);   // cheat/dev panel: must be off (cheatsEnabled false) in a release build, see PLAY_STORE_READINESS.md
 
             VehicleEconomy.SyncCatalog(AssetCatalog.Load(), VehicleGateSO.Load());   // blueprint D2 prices into the catalogue (idempotent)
             LoadPlayerData();
@@ -262,8 +207,10 @@ namespace RoadBuilderGame
             _tree = UpgradeTreeSO.Load(); _prog = ProgressionTuningSO.Load(); _worldGates = WorldGateSO.Load(); _vehicleGates = VehicleGateSO.Load();
             _surfaceGates = SurfaceGateSO.Load(); _vehicleProfiles = VehicleProfileSO.Load();
             Cosmetics.Reconcile(_profile, _prog);
-            _hub = new ProgressionController(_profile) { Purchases = FakePurchaseService.CreateDefault() };
+            _hub = new ProgressionController(_profile);
             _offers = new AdOffers(_profile, _prog, AdOffers.CreateDefaultService(), null);
+            _offers.ReadyChanged += OnAdReady;
+            LiveConfig.Changed += OnLiveConfig;
             _meta.EnsureMissions();
             SetupSecrets();
             ApplyWorld();
@@ -307,10 +254,10 @@ namespace RoadBuilderGame
             float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 1.777f;
             if (_state == ScreenState.HomeDashboard && _car != null) { FrameHome(aspect); return; }
             if (_homePainter != null) _homePainter.Hide();
-            if ((_state == ScreenState.GarageMenu || _state == ScreenState.StageSelect) && _car != null) { FrameShowcase(aspect); return; }
+            if ((_state == ScreenState.GarageMenu || _state == ScreenState.StageSelect || _state == ScreenState.Shop) && _car != null) { FrameShowcase(aspect); return; }
             if (_background != null) _background.ResetRestY();
             // Reference aspect is 16:9 (1.777). If narrower than 1.5, expand orthographicSize proportionally.
-            _cam.orthographicSize = aspect < 1.5f ? Mathf.Clamp(cameraSize * (1.5f / Mathf.Max(0.45f, aspect)), cameraSize, 13.5f) : cameraSize;
+            _cam.orthographicSize = aspect < 1.5f ? Mathf.Clamp(_tuning.cameraHalfHeight * (1.5f / Mathf.Max(0.45f, aspect)), _tuning.cameraHalfHeight, 13.5f) : _tuning.cameraHalfHeight;
         }
 
         private const float HomeRoadLength = 40f;            // whole 2 m steps, so the road ends exactly where the brush starts
@@ -325,6 +272,7 @@ namespace RoadBuilderGame
             _cam.orthographicSize = halfH;
             float camX = halfW * homeCarLeft01;
             float roadEnd = camX + halfW * (portrait ? homeRoadEndPortrait01 : homeRoadEnd01);
+            _road.Ground.TipLength = RoadGround.MenuTip;
             _road.ResetRoad(roadEnd - HomeRoadLength, roadEnd + 0.01f, 0f);
             _cam.transform.position = new Vector3(camX, halfH * (portrait ? homeRoadLowPortrait01 : homeRoadLow01), -10f);
             _background.RestY = _cam.transform.position.y;
@@ -376,7 +324,7 @@ namespace RoadBuilderGame
                 || (pickedVehicle.cost > 0 && !_unlockedVehicleIds.Contains(_selVehicleId)))
                 _selVehicleId = "vehicle-car";
             if (string.IsNullOrEmpty(_selSurfaceId)) _selSurfaceId = "surface-asphalt";
-            if (string.IsNullOrEmpty(_selWorldId)) _selWorldId = SelectedTheme == EnvironmentTheme.Desert ? "world-desert" : (SelectedTheme == EnvironmentTheme.CyberNight ? "world-night-city" : "world-rolling-hills");
+            if (string.IsNullOrEmpty(_selWorldId)) _selWorldId = WorldGateSO.StartWorld;
             AudioListener.volume = _soundEnabled ? 1f : 0f;
         }
 
@@ -391,13 +339,15 @@ namespace RoadBuilderGame
         private SurfaceGateSO _surfaceGates;
         private VehicleProfileSO _vehicleProfiles;
         private ProgressionController _hub;
-        private VehicleStats _vp = VehicleStats.Identity;   // strength and weakness of the vehicle in the run (VehicleProfile + scrap reinforce)
+        private VehicleStats _vp = VehicleStats.Identity;   // strength and weakness of the vehicle in the run (VehicleProfile)
         private AdOffers _offers;
         // Daily challenge run and post-run offers (section D part 2)
         private bool _dailyActive, _reviving, _canRevive, _runDoubled, _finishedRun;
         private DailyChallengeDef _daily;
         private string _dailySavedVehicle = "", _dailySavedWorld = "";
         private float _deathDistance;
+        private float _creditedDistance;      // metres of this run that an earlier settlement (before a revive) already counted
+        private bool _settled; private int _runSerial;      // a run is settled once; an ad result belongs to one run
 
         private string _vkKey; private int _vkEnum = -1;     // cached so the per-frame surface sample builds no string
         private string VehicleKey()
@@ -453,9 +403,14 @@ namespace RoadBuilderGame
             _previousState = _state;
             _state = newState;
             _stateTime = 0f;
+            if (newState != ScreenState.HomeDashboard && Model.FirstHome) HomeIntroSeen();      // left before the entrance was over
+            if (newState != ScreenState.Playing) _intro.Cancel();
+            if (newState != ScreenState.HomeDashboard) _secrets?.LeaveHome();
+            if (newState != ScreenState.GameOver) _cameraRig.EndGameOver();
             if (newState != ScreenState.HomeDashboard) ApplyCameraSize();      // leave the close Home framing
             if (newState != ScreenState.Playing)
             {
+                _tipMarker.Hide();
                 ApplyTimeScale(1f); Collectible.MagnetTarget = null; Collectible.RepelTarget = null;
                 if (newState != ScreenState.GameOver) EndDaily();
                 EndStageRun(StageRunOutcome.Quit);       // no-op when the run already ended as Died
@@ -465,6 +420,7 @@ namespace RoadBuilderGame
             {
                 case ScreenState.HomeDashboard:
                     SetupShowcaseCar();
+                    if (Model.FirstHome && !_arrival.Played) _arrival.Begin(_car);
                     if (SoundManager.Instance) SoundManager.Instance.SetEngineRunning(false, 0f);
                     SyncModel();
                     break;
@@ -484,12 +440,19 @@ namespace RoadBuilderGame
                     SyncModel();
                     break;
 
-                case ScreenState.Rewards:
+                case ScreenState.Calendar:
+                    SyncModel();
+                    break;
+
+                case ScreenState.Shop:
+                    SetupShowcaseCar();
                     SyncModel();
                     break;
 
                 case ScreenState.GameOver:
                     if (_car != null) _car.Freeze();
+                    _cameraRig.BeginGameOver(_car);
+                    if (_car != null && _car.Driver != null) { if (Model.LastRun.newBest || _finishedRun) _car.Driver.Cheer(_tuning.driverCheerSeconds); else _car.Driver.Dizzy(_tuning.driverDizzySeconds); }
                     if (SoundManager.Instance) SoundManager.Instance.SetEngineRunning(false, 0f);
                     _audio?.GameOver(Model.LastRun.newBest);
                     SyncModel();
@@ -498,6 +461,7 @@ namespace RoadBuilderGame
 
             _audio?.OnScreen(newState, _selWorldId);
             Model.SetScreen(newState);
+            if (newState == ScreenState.Playing && _intro.Held && _intro.Announced) Model.RaiseRunReady(_intro.Seconds);      // after the screen change, so the HUD is there to hear it
         }
 
         private void CleanupAllCars()
@@ -507,18 +471,15 @@ namespace RoadBuilderGame
                 Destroy(_car.gameObject);
                 _car = null;
             }
-            var existingCars = FindObjectsByType<RoadCar>(FindObjectsSortMode.None);
-            foreach (var c in existingCars)
-            {
-                if (c != null) Destroy(c.gameObject);
-            }
         }
 
         private void SetupShowcaseCar()
         {
+            _arrival.Cancel();
             CleanupAllCars();
             ApplySurface();
             _cheatRunway = false;
+            _road.Ground.TipLength = RoadGround.PlayTip;
             _road.ResetRoad(-15f, 25f, 0f);
             _car = CreateSelectedCar(new Vector2(0f, 1.2f));
             _car.MotorOn = false;
@@ -528,6 +489,9 @@ namespace RoadBuilderGame
             ApplyCameraSize();        // Home, Garage and Worlds have their own closer framing
         }
 
+        private const float StartRoadEndX = 12f;
+        private float _runBeganAt;      // game time, so a pause is not counted
+
         private void StartGameplaySession()
         {
             CleanupAllCars();
@@ -535,15 +499,17 @@ namespace RoadBuilderGame
             ApplyWorld();
             ApplySurface();
             _cheatRunway = false;
-            _road.ResetRoad(-20f, 12f, 0f);
+            _road.Ground.TipLength = RoadGround.PlayTip;
+            _road.ResetRoad(-20f, StartRoadEndX, 0f);
 
             _car = CreateSelectedCar(new Vector2(-2f, 1.2f));
             _car.MotorOn = true;
+            _feel.Bind(_car); _stuck.Reset(_car != null ? _car.Body.position.x : 0f);
 
             // Apply Upgrades:
             RefreshUpgradeLevels();
             float engineBonus = _engineBonus = _tree.Bonus(UpgradeBranch.Engine, _upgradeKey, engineLevel);
-            _car.TargetSpeed = (baseStartSpeed + engineBonus) * _car.SpeedMultiplier * _trackSpeed;
+            _car.TargetSpeed = (_tuning.startSpeed + engineBonus) * _car.SpeedMultiplier * _trackSpeed;
             _car.maxTorquePerWheel += _tree.Bonus(UpgradeBranch.Suspension, _upgradeKey, suspensionLevel);
             _vp = VehicleEconomy.Effective(_profile, _prog, _vehicleProfiles, _upgradeKey);
             VehicleEconomy.Active = _vp; ProgressionEvents.ActiveVehicle = _upgradeKey;
@@ -560,6 +526,7 @@ namespace RoadBuilderGame
             if (ParticleManager.Instance != null) ParticleManager.Instance.SetArt(VehicleArt);   // bursts use the neutral white smooth star, tinted per burst
             _pickups.Art = VehicleArt;   // gameplay sprites are smooth in every world (each piece falls back to its original when no smooth version exists)
             _pickups.Reset(16f);
+            if (!_reviving) _pickups.PlaceOpening(_startX);
             _brush.Cancel();
             currentLives = maxLives;
             sessionCoins = 0;
@@ -572,20 +539,56 @@ namespace RoadBuilderGame
             _powerKey = -1;
             BeginStageRun(_previousState == ScreenState.GameOver);
             _secrets.BeginRun(_selWorldId, _startX, (uint)UnityEngine.Random.Range(1, int.MaxValue));
-            if (_reviving) { _reviving = false; if (_stage.Active) { JumpRun(_deathDistance); currentLives = 1; } }
+            GameAnalytics.RunStart(VehicleKey(), _selWorldId, _dailyActive, _reviving); _runBeganAt = Time.time;
+            _creditedDistance = 0f; _settled = false; _runSerial++;
+            if (_reviving) { _reviving = false; if (_stage.Active) { JumpRun(_deathDistance); currentLives = 1; _creditedDistance = _deathDistance; _run.ResumeFrom(_deathDistance); } }
 
             UpdateHeartsUI();
             UpdateInkUI();
             if (SoundManager.Instance) SoundManager.Instance.SetEngineRunning(true, 0.2f);
-            _audio?.RunStart();
+            _intro.Begin(_previousState, _tuning.startHoldSeconds, _tuning.retryHoldSeconds);
+            _car.Held = true;
+            _cameraRig.BeginRun(_intro.Seconds);
             _cameraRig.Snap(_car);
         }
+
+        private const string DrewRoad = "drew-road";
+        /// <summary>True until the player has drawn a few metres of road for the first time in their life (saved with the run).</summary>
+        private bool Teaching()
+        {
+            if (_profile.Counter(DrewRoad) > 0) return false;
+            if (_road.FrontierMaxX < StartRoadEndX + _tuning.lessonDoneMetres) return true;
+            _profile.AddCounter(DrewRoad, 1); return false;
+        }
+
+        /// <summary>The car waits at the start line: the player can already draw and spend ink; distance, timers, hazards, the stage director and the stuck watch stand still.</summary>
+        private void TickHold(float carX)
+        {
+            _pickups.Tick(carX);
+            float ink01 = maxInk > 0f ? currentInk / maxInk : 1f, inkPerMetre = _brush.InkCostPerMeter;
+            _tipMarker.Lesson = Teaching(); _tipMarker.Tick(ink01, inkPerMetre > 0.01f ? currentInk / inkPerMetre : 99f, _brush.IsDrawing);
+            _audio.InkLevel(ink01);
+            if (SoundManager.Instance) SoundManager.Instance.SetEngineRunning(true, Mathf.Lerp(0.2f, _tuning.startRev01, _intro.Progress01));
+            SyncHud();
+        }
+
+        /// <summary>GO: the car is let go with its normal speed.</summary>
+        private void ReleaseCar()
+        {
+            _car.Held = false; _car.HeadHit = false;
+            _stuck.Reset(_car.Body.position.x);
+            _feel.Kick(_car, _tuning.launchDustPuffs, -1f);
+            _audio?.RunStart();
+            Model.RaiseRunGo();
+        }
+
+        private void FixedUpdate() { _arrival.Step(Time.fixedDeltaTime); }
 
         private void Update()
         {
             _stateTime += Time.deltaTime;
             UpdateResponsiveLayout(force: false);
-            if (_state == ScreenState.HomeDashboard) TickHomeTickle();
+            if (_state == ScreenState.HomeDashboard) { _arrival.Tick(Time.deltaTime); TickHomeTickle(); }
 
             if (_state == ScreenState.Playing)
             {
@@ -603,9 +606,14 @@ namespace RoadBuilderGame
                 TickCheatRunway();
 
                 Vector2 carPos = _car.Body.position;
+                if (_intro.Held)
+                {
+                    if (!_intro.Tick(Time.deltaTime)) { TickHold(carPos.x); return; }
+                    ReleaseCar();
+                }
                 _distance = Mathf.Max(_distance, carPos.x - _startX);
-                float speedRatio = Mathf.InverseLerp(baseStartSpeed, baseMaxSpeed + _engineBonus, _car.TargetSpeed);
-                float baseTarget = Mathf.Min(baseMaxSpeed + _engineBonus, baseStartSpeed + _engineBonus + _distance * speedGainPerMetre * _vp.accel) * _trackSpeed * _vp.speed;
+                float speedRatio = Mathf.InverseLerp(_tuning.startSpeed, _tuning.maxSpeed + _engineBonus, _car.TargetSpeed);
+                float baseTarget = Mathf.Min(_tuning.maxSpeed + _engineBonus, _tuning.startSpeed + _engineBonus + _distance * _tuning.speedGainPerMetre * _vp.accel) * _trackSpeed * _vp.speed;
                 _fx.DistanceM = _distance;
                 if (_stage.Active)
                 {
@@ -633,28 +641,28 @@ namespace RoadBuilderGame
                 if (SoundManager.Instance) SoundManager.Instance.SetEngineRunning(true, speedRatio);
 
                 _pickups.Tick(carPos.x);
+                _feel.Tick(Time.deltaTime, _run.Boosting || _run.Frenzying);
+                float inkPerMetre = _brush.InkCostPerMeter;
+                _tipMarker.Lesson = Teaching(); _tipMarker.Tick(maxInk > 0f ? currentInk / maxInk : 1f, inkPerMetre > 0.01f ? currentInk / inkPerMetre : 99f, _brush.IsDrawing);
                 _meteors.Tick(Time.deltaTime, _car, _distance);
                 _audio.InkLevel(maxInk > 0f ? currentInk / maxInk : 1f);
                 if (_run.Frenzying) FrenzyTrail(carPos);
-                _secrets.Tick(Time.deltaTime, carPos, _distance, _car.IsGrounded, carPos.y < -6f);
+                bool touches = GroundFall.Touches(_car.LowestPoint, _car.IsGrounded);
+                bool hitGround = _fall.Tick(Time.deltaTime, touches, carPos.y, touches && _road.TryGetRoadYAtX(carPos.x, out _));
+                _secrets.Tick(Time.deltaTime, carPos, _distance, _car.IsGrounded, hitGround);
+
+                if (_stuck.Tick(Time.deltaTime, carPos.x, _car.Straddles(_road)) && _road.TryGetRoadYAtX(carPos.x, out float backY))
+                {
+                    _run.Interrupt(); _car.SetBackOnRoad(new Vector2(carPos.x, backY), Mathf.Max(3f, _car.TargetSpeed * 0.6f));
+                }
 
                 if (CheckFragileImpact()) return;                       // a hard hit while the Fragile Vehicle event runs
 
                 // Fail conditions:
-                // Only check chasm drop against a real road under or behind the car, or an absolute abyss floor (-12f)
-                float referenceFloorY = -4f;
-                if (_road.TryGetRoadYAtX(carPos.x, out float roadUnderCarY))
+                // The ground is the floor of the world: a car that reaches it has fallen off the road.
+                if (hitGround)
                 {
-                    referenceFloorY = roadUnderCarY;
-                }
-                else
-                {
-                    float nearbyLowest = _road.LowestY(carPos.x - 10f, carPos.x + 4f);
-                    if (nearbyLowest > -9.5f) referenceFloorY = nearbyLowest;
-                }
-
-                if (carPos.y < referenceFloorY - fallDistance || carPos.y < -12f)
-                {
+                    _car.RestOn(RoadGround.SurfaceY);
                     HandleLifeLoss("FELL INTO THE CHASM!");
                 }
                 else if (_car.HeadHit)
@@ -670,7 +678,7 @@ namespace RoadBuilderGame
                     }
                 }
 
-                _road.CullBefore(_cam.transform.position.x - cameraSize * _cam.aspect - 15f);
+                _road.CullBefore(_cam.transform.position.x - _cam.orthographicSize * _cam.aspect - 15f);
 
                 SyncHud();
             }
@@ -790,22 +798,27 @@ namespace RoadBuilderGame
 
         private void TriggerGameOver(string reason, bool finished = false, bool toMenu = false)
         {
+            if (_settled) return;                      // two causes in one frame, or a late callback: one run is paid once
+            _settled = true;
             RecordStageFail(finished, toMenu);
             bool cleared = finished || _sliceCleared;
             EndStageRun(finished ? StageRunOutcome.Finished : StageRunOutcome.Died);
+            float bestBefore = _bestScore;
             bool newBest = _distance > _bestScore;
             if (newBest) _bestScore = _distance;
             totalCoins += sessionCoins;
-            _meta.RecordRun(_run.Stats, _distance, _selVehicleId);
+            _meta.RecordRun(_run.Stats, _distance, _selVehicleId, _creditedDistance);
             RefreshUpgradeLevels();
             _profile.coins = totalCoins;   // mastery pays coins into the profile; keep the manager's balance authoritative
-            MasteryService.RecordDistance(_profile, _prog, VehicleKey(), _distance);
-            ProgressionEvents.RecordRunEnd(_profile, _prog, VehicleKey(), _distance, cleared, _run.Stats.cleanJumps, _run.Stats.nearMisses);
+            MasteryService.RecordDistance(_profile, _prog, VehicleKey(), Mathf.Max(0f, _distance - _creditedDistance));
+            PayFirstJourney();
+            ProgressionEvents.RecordRunEnd(_profile, _prog, VehicleKey(), _distance, cleared, _run.Stats.cleanJumps, _run.Stats.nearMisses, _creditedDistance);
             _offers.EndRun();
+            GameAnalytics.RunEnd(VehicleKey(), _selWorldId, _distance, Time.time - _runBeganAt, sessionCoins, toMenu ? "quit" : reason);
             _deathDistance = _distance; _finishedRun = finished;
             _canRevive = _stageOn && !finished && !toMenu;
             if (_dailyActive) DailyChallenge.SubmitScore(_profile, System.DateTime.UtcNow, Mathf.FloorToInt(_distance));
-            RunProgress.Record(_profile, _prog, _surfaceGates, new RunSummary { vehicleKey = VehicleKey(), worldId = _selWorldId, surfaceId = _selSurfaceId, distance = _distance, cleanJumps = _run.Stats.cleanJumps, nearMisses = _run.Stats.nearMisses, flips = _run.Stats.flips, coins = sessionCoins, finished = finished, daily = _dailyActive, utc = System.DateTime.UtcNow });
+            RunProgress.Record(_profile, _prog, _surfaceGates, new RunSummary { vehicleKey = VehicleKey(), worldId = _selWorldId, surfaceId = _selSurfaceId, distance = _distance, creditedDistance = _creditedDistance, cleanJumps = _run.Stats.cleanJumps, nearMisses = _run.Stats.nearMisses, flips = _run.Stats.flips, coins = sessionCoins, finished = finished, daily = _dailyActive, utc = System.DateTime.UtcNow });
             totalCoins = _profile.coins;
             SavePlayerData();
 
@@ -816,12 +829,25 @@ namespace RoadBuilderGame
                 coinsWon = sessionCoins,
                 totalCoins = totalCoins,
                 newBest = newBest,
+                bestBefore = bestBefore,
+                stars = RunResult.StarsFor(_distance, bestBefore, finished),
                 gems = _run.Stats.gems,
                 bonusCoins = _run.Stats.bonusCoins,
                 bonusLines = string.Join("\n", _run.Stats.lines)
             };
 
             SwitchScreen(toMenu ? ScreenState.HomeDashboard : ScreenState.GameOver);
+        }
+
+        /// <summary>The one-time welcome gift: paid when the lifetime distance first passes the first journey mark, so the first upgrade is always close.</summary>
+        private void PayFirstJourney()
+        {
+            const string Metres = "first-journey-metres", Paid = "first-journey-paid";
+            if (_profile.Counter(Paid) > 0) return;
+            _profile.AddCounter(Metres, Mathf.FloorToInt(Mathf.Max(0f, _distance - _creditedDistance)));
+            if (_profile.Counter(Metres) < _tuning.firstJourneyMetres) return;
+            _profile.AddCounter(Paid, 1); _profile.coins += _tuning.firstJourneyCoins; totalCoins = _profile.coins;
+            _run.Stats.lines.Add("FIRST JOURNEY  +" + _tuning.firstJourneyCoins); _run.Stats.bonusCoins += _tuning.firstJourneyCoins;
         }
 
         private void LateUpdate()
@@ -835,7 +861,7 @@ namespace RoadBuilderGame
             {
                 case Collectible.Type.Coin:
                     sessionCoins += _run.CollectCoin();
-                    if (SoundManager.Instance) SoundManager.Instance.PlayCoin();
+                    if (SoundManager.Instance) SoundManager.Instance.PlayCoin(_run.Combo);
                     if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(item.transform.position, new Color(1f, 0.85f, 0.2f), 12);
                     break;
                 case Collectible.Type.Heart:
@@ -846,13 +872,13 @@ namespace RoadBuilderGame
                     break;
                 case Collectible.Type.CoinGate:
                     _fx.TaxGatesCrossed++;                                  // Road Tax: this gate pays the next checkpoint
-                    if (SoundManager.Instance) SoundManager.Instance.PlaySfx("ring", 0.8f);
+                    if (SoundManager.Instance) SoundManager.Instance.PlaySfx("ring");
                     if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(item.transform.position, new Color(1f, 0.85f, 0.3f), 16);
                     break;
                 case Collectible.Type.Ink:
                     currentInk = Mathf.Min(maxInk, currentInk + _tuning.inkPickup);
                     UpdateInkUI();
-                    if (SoundManager.Instance) SoundManager.Instance.PlaySfx("ink", 0.8f);
+                    if (SoundManager.Instance) SoundManager.Instance.PlaySfx("ink");
                     if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(item.transform.position, new Color(0.6f, 0.2f, 0.9f), 14);
                     break;
                 default:      // gem and the power-ups
@@ -888,8 +914,11 @@ namespace RoadBuilderGame
                 case RunDirector.Cue.Boost:
                     _cameraRig?.Shake(0.15f, 0.3f);
                     break;
-                case RunDirector.Cue.NearMiss:
                 case RunDirector.Cue.Flip:
+                    if (ParticleManager.Instance) for (int i = 0; i < 3; i++) ParticleManager.Instance.SpawnBurst(p + Vector2.up * 0.6f, Color.HSVToRGB(0.12f + 0.3f * i, 0.65f, 1f), 9);
+                    if (_car.Driver != null) _car.Driver.Cheer(_tuning.driverCheerSeconds);
+                    break;
+                case RunDirector.Cue.NearMiss:
                     if (ParticleManager.Instance) ParticleManager.Instance.SpawnBurst(p + Vector2.up, new Color(0.4f, 1f, 0.9f), 14);
                     break;
             }
@@ -948,7 +977,6 @@ namespace RoadBuilderGame
             m.SelectedWorldId = _selWorldId;
             m.Gems = _profile != null ? _profile.gems : 0;
             m.BoostLevel = boostLevel;
-            m.Scrap = _profile != null ? _profile.scrap : 0;
             m.ShieldLevel = _shieldLevel;
             for (int i = 0; i < 5; i++) m.UpgradeCosts[i] = GameCatalog.UpgradeCost(m.LevelOf(i), _upgradeKey);
             SyncProgressionModel(m);
@@ -959,12 +987,12 @@ namespace RoadBuilderGame
                 m.DailyDay = _meta.NextDailyDay;
                 m.DailyCoins = _tuning.dailyCoins[Mathf.Clamp(m.DailyDay - 1, 0, _tuning.dailyCoins.Length - 1)];
                 m.DailyGems = m.DailyDay == 7 ? _tuning.dailyGemsOnLastDay : 0;
-                m.RewardsAvailable = _meta.AnythingToClaim();
+                m.CalendarWaiting = _meta.AnythingToClaim() || (_hub != null && _hub.CalendarWaiting());
                 var views = new MissionView[_profile.missions.Count];
                 for (int i = 0; i < views.Length; i++)
                 {
                     var ms = _profile.missions[i];
-                    views[i] = new MissionView { text = MetaProgress.Describe(ms), progress = ms.progress, target = ms.target, claimed = ms.claimed, rewardCoins = ms.rewardCoins, rewardGems = ms.rewardGems };
+                    views[i] = new MissionView { kind = (MissionKind)ms.kind, progress = ms.progress, target = ms.target, claimed = ms.claimed, rewardCoins = ms.rewardCoins, rewardGems = ms.rewardGems };
                 }
                 m.Missions = views;
                 int xp = _meta.Xp(string.IsNullOrEmpty(_selVehicleId) ? "vehicle-start" : _selVehicleId);
@@ -978,7 +1006,7 @@ namespace RoadBuilderGame
         private void SyncProgressionModel(GameModel m)
         {
             if (_profile == null) return;
-            m.LockText.Clear();
+            m.LockText.Clear(); m.Prices.Clear();
             var cat = AssetCatalog.Load();
             if (cat != null)
                 foreach (var e in cat.entries)
@@ -990,8 +1018,22 @@ namespace RoadBuilderGame
                     else if (e.kind == CatalogKind.Surface) t = GateText.Surface(_profile, _surfaceGates, e.id);
                     if (e.kind == CatalogKind.Vehicle) m.VehicleLines[e.id] = VehicleEconomy.ProfileLine(_vehicleProfiles, _vehicleGates, e.id);
                     if (t.Length > 0) m.LockText[e.id] = t;
+                    if (e.kind == CatalogKind.World && _worldGates.TryGet(e.id, out var wg)) m.Prices[e.id] = wg.coins;
+                    else if (e.kind == CatalogKind.Surface && _surfaceGates.TryGet(e.id, out var sg)) m.Prices[e.id] = sg.coins;
+                    else if (e.kind == CatalogKind.Vehicle) m.Prices[e.id] = e.cost;
                 }
-            if (_hub != null) { _hub.SelectedVehicle = _selVehicleId; m.HubWaiting = _hub.Waiting(); }
+            m.LockText.Remove(WorldRoads.DefaultFor(_selWorldId, SelectedTheme));      // the road a world brings along needs no key
+            if (_hub != null && _prog != null)
+            {
+                _hub.P = _profile; _hub.SelectedVehicle = _selVehicleId;
+                m.Rewards = _hub.Rewards(false);
+                m.Level = PlayerLevel.Of(_prog, _profile.lifetimeDistance);
+                m.LevelFrom = PlayerLevel.StartMetres(_prog, m.Level); m.LevelTo = PlayerLevel.StartMetres(_prog, m.Level + 1); m.LevelMetres = Mathf.FloorToInt(_profile.lifetimeDistance);
+                m.LevelGiftCoins = PlayerLevel.GiftCoins(_prog, m.Level + 1); m.LevelGiftGems = PlayerLevel.GiftGems(_prog, m.Level + 1);
+                m.WeeklyStamps = Mathf.Min(_profile.weeklyTokens, _prog.weeklyTokensNeeded); m.WeeklyStampsNeeded = _prog.weeklyTokensNeeded;
+                _hub.Calendar(m.Calendar); _hub.Shop(m.Shop);
+            }
+            m.Streak = _meta != null ? _meta.Streak : 0;
             var now = System.DateTime.UtcNow;
             var d = DailyChallenge.Build(now, _prog, _sliceLadder != null ? _sliceLadder.matrix : null);
             string key = DailyChallenge.DateKey(now);
@@ -1001,11 +1043,12 @@ namespace RoadBuilderGame
             m.DailyChallengeClaimed = today && _profile.dailyClaimed;
             m.DailyChallengeClaimable = DailyChallenge.CanClaim(_profile, now);
             m.DailyChallengeCoins = d.rewardCoins;
-            m.DailyChallengeInfo = m.DailyChallengeClaimed ? "DONE  BEST " + m.DailyChallengeBest + " m" : (m.DailyChallengeClaimable ? "CLAIM +" + d.rewardCoins : (m.DailyChallengeBest > 0 ? "BEST " + m.DailyChallengeBest + " m" : "+" + d.rewardCoins + " COINS"));
+            m.DailyChallengeWorldId = d.worldId; m.DailyChallengeVehicleId = d.vehicleId;
             bool over = _state == ScreenState.GameOver;
             m.OfferDouble = over && !_runDoubled && m.LastRun.coinsWon > 0 && _offers.CanOffer(AdPlacement.DoubleCoins);
             m.OfferRevive = over && _canRevive && _offers.CanOffer(AdPlacement.Revive);
             m.OfferExtraDaily = over && _profile.dailyClaimed && today && _offers.CanOffer(AdPlacement.ExtraDailyReward);
+            m.OfferGift = _state != ScreenState.Playing && _giftCoins > 0 && _offers.CanOffer(AdPlacement.DoubleGift);
             m.OfferDoubleLeft = _offers.Remaining(AdPlacement.DoubleCoins);
             m.OfferExtraDailyLeft = _offers.Remaining(AdPlacement.ExtraDailyReward);
         }
@@ -1014,7 +1057,7 @@ namespace RoadBuilderGame
         {
             var m = Model;
             m.Distance = _distance;
-            m.SpeedKmh = _car != null ? _car.TargetSpeed * 3.6f : 0f;
+            m.SpeedKmh = _car != null && !_car.Held ? _car.TargetSpeed * 3.6f : 0f;
             m.SessionCoins = sessionCoins;
             m.Lives = currentLives;
             m.MaxLives = maxLives;
@@ -1039,7 +1082,12 @@ namespace RoadBuilderGame
         private void OnDestroy()
         {
             if (GameServices.Actions == (IGameActions)this) GameServices.Actions = null;
+            if (_offers != null) _offers.ReadyChanged -= OnAdReady;
+            LiveConfig.Changed -= OnLiveConfig;
         }
+
+        private void OnLiveConfig() { if (_state != ScreenState.Playing) SyncModel(); }   // new gifts or ad limits were published
+        private void OnAdReady() { if (_state != ScreenState.Playing) SyncModel(); }      // an offer that was hidden can show now
 
         // ==================================================================== ACTIONS (IGameActions)
         public void StartRace()
@@ -1074,69 +1122,120 @@ namespace RoadBuilderGame
             ApplyWorld(); ApplySurface();
         }
 
-        public void ClaimDailyChallenge()
-        {
-            SavePlayerData();
-            if (DailyChallenge.Claim(_profile, System.DateTime.UtcNow, _prog, out _))
-            {
-                totalCoins = _profile.coins;
-                SavePlayerData();
-                if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
-            }
-            SyncModel();
-        }
-
         /// <summary>Optional rewarded offer from the result screen. The ad service decides if an ad exists; limits live in AdOffers; never while a run is active.</summary>
         public void WatchOffer(AdPlacement placement)
         {
+            if (placement == AdPlacement.DoubleGift) { DoubleGift(); return; }
             if (_state != ScreenState.GameOver || _offers == null) return;
             if (placement == AdPlacement.DoubleCoins && (_runDoubled || Model.LastRun.coinsWon <= 0)) return;
             if (placement == AdPlacement.Revive && !_canRevive) return;
             if (placement == AdPlacement.ExtraDailyReward && !_profile.dailyClaimed) return;
+            int serial = _runSerial, coins = Model.LastRun.coinsWon; bool used = false;
             _offers.TryOffer(placement, ok =>
             {
-                if (!ok) return;
-                if (placement == AdPlacement.DoubleCoins)
+                if (!ok || used) return;
+                GameAnalytics.AdReward(placement);
+                used = true;                                                                  // an ad SDK may call back twice
+                bool sameRun = serial == _runSerial && _state == ScreenState.GameOver;        // the player may have moved on while the ad ran
+                switch (placement)
                 {
-                    _runDoubled = true; totalCoins += Model.LastRun.coinsWon;
-                    var r = Model.LastRun; r.coinsWon *= 2; r.totalCoins = totalCoins; Model.LastRun = r;
-                    SavePlayerData();
+                    case AdPlacement.DoubleCoins:
+                        totalCoins += coins;                                                  // earned by watching: paid even if the screen changed
+                        if (sameRun) { _runDoubled = true; var r = Model.LastRun; r.coinsWon = coins * 2; r.totalCoins = totalCoins; Model.LastRun = r; }
+                        SavePlayerData();
+                        break;
+                    case AdPlacement.ExtraDailyReward:
+                        totalCoins += DailyChallenge.Build(System.DateTime.UtcNow, _prog).rewardCoins;
+                        if (sameRun) { var r = Model.LastRun; r.totalCoins = totalCoins; Model.LastRun = r; }
+                        SavePlayerData();
+                        break;
+                    default:
+                        if (!sameRun || !_canRevive) return;
+                        _canRevive = false; _reviving = true; SwitchScreen(ScreenState.Playing);
+                        return;
                 }
-                else if (placement == AdPlacement.ExtraDailyReward)
-                {
-                    totalCoins += DailyChallenge.Build(System.DateTime.UtcNow, _prog).rewardCoins;
-                    var r = Model.LastRun; r.totalCoins = totalCoins; Model.LastRun = r;
-                    SavePlayerData();
-                }
-                else { _canRevive = false; _reviving = true; SwitchScreen(ScreenState.Playing); return; }
                 SyncModel();
             });
         }
 
-        // ---- Progression hub (mastery, journey, daily, weekly, album, shop, unlocks, workshop): rows come from ProgressionController, actions change the profile.
-        public HubView BuildHub(HubPage page)
+        // ---- Outside a run: rewards in one tap, the calendar and the gem shop. ProgressionController changes the profile, the manager keeps the wallet in step.
+        private int _giftCoins;      // coins of the gift on show; a film can pay them once more
+
+        private void DoubleGift()
         {
-            if (_hub == null) return new HubView { page = page };
-            _profile.coins = totalCoins; _hub.P = _profile; _hub.SelectedVehicle = _selVehicleId; _hub.Matrix = _stage != null && _stage.Ladder != null ? _stage.Ladder.matrix : null;
-            return _hub.Build(page);
+            if (_state == ScreenState.Playing || _offers == null || _giftCoins <= 0 || Model.GiftAdBusy) return;
+            int coins = _giftCoins; bool used = false;
+            Model.GiftAdBusy = true;
+            bool started = _offers.TryOffer(AdPlacement.DoubleGift, ok =>
+            {
+                if (used) return;
+                used = true; Model.GiftAdBusy = false;
+                if (ok) { GameAnalytics.AdReward(AdPlacement.DoubleGift); _giftCoins = 0; totalCoins += coins; Model.GiftExtra = coins; SavePlayerData(); }
+                SyncModel();
+            });
+            if (!started) { Model.GiftAdBusy = false; SyncModel(); }
         }
 
-        public string HubAction(string action)
+        private void GiftGiven(int coins) { _giftCoins = Mathf.Max(0, coins); Model.GiftExtra = 0; SyncModel(); }
+
+        public bool PickUpCar(out CarOnScreen at)
         {
-            if (_hub == null || _state == ScreenState.Playing) return "";
-            SavePlayerData();                                   // pushes the manager's wallet and unlocked vehicles into the profile
+            at = default;
+            if (_state != ScreenState.GameOver || _car == null || _cam == null || !_car.gameObject.activeSelf) return false;
+            var b = _car.SeenBounds; if (b.size.x <= 0f) return false;
+            at.middle = _cam.WorldToViewportPoint(b.center);
+            at.width01 = Mathf.Max(b.size.x, b.size.y) / (2f * _cam.orthographicSize * _cam.aspect);
+            at.angle = _car.Body != null ? _car.Body.rotation : 0f;
+            _car.gameObject.SetActive(false);        // the next run or menu builds a new one
+            return true;
+        }
+
+        public RewardBundle TakeRewards()
+        {
+            var b = new RewardBundle(); if (_hub == null || _state == ScreenState.Playing) return b;
+            Settle(() => { b = _hub.Rewards(true); return b.Any; });
+            GiftGiven(b.coins);
+            return b;
+        }
+
+        public bool OpenCalendarDay(int day)
+        {
+            if (_hub == null || _state == ScreenState.Playing) return false;
+            int before = totalCoins;
+            bool opened = Settle(() =>
+            {
+                if (!_hub.OpenDay(day)) return false;
+                _meta.ClaimDaily(out _, out _);          // the first gift of the day also counts the day streak
+                return true;
+            });
+            if (opened) GiftGiven(totalCoins - before);
+            return opened;
+        }
+
+        public bool UseShopItem(string id)
+        {
+            if (_hub == null || _state == ScreenState.Playing || !Settle(() => _hub.UseShopItem(id))) return false;
+            if (_state == ScreenState.Shop) SetupShowcaseCar();        // the car on show wears it at once
+            return true;
+        }
+
+        private bool Settle(System.Func<bool> change)
+        {
+            SavePlayerData();                                   // pushes the manager's wallet into the profile
             _hub.P = _profile; _hub.SelectedVehicle = _selVehicleId;
-            string msg = _hub.Act(action, out var effect);
+            bool done = change();
             totalCoins = _profile.coins;
-            _unlockedVehicleIds.Clear();
-            if (_profile.unlockedVehicleIds != null) foreach (var id in _profile.unlockedVehicleIds) _unlockedVehicleIds.Add(id);
-            if (sportUnlocked) _unlockedVehicleIds.Add("vehicle-sports-car");
-            if (truckUnlocked) _unlockedVehicleIds.Add("vehicle-monster-truck");
-            if (msg.Length > 0 && SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
-            SavePlayerData();
-            SyncModel();
-            if (effect == HubEffect.StartDaily) StartDaily();
-            return msg;
+            if (done && SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
+            SavePlayerData(); SyncModel();
+            return done;
+        }
+
+        public void HomeVisible() { _arrival.HomeVisible(); }
+
+        public void HomeIntroSeen()
+        {
+            Model.EndFirstHome();
+            _arrival.Finish();
         }
 
         public void GoHome() { SwitchScreen(ScreenState.HomeDashboard); }
@@ -1145,7 +1244,7 @@ namespace RoadBuilderGame
 
         public void Boost()
         {
-            if (_car == null || _state != ScreenState.Playing || _paused) return;
+            if (_car == null || _state != ScreenState.Playing || _paused || _intro.Held) return;      // no boost is spent on a held car
             var result = _run.TryBoost(totalCoins + sessionCoins, out int paid);
             if (result == RunDirector.BoostResult.None) return;
             if (result == RunDirector.BoostResult.Refused)
@@ -1158,6 +1257,7 @@ namespace RoadBuilderGame
                 int fromRun = Mathf.Min(sessionCoins, paid);      // spend this run's coins first
                 sessionCoins -= fromRun;
                 totalCoins -= paid - fromRun;
+                Model.Coins = totalCoins;
             }
             _car.BoostKick(_car.TargetSpeed + _tuning.boostSpeedBonus);
             if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
@@ -1167,19 +1267,8 @@ namespace RoadBuilderGame
             SyncHud();
         }
 
-        public void OpenRewards() { SwitchScreen(ScreenState.Rewards); }
-
-        public void ClaimDaily()
-        {
-            SavePlayerData();
-            if (_meta.ClaimDaily(out int coins, out int gems))
-            {
-                totalCoins = _profile.coins;
-                SavePlayerData();
-                if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
-                SyncModel();
-            }
-        }
+        public void OpenCalendar() { SwitchScreen(ScreenState.Calendar); }
+        public void OpenShop() { SwitchScreen(ScreenState.Shop); }
 
         public void ClaimMission(int index)
         {
@@ -1192,32 +1281,6 @@ namespace RoadBuilderGame
                 if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
                 SyncModel();
             }
-        }
-
-        public void SelectOrUnlockVehicle()
-        {
-            if (IsCurrentVehicleUnlocked())
-            {
-                if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
-                SavePlayerData();
-            }
-            else
-            {
-                int cost = GameCatalog.VehicleCost(SelectedVehicle);
-                if (totalCoins >= cost)
-                {
-                    totalCoins -= cost;
-                    if (SelectedVehicle == VehicleType.SportCyan) sportUnlocked = true;
-                    if (SelectedVehicle == VehicleType.MonsterTruck) truckUnlocked = true;
-                    if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
-                    SavePlayerData();
-                }
-                else
-                {
-                    if (SoundManager.Instance) SoundManager.Instance.PlayCrash();
-                }
-            }
-            SyncModel();
         }
 
         public void UpgradeStat(int statIndex)
@@ -1277,7 +1340,8 @@ namespace RoadBuilderGame
                 if (!GateService.TryUnlockWorld(_profile, _worldGates, id)) { DenySelect(Req(entry, GateText.World(_profile, _worldGates, id))); return; }
                 totalCoins = _profile.coins;
             }
-            if (kind == CatalogKind.Surface && entry != null && GateText.SurfaceLocked(_profile, _surfaceGates, id))
+            bool worldsOwn = kind == CatalogKind.Surface && id == WorldRoads.DefaultFor(_selWorldId, SelectedTheme);
+            if (kind == CatalogKind.Surface && !worldsOwn && entry != null && GateText.SurfaceLocked(_profile, _surfaceGates, id))
             {
                 _profile.coins = totalCoins;
                 if (!GateService.TryUnlockSurface(_profile, _surfaceGates, id)) { DenySelect(Req(entry, GateText.Surface(_profile, _surfaceGates, id))); return; }
@@ -1309,11 +1373,12 @@ namespace RoadBuilderGame
             }
             if (kind == CatalogKind.Surface)
             {
-                _selSurfaceId = id; _surfChosen = true;
+                _selSurfaceId = worldsOwn ? "surface-asphalt" : id; _surfChosen = !worldsOwn;
                 ApplySurface();
             }
             else
             {
+                if (id != _selWorldId) { _surfChosen = false; _selSurfaceId = "surface-asphalt"; }      // every world brings its own road; the player may change it afterwards
                 _selWorldId = id;
                 ApplyWorld();
                 ApplySurface();   // the road follows the world's art style
@@ -1337,7 +1402,8 @@ namespace RoadBuilderGame
         {
             var e = CatalogVehicle();
             if (e == null) return RoadCar.Create(pos, SelectedVehicle, VehicleArt);   // vehicle art is independent of the world: smooth wherever a smooth version exists
-            var made = RoadCar.Create(pos, e.MakeRig(VehicleArt));
+            var rig = e.MakeRig(VehicleArt); rig.width *= _tuning.vehicleScale;
+            var made = RoadCar.Create(pos, rig);
             CosmeticApplier.Apply(made.gameObject, _profile, _prog, e.id);
             return made;   // Smooth worlds: smooth body and wheels for vehicles whose smooth art is ready; same size, mass, torque
         }
@@ -1389,7 +1455,7 @@ namespace RoadBuilderGame
             if (e != null && e.kind == CatalogKind.Surface && e.playable)
             {
                 _roadMaterial.friction = e.friction; _surfBaseFriction = e.friction;
-                _roadMaterial.bounciness = e.bounce;
+                _roadMaterial.bounciness = _tuning.carHops ? e.bounce : 0f;
                 SetSurfaceTuning(e);   // gameplay numbers always come from the selected surface, whatever strip is drawn
                 if (ApplyEntrySkin(e)) return;
             }
@@ -1653,6 +1719,7 @@ namespace RoadBuilderGame
 
         private void OnEaterCleared(bool timeout)
         {
+            _stagePresenter.Over("MON-EATER");
             var dv = timeout ? null : _eater.DefeatedVariant;
             var pay = dv != null ? HazardRewards.EaterDefeat(dv, _profile) : HazardRewards.Eater(_eaterData, _profile, timeout);
             if (dv != null) HazardRewards.RecordEaterDefeat(_profile, dv); else HazardRewards.RecordEater(_profile, timeout);
@@ -1756,7 +1823,7 @@ namespace RoadBuilderGame
                     if (ParticleManager.Instance && _car.Body != null) ParticleManager.Instance.SpawnBurst(_car.Body.position, new Color(0.65f, 0.85f, 0.3f), 14);
                 }
                 _car.WindAccel = new Vector2(_fx.WindAccelX, _fx.AccelY);
-                if (!Mathf.Approximately(_fx.BounceAdd, _bounceAdd)) { _roadMaterial.bounciness = Mathf.Max(0f, _roadMaterial.bounciness + _fx.BounceAdd - _bounceAdd); _bounceAdd = _fx.BounceAdd; }
+                if (_tuning.carHops && !Mathf.Approximately(_fx.BounceAdd, _bounceAdd)) { _roadMaterial.bounciness = Mathf.Max(0f, _roadMaterial.bounciness + _fx.BounceAdd - _bounceAdd); _bounceAdd = _fx.BounceAdd; }
             }
             Collectible.RepelTarget = _fx.CoinVacuum && _car != null && _car.Body != null ? _car.Body.transform : null;
             if (_fx.CoinVacuum) { Collectible.RepelRadius = _fx.VacuumRadius; Collectible.RepelSpeed = _fx.VacuumSpeed; }
@@ -1868,8 +1935,8 @@ namespace RoadBuilderGame
             if (_zone.Active) return baseTarget;
             if (o.DriveCut != _surfCut) { _surfCut = o.DriveCut; _car.MotorOn = !o.DriveCut; }
             var body = _car.Body;
-            if (o.Impulse > 0f) { var v = body.linearVelocity; v.y = Mathf.Max(v.y, 0f) + o.Impulse; body.linearVelocity = v; }
-            if (o.VerticalAccel != 0f) { var v = body.linearVelocity; v.y += o.VerticalAccel * dt; body.linearVelocity = v; }
+            if (o.Impulse > 0f && _tuning.carHops) { var v = body.linearVelocity; v.y = Mathf.Max(v.y, 0f) + o.Impulse; body.linearVelocity = v; }
+            if (o.VerticalAccel < 0f || (o.VerticalAccel > 0f && _tuning.carHops)) { var v = body.linearVelocity; v.y += o.VerticalAccel * dt; body.linearVelocity = v; }
             if (o.Torque != 0f) body.angularVelocity += o.Torque * dt;
             float fr = _surfBaseFriction * o.GripMul * _fx.FrictionMul;
             if (Mathf.Abs(_roadMaterial.friction - fr) > 0.02f) _roadMaterial.friction = fr;
@@ -1932,6 +1999,7 @@ namespace RoadBuilderGame
         public StageWorld2 DebugWorld2 => _w2;
         public bool DebugPlaying => _state == ScreenState.Playing && _car != null;
         public int DebugLives => currentLives;
+        public string DebugCoinSplit => _run.Stats.coins + " picked, " + _run.Stats.bonusCoins + " bonus, " + _run.Stats.frenzies + " frenzies";
         public int DebugSessionCoins { get => sessionCoins; set => sessionCoins = value; }
         public float DebugInk { get => currentInk; set => currentInk = value; }
         public float DebugMaxInk => maxInk;

@@ -93,7 +93,8 @@ namespace RoadBuilderGame.Tests
                 new[] { "EVT-FRAGILE", "EVT-METEOR" }, new[] { "EVT-FRAGILE", "EVT-CANYON" }, new[] { "MON-EATER", "BOS-ROB0" }, new[] { "MON-EATER", "EVT-TAX" },
             };
             foreach (var n in never) { Assert.IsTrue(m.TryGetPair(n[0], n[1], out var p), n[0] + "/" + n[1] + " has an entry"); Assert.AreEqual(StageCompatRule.Forbid, p.rule, n[0] + "/" + n[1]); }
-            int pool = l.eventPool.Length; Assert.AreEqual(pool * (pool - 1) / 2, m.pairs.Length, "every pair of the pool events is explicit (A1 + A2)");
+            for (int i = 0; i < l.eventPool.Length; i++) for (int j = i + 1; j < l.eventPool.Length; j++)
+                Assert.IsTrue(m.TryGetPair(l.eventPool[i].id, l.eventPool[j].id, out _), l.eventPool[i].id + "/" + l.eventPool[j].id + ": every pair of the pool events is explicit (A1 + A2)");
             int allow = 0; foreach (var p in m.pairs) if (p.rule == StageCompatRule.Allow) allow++;
             Assert.Greater(allow, 20, "there are compatible stacks");
         }
@@ -234,10 +235,12 @@ namespace RoadBuilderGame.Tests
                 var ctx = Ctx((int)s);
                 Assert.Greater(ev.Count, 20, "seed " + s + " plans a long ladder");
                 // fixed rows
-                Assert.AreEqual("MON-EATER", ev[0].Id); Assert.AreEqual(1000f, ev[0].StartM);
+                var eater = ev.Find(e => e.Id == "MON-EATER"); Assert.IsNotNull(eater, "seed " + s); Assert.AreEqual(1000f, eater.StartM);
                 var boss = ev.Find(e => e.Id == "BOS-ROB0" && e.SlotIndex / 10 == 8); Assert.IsNotNull(boss, "boss at stage 8, seed " + s); Assert.AreEqual(8000f, boss.StartM);
-                // no event in training stage 0
-                foreach (var e in ev) Assert.GreaterOrEqual(e.StartM, 1000f);
+                // the first kilometre: rings at 90 m, then gentle events only, all over before the Road-Eater's warning
+                Assert.AreEqual("EVT-RINGS", ev[0].Id); Assert.AreEqual(90f, ev[0].StartM);
+                Assert.AreEqual(l.openingRows.Length, ev.FindAll(e => e.StartM < 1000f).Count, "seed " + s + ": every opening row is filled");
+                foreach (var e in ev) if (e.StartM < 1000f && e != ev[0]) { Assert.Contains(e.Definition, l.openingPool); Assert.LessOrEqual(e.EndM, l.eaterWarnM); }
                 // overlaps need an explicit Allow; never more than 2 active at once
                 for (int i = 0; i < ev.Count; i++)
                     for (int j = i + 1; j < ev.Count; j++)

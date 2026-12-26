@@ -60,6 +60,7 @@ namespace RoadBuilderGame.UI.Editor
 
         private static void OnMode(PlayModeStateChange change)
         {
+            if (change == PlayModeStateChange.EnteredPlayMode) _next = 0;      // the bot starts with the first frames, so it can film the splash
             if (change != PlayModeStateChange.EnteredEditMode || SessionState.GetString(PlanKey, "").Length == 0) return;
             SessionState.EraseString(PlanKey);
             string old = SessionState.GetString(SceneKey, "");

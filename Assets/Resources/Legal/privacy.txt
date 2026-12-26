@@ -1,0 +1,62 @@
+<b>Last updated: 26 December 2026
+<size=45%> 
+</size>This policy is about the Android game Road Builder Racer and the website https://road-builder-racer.web.app. Both are made by ScarryForNight Games ("we"). The game is for everyone, children included, so we treat every player as a child.
+<size=45%> 
+</size><size=135%>The short version</size>
+•<indent=1em>No account. We never ask for a name, email address, photo or location.</indent>
+•<indent=1em>Your progress stays on your phone.</indent>
+•<indent=1em>We count how the game is played, without knowing who is playing.</indent>
+•<indent=1em>Ads are optional, suitable for children and not personalised.</indent>
+•<indent=1em>We do not sell data.</indent>
+<size=45%> 
+</size><size=135%>What stays on your phone</size>
+Coins, gems, cars, worlds, best distance, daily gifts and settings are saved only on your phone. We cannot see them. If you remove the game, they may be deleted for good.
+<size=45%> 
+</size><size=135%>What the game sends</size>
+Play statistics. We use Google Analytics for Firebase to see how the game is doing. It receives:
+<size=45%> 
+</size>•<indent=1em>a random ID made for this installation of the game</indent>
+•<indent=1em>when the game is opened and how long it is played</indent>
+•<indent=1em>for each run: car, world, distance, time, coins and how the run ended</indent>
+•<indent=1em>which kind of reward was earned by watching an ad</indent>
+•<indent=1em>device model, Android version, language, app version and the approximate region, such as country</indent>
+<size=45%> 
+</size>The advertising ID and the Android device ID are switched off for these statistics, and they are not used for personalised ads.
+<size=45%> 
+</size>Ads. Google AdMob supplies the ads. A player sees one only after choosing to watch it for a reward. Google may receive the IP address, information about the device and app, and how the ad was used. It uses this to deliver ads, limit repeats, measure ads and stop fraud. We ask Google to treat every request as coming from a child, to show only ads rated for a general audience, and not to personalise them. The game does not ask for access to the advertising ID.
+<size=45%> 
+</size>Game settings. The game downloads the current gifts and ad limits from Google Cloud Firestore. As with any download, Google's servers receive the IP address. The game sends no player information with this request.
+<size=45%> 
+</size><size=135%>How we use it</size>
+We use this information only to run the game, fix problems, balance the rewards and provide the optional ads. We do not build profiles of players and we do not sell or rent information.
+<size=45%> 
+</size><size=135%>Who receives it</size>
+Google provides the statistics, ads, settings and website hosting, and handles the information under its own policy: policies.google.com/privacy. We share information with others only if the law requires it. Google may process information in countries other than yours.
+<size=45%> 
+</size><size=135%>How long it is kept</size>
+Statistics linked to the random ID are kept for no longer than 14 months. Totals that do not point to one installation may be kept longer. Google decides how long it keeps ad records.
+<size=45%> 
+</size><size=135%>Children and parents</size>
+We do not knowingly collect names, contact details, photos, voice or exact location from anyone. The game has no chat, no player profiles and no purchases with real money.
+<size=45%> 
+</size>A parent or guardian can ask us what information we hold, ask us to delete it, or ask us to stop collecting it. Because we do not know who a player is, we may need help to find the right record. Removing the game stops all collection from that phone.
+<size=45%> 
+</size><size=135%>Your choices</size>
+•<indent=1em>You never have to watch an ad.</indent>
+•<indent=1em>You can play without an internet connection. Ads and new settings then do not load.</indent>
+•<indent=1em>You can remove the game at any time.</indent>
+•<indent=1em>Depending on where you live, you may have more rights over your information. Write to us to use them.</indent>
+<size=45%> 
+</size><size=135%>The website</size>
+The website has no ads, no statistics and no tracking cookies. Google's hosting keeps short technical logs, such as IP addresses, to keep it safe. A sign-in exists only for the people who run the game.
+<size=45%> 
+</size><size=135%>Safety</size>
+Information is encrypted while it is sent. No system is perfectly safe, so we collect as little as we can.
+<size=45%> 
+</size><size=135%>Changes</size>
+If this policy changes, we update this page and the date at the top. The copy in the game changes with the next game update. The page on the website is always the newest.
+<size=45%> 
+</size><size=135%>Contact</size>
+ScarryForNight Games
+Developer: Aditya Mishra
+scarryfornight@gmail.com</b>

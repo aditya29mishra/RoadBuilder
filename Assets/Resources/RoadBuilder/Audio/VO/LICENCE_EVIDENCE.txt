@@ -1,0 +1,4 @@
+Announcer lines, 54 files. Made 2026-12-26 with ElevenLabs text to speech, voice "Charlie - Deep, Confident, Energetic" (voice id IKne3meq5aSn9XLyUdCD), model Eleven v4, on the user's own account.
+Texts: tools/audio/vo_lines.py. Recordings: Docs/incoming-audio/charlie/. Cut and levelled by tools/audio/cut_vo.py.
+NOT CLEARED FOR RELEASE: made on the FREE plan, which has no commercial licence (shown on elevenlabs.io/app/subscription, 2026-12-26).
+Before the store release: get a paid plan (Starter or higher), make the three recordings again on it, and update this file.

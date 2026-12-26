@@ -6,71 +6,9 @@ using UnityEngine.UI;
 
 namespace RoadBuilderGame.UI.Editor
 {
-    /// <summary>Rewards, Settings and Collection: cream boards over a softly veiled live world.</summary>
+    /// <summary>Settings and Collection: cream boards over a softly veiled live world.</summary>
     public static partial class UIPrefabBuilder
     {
-        private static GameObject BuildRewards()
-        {
-            var root = ScreenRoot<RewardsScreen>("RewardsScreen", ShowStyle.Fade, out var c);
-            SkyVeil(c, 0.45f);
-            c = DesignFrameRect(c);
-            var header = Group(c, "Header"); var daily = Group(c, "Daily"); var missionsGroup = Group(c, "Missions");
-            var back = SkyHeader(header, "REWARDS", out _);
-            SkyCounter(header, "CoinCounter", "CoinsText", SpriteSlot.SkyIconCoin, 44, 280, new Vector2(-60, -170), out var coinsText);
-            SkyCounter(header, "GemsPill", "GemsText", SpriteSlot.SkyIconGem, 366, 210, new Vector2(-540, -170), out var gems);
-
-            // Left: today's gift.
-            var board = SkyShape(daily, "DailyBoard", SpriteSlot.SkyPanel, C, C, new Vector2(-580, -62), new Vector2(640, 780));
-            SkyLabel(board.transform, "Caption", "DAILY REWARD", TextStyle.Heading, ColorToken.TextPrimary, 58, 32, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -46), new Vector2(560, 72));
-            SkyIcon(board.transform, SpriteSlot.SkyIconGift, C, new Vector2(0, 118), 230);
-            var dayPill = SkyShape(board.transform, "DayPill", SpriteSlot.SkyPillYellow, C, C, new Vector2(0, -52), new Vector2(330, 74));
-            var dayText = SkyText(dayPill.transform, "Day", "DAY 1 OF 7", TextStyle.Number, 42, 24, new Vector4(48, 30, 48, 24));
-            RewardLine(board.transform, "Reward", TextAnchor.MiddleCenter, new Vector2(0, -140), new Vector2(560, 70), 52, out var dReward, out var dRewardGems, out var dGemsGroup);
-            var dBtn = SkyBtn(board.transform, "ClaimButton", SpriteSlot.SkyButtonCoral, "CLAIM", 60, ColorToken.TextOnAccent, BC, BC, new Vector2(0, 58), new Vector2(520, 146));
-
-            // Right: three missions for the day.
-            var mBoard = SkyShape(missionsGroup, "MissionBoard", SpriteSlot.SkyPanel, C, C, new Vector2(330, -62), new Vector2(1100, 780));
-            SkyLabel(mBoard.transform, "Caption", "TODAY'S MISSIONS", TextStyle.Heading, ColorToken.TextPrimary, 58, 32, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -46), new Vector2(900, 72));
-
-            var s = root.GetComponent<RewardsScreen>();
-            for (int i = 0; i < 3; i++)
-            {
-                var rowRoot = SkyShape(mBoard.transform, "Mission" + i, SpriteSlot.SkyRow, C, C, new Vector2(0, 142 - i * 200), new Vector2(1010, 184)).transform;
-                var t = SkyLabel(rowRoot, "Text", "", TextStyle.Button, ColorToken.TextPrimary, 42, 24, TextAlignmentOptions.MidlineLeft, L, L, new Vector2(40, 38), new Vector2(670, 70));
-                var line = RewardLine(rowRoot, "Reward", TextAnchor.MiddleLeft, Vector2.zero, new Vector2(670, 56), 40, out var rw, out var rwGems, out var rwGemsGroup);
-                Place(line, L, L, new Vector2(40, -36), new Vector2(670, 56));
-                // Progress lives on the claim button while a mission is under way ("3/8"), so it needs no column of its own.
-                var cl = SkyBtn(rowRoot, "ClaimButton", SpriteSlot.SkyButtonCoral, "CLAIM", 44, ColorToken.TextOnAccent, R, R, new Vector2(-28, 0), new Vector2(244, 118));
-                string row = "missions.Array.data[" + i + "]";
-                Ref(s, row + ".root", rowRoot.gameObject); Ref(s, row + ".text", t); Ref(s, row + ".reward", rw);
-                Ref(s, row + ".rewardGems", rwGems); Ref(s, row + ".rewardGemsGroup", rwGemsGroup);
-                Ref(s, row + ".claim", cl.button); Ref(s, row + ".claimLabel", cl.label); Ref(s, row + ".claimImage", cl.image);
-            }
-
-            Port(board.rectTransform, new Vector2(0.5f, 0.70f), C, Vector2.zero, 1.6f);
-            Port(mBoard.rectTransform, new Vector2(0.5f, 0.27f), C, Vector2.zero, 1.68f);
-            PortraitDone(c);
-
-            Ref(s, "coinsText", coinsText); Ref(s, "gemsText", gems);
-            Ref(s, "dailyTitle", dayText); Ref(s, "dailyReward", dReward);
-            Ref(s, "dailyRewardGems", dRewardGems); Ref(s, "dailyRewardGemsGroup", dGemsGroup);
-            Ref(s, "dailyButton", dBtn.button); Ref(s, "dailyButtonLabel", dBtn.label); Ref(s, "dailyButtonImage", dBtn.image);
-            Ref(s, "backButton", back.button);
-            return root;
-        }
-
-        /// <summary>"[coin] +50  [gem] +2": a row of icon + amount pairs laid out by a layout group, so a missing gem part leaves no gap.</summary>
-        private static RectTransform RewardLine(Transform parent, string name, TextAnchor align, Vector2 pos, Vector2 size, float fontSize,
-            out TextMeshProUGUI coins, out TextMeshProUGUI gems, out GameObject gemsGroup)
-        {
-            var line = Rect(name, parent);
-            Place(line, C, C, pos, size);
-            Row(line, 24, align);
-            Pair(line, "CoinGroup", SpriteSlot.SkyIconCoin, "Coins", fontSize, out coins);
-            gemsGroup = Pair(line, "GemGroup", SpriteSlot.SkyIconGem, "Gems", fontSize, out gems);
-            return line;
-        }
-
         private static void Row(RectTransform rt, float spacing, TextAnchor align)
         {
             var hl = rt.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -99,12 +37,14 @@ namespace RoadBuilderGame.UI.Editor
             Dim(root.transform, ColorToken.SkyInk, 0.55f, 0);
             c = DesignFrameRect(c);
 
-            var board = SkyShape(c, "Board", SpriteSlot.SkyPanel, C, C, Vector2.zero, new Vector2(960, 720));
+            var board = SkyShape(c, "Board", SpriteSlot.SkyPanel, C, C, Vector2.zero, new Vector2(960, 860));
             SkyLabel(board.transform, "Title", "SETTINGS", TextStyle.Title, ColorToken.TextPrimary, 76, 40, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -44), new Vector2(700, 92));
-            var sound = SkyToggleRow(board.transform, "Sound", "SOUND", SpriteSlot.SkyIconSound, new Vector2(0, 124), new Vector2(860, 128));
+            var sound = SkyToggleRow(board.transform, "Sound", "SOUND", SpriteSlot.SkyIconSound, new Vector2(0, 194), new Vector2(860, 128));
             // Adaptive Challenge opt-in (gap list A1): default OFF; ON eases a stage the player keeps failing.
-            var adaptive = SkyToggleRow(board.transform, "Adaptive", "ADAPTIVE CHALLENGE", SpriteSlot.SkyIconGear, new Vector2(0, -20), new Vector2(860, 128));
-            SkyLabel(board.transform, "Credits", "Fonts: Lilita One and Baloo 2 (SIL OFL 1.1)", TextStyle.Button, ColorToken.TextSecondary, 26, 18, TextAlignmentOptions.Center, C, C, new Vector2(0, -124), new Vector2(820, 40));
+            var adaptive = SkyToggleRow(board.transform, "Adaptive", "ADAPTIVE CHALLENGE", SpriteSlot.SkyIconGear, new Vector2(0, 50), new Vector2(860, 128));
+            var privacy = SkyBtn(board.transform, "PrivacyButton", SpriteSlot.SkyButtonCalm, "PRIVACY", 42, ColorToken.TextPrimary, C, C, new Vector2(-219, -86), new Vector2(422, 108));
+            var terms = SkyBtn(board.transform, "TermsButton", SpriteSlot.SkyButtonCalm, "TERMS", 42, ColorToken.TextPrimary, C, C, new Vector2(219, -86), new Vector2(422, 108));
+            SkyLabel(board.transform, "Credits", "Fonts: Lilita One and Baloo 2 (SIL OFL 1.1)", TextStyle.Button, ColorToken.TextSecondary, 26, 18, TextAlignmentOptions.Center, C, C, new Vector2(0, -178), new Vector2(820, 40));
             var close = SkyBtn(board.transform, "CloseButton", SpriteSlot.SkyButtonCoral, "DONE", 64, ColorToken.TextOnAccent, BC, BC, new Vector2(0, 56), new Vector2(460, 142));
 
             Port(board.rectTransform, new Vector2(0.5f, 0.55f), C, Vector2.zero, 1.85f);
@@ -113,7 +53,41 @@ namespace RoadBuilderGame.UI.Editor
             var s = root.GetComponent<SettingsScreen>();
             Ref(s, "soundButton", sound.button); Ref(s, "soundButtonImage", sound.image); Ref(s, "soundLabel", sound.label);
             Ref(s, "adaptiveButton", adaptive.button); Ref(s, "adaptiveButtonImage", adaptive.image); Ref(s, "adaptiveLabel", adaptive.label);
+            Ref(s, "privacyButton", privacy.button); Ref(s, "termsButton", terms.button);
             Ref(s, "closeButton", close.button);
+            return root;
+        }
+
+        [MenuItem("Road Builder/UI/Rebuild Legal Prefab Only")]
+        public static void RebuildLegalOnly() => Rebuild("Legal", () => Save(BuildLegal(), "LegalScreen"));
+
+        /// <summary>One board for the Privacy Policy and the Terms of Use; the text comes from Resources/Legal (written by Website/build.mjs).</summary>
+        private static GameObject BuildLegal()
+        {
+            var root = ScreenRoot<LegalScreen>("LegalScreen", ShowStyle.Pop, out var c);
+            Dim(root.transform, ColorToken.SkyInk, 0.55f, 0);
+            c = DesignFrameRect(c);
+
+            var board = SkyShape(c, "Board", SpriteSlot.SkyPanel, C, C, Vector2.zero, new Vector2(1500, 980));
+            var title = SkyLabel(board.transform, "Title", "PRIVACY POLICY", TextStyle.Title, ColorToken.TextPrimary, 68, 36, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -44), new Vector2(900, 84));
+
+            var scrollRt = Rect("Scroll", board.transform);
+            scrollRt.anchorMin = Vector2.zero; scrollRt.anchorMax = Vector2.one; scrollRt.offsetMin = new Vector2(84, 212); scrollRt.offsetMax = new Vector2(-76, -146);
+            var hit = scrollRt.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0);      // takes the drag
+            var viewport = Rect("Viewport", scrollRt); Stretch(viewport); viewport.gameObject.AddComponent<RectMask2D>();
+            var body = Label(viewport, "Body", "", TextStyle.Body, ColorToken.TextPrimary, 32, TextAlignmentOptions.TopLeft);
+            body.enableAutoSizing = false; body.fontSize = 32; body.textWrappingMode = TextWrappingModes.Normal; body.overflowMode = TextOverflowModes.Overflow; body.richText = true; body.fontStyle = FontStyles.Bold; body.lineSpacing = -14;
+            var brt = body.rectTransform; brt.anchorMin = new Vector2(0, 1); brt.anchorMax = Vector2.one; brt.pivot = new Vector2(0.5f, 1f); brt.offsetMin = new Vector2(0, -600); brt.offsetMax = new Vector2(-24, 0);
+            body.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var scroll = scrollRt.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport; scroll.content = brt; scroll.horizontal = false; scroll.movementType = ScrollRect.MovementType.Elastic; scroll.scrollSensitivity = 40;
+
+            var close = SkyBtn(board.transform, "CloseButton", SpriteSlot.SkyButtonCoral, "DONE", 60, ColorToken.TextOnAccent, BC, BC, new Vector2(0, 52), new Vector2(420, 130));
+            Port(board.rectTransform, C, C, Vector2.zero, 1.6f, new Vector2(1100, 1640));
+            PortraitDone(c);
+
+            var s = root.GetComponent<LegalScreen>();
+            Ref(s, "title", title); Ref(s, "body", body); Ref(s, "scroll", scroll); Ref(s, "closeButton", close.button);
             return root;
         }
 

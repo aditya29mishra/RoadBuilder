@@ -12,10 +12,9 @@ namespace RoadBuilderGame.UI
         public class UpgradeRow
         {
             public TMP_Text title;
-            public TMP_Text hint;
             public TMP_Text cost;
             public GameObject costIcon;
-            public TMP_Text buttonLabel;
+            public GameObject maxTick;
             public Button button;
             public Image buttonImage;
             public Image[] pips;
@@ -23,14 +22,12 @@ namespace RoadBuilderGame.UI
         }
 
         [SerializeField] private TMP_Text coinsText;
-        [SerializeField] private TMP_Text scrapText;
         [SerializeField] private TMP_Text carNameText;
         [SerializeField] private TMP_Text actionLabel;
         [SerializeField] private Image actionImage;
         [SerializeField] private Button actionButton;
         [SerializeField] private Button backButton;
-        [SerializeField] private Button masteryButton;
-        [SerializeField] private TMP_Text profileText;
+        [SerializeField] private GameObject priceIcon;
         [SerializeField] private CardRail rail;
         [SerializeField] private UpgradeRow[] rows = new UpgradeRow[5];
 
@@ -41,8 +38,7 @@ namespace RoadBuilderGame.UI
         private void Awake()
         {
             actionButton.onClick.AddListener(OnActionPressed);
-            backButton.onClick.AddListener(() => GameServices.Actions?.GoHome());
-            if (masteryButton != null) masteryButton.onClick.AddListener(() => Stack?.Push<ProgressHubScreen>(HubPage.Mastery));
+            backButton.onClick.AddListener(GoHome);
             for (int i = 0; i < rows.Length; i++)
             {
                 int stat = i;
@@ -50,7 +46,9 @@ namespace RoadBuilderGame.UI
             }
         }
 
-        public override void OnBackPressed() { GameServices.Actions?.GoHome(); }
+        public override void OnBackPressed() { GoHome(); }
+
+        private static void GoHome() { ScreenNav.Go(() => GameServices.Actions?.GoHome()); }
 
         public override void OnShow(object args)
         {
@@ -95,10 +93,9 @@ namespace RoadBuilderGame.UI
             if (_lastCoins >= 0 && m.Coins != _lastCoins) UIAnim.Punch(coinsText.transform.parent, 0.1f);
             _lastCoins = m.Coins;
 
-            if (scrapText != null) scrapText.SetText("{0}", m.Scrap);
             rail.Refresh(m.SelectedVehicleId, _focus);
 
-            if (profileText != null) profileText.SetText(_focus != null ? m.VehicleLine(_focus.id) : string.Empty);
+            bool pricing = false;
             if (_focus == null)
             {
                 carNameText.SetText(string.Empty);
@@ -115,13 +112,7 @@ namespace RoadBuilderGame.UI
                 bool enabled = true; string label;
                 if (!_focus.playable) { label = "COMING SOON"; enabled = false; }
                 else if (equipped) { label = "EQUIPPED"; enabled = false; }
-                else if (!m.IsVehicleUnlocked(_focus) && m.LockLine(_focus.id).Length > 0) { label = m.LockLine(_focus.id); enabled = false; }
-                else if (!m.IsVehicleUnlocked(_focus))
-                {
-                    int missing = _focus.cost - m.Coins;
-                    if (missing > 0) { label = "NEED " + missing + " MORE"; enabled = false; }
-                    else label = "UNLOCK  " + _focus.cost;
-                }
+                else if (!m.IsVehicleUnlocked(_focus)) { label = _focus.cost.ToString(); enabled = m.Coins >= _focus.cost; pricing = true; }
                 else label = "EQUIP";
                 actionLabel.SetText(label);
                 // Actionable: coral. Equipped: calm cream. Blocked: grey.
@@ -133,12 +124,13 @@ namespace RoadBuilderGame.UI
                 actionButton.interactable = enabled;
             }
 
+            priceIcon.SetActive(pricing);
+
             for (int i = 0; i < rows.Length; i++)
             {
                 var r = rows[i];
                 int level = m.LevelOf(i);
                 r.title.SetText(GameCatalog.UpgradeName(i));
-                r.hint.SetText(GameCatalog.UpgradeHint(i));
 
                 bool maxed = level >= GameCatalog.MaxUpgradeLevel;
                 int cost = i < m.UpgradeCosts.Length ? m.UpgradeCosts[i] : GameCatalog.UpgradeCost(level);
@@ -146,10 +138,7 @@ namespace RoadBuilderGame.UI
                 if (maxed) r.cost.SetText(string.Empty); else r.cost.SetText("{0}", cost);
                 if (r.costIcon != null) r.costIcon.SetActive(!maxed);
                 r.cost.color = theme.GetColor(affordable ? ColorToken.TextOnAccent : ColorToken.Danger);
-                r.buttonLabel.SetText(maxed ? "MAX" : "UPGRADE");
-                r.buttonLabel.color = theme.GetColor(affordable ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
-                // Without a price the word stands in the middle of the button.
-                var lrt = r.buttonLabel.rectTransform; lrt.anchorMin = new Vector2(0f, maxed ? 0.1f : 0.5f);
+                r.maxTick.SetActive(maxed);
                 r.button.interactable = affordable;
                 r.buttonImage.sprite = theme.GetSprite(affordable ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
 

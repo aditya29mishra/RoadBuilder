@@ -82,17 +82,11 @@ namespace RoadBuilderGame
 
         /// <summary>Approved by the inspector (or present before the asset agents existed).</summary>
         public bool Reviewed => status != CatalogStatus.Forged;
-        /// <summary>One line for the road picker: what this track does to the run.</summary>
-        public string TraitsLine()
-        {
-            string grip = friction < 0.6f ? "very slippery" : friction < 0.95f ? "slippery" : friction > 1.4f ? "sticky" : friction > 1.2f ? "good grip" : "ok grip";
-            string t = grip;
-            if (speedFactor <= 0.92f) t += ", slow"; else if (speedFactor >= 1.08f) t += ", fast";
-            if (inkFactor <= 0.85f) t += ", cheap ink"; else if (inkFactor >= 1.2f) t += ", costly ink";
-            if (coinFactor >= 1.2f) t += ", coins x" + coinFactor.ToString("0.#");
-            if (bounce >= 0.1f) t += ", bouncy";
-            return t;
-        }
+        /// <summary>How strong a road is, 1 to 5 dots each: grip, speed, coins.</summary>
+        public int GripDots => Dots(friction, 0.4f, 1.5f);
+        public int SpeedDots => Dots(speedFactor, 0.8f, 1.2f);
+        public int CoinDots => Dots(coinFactor, 0.6f, 1.6f);
+        private static int Dots(float value, float low, float high) { return Mathf.Clamp(Mathf.RoundToInt(Mathf.InverseLerp(low, high, value) * 4f) + 1, 1, 5); }
 
         public bool Placeholder => quality > 0 && quality <= 2;
     }

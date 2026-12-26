@@ -27,9 +27,9 @@ namespace RoadBuilderGame.Tests
         [Test] public void VehiclePrices_SliceAndBlueprintAnchors()
         {
             var vg = ScriptableObject.CreateInstance<VehicleGateSO>();
-            void Chk(string id, int m, int c) { Assert.IsTrue(vg.TryGet(id, out var g)); Assert.AreEqual(m, g.unlockMetres, id); Assert.AreEqual(c, g.coins, id); }
-            Chk("vehicle-car", 0, 0); Chk("vehicle-sports-car", 0, 600); Chk("vehicle-monster-truck", 0, 2000); Chk("vehicle-bicycle", 500, 1500);
-            Chk("vehicle-dune-buggy", 1500, 4000); Chk("vehicle-race-car", 3000, 8000); Chk("vehicle-tank", 8000, 28000); Chk("vehicle-moon-rover", 12000, 50000);
+            void Chk(string id, int c) { Assert.IsTrue(vg.TryGet(id, out var g)); Assert.AreEqual(0, g.unlockMetres, id + " asks for coins only"); Assert.AreEqual(c, g.coins, id); }
+            Chk("vehicle-car", 0); Chk("vehicle-sports-car", 600); Chk("vehicle-monster-truck", 2000); Chk("vehicle-bicycle", 1500);
+            Chk("vehicle-dune-buggy", 4000); Chk("vehicle-race-car", 8000); Chk("vehicle-tank", 28000); Chk("vehicle-moon-rover", 50000);
         }
 
         [Test] public void Profiles_NoVehicleIsStrictlyBetterThanAnother()
@@ -48,15 +48,15 @@ namespace RoadBuilderGame.Tests
             Assert.Less(so.Find("vehicle-moon-rover").accel, 0.7f);
         }
 
-        [Test] public void Mastery_GrantsStickerColourTrim_DuplicateGivesScrap()
+        [Test] public void Mastery_GrantsStickerColourTrim_DuplicateGivesCoins()
         {
             var p = Fresh(); var t = ScriptableObject.CreateInstance<ProgressionTuningSO>();
             MasteryService.RecordDistance(p, t, "vehicle-bicycle", 20000f);
             foreach (var id in new[] { "sticker:vehicle-bicycle", "colour:vehicle-bicycle", "trim:vehicle-bicycle" }) Assert.IsTrue(Cosmetics.Owned(p, id), id);
             Assert.IsTrue(Cosmetics.IsEquipped(p, "vehicle-bicycle", "colour:vehicle-bicycle"));
-            Assert.AreEqual(0, p.scrap);
+            int before = p.coins;
             Assert.IsFalse(Cosmetics.Grant(p, t, "sticker:vehicle-bicycle"));
-            Assert.AreEqual(t.scrapPerDuplicate, p.scrap);
+            Assert.AreEqual(before + t.duplicateCoins, p.coins);
         }
 
         [Test] public void Goals_FragileAndLowGravityCountersCreditTheActiveVehicle()
@@ -72,22 +72,41 @@ namespace RoadBuilderGame.Tests
             ProgressionEvents.ActiveVehicle = "";
         }
 
-        [Test] public void BossDefeated_PaysScrapFirstThenRepeat()
+        [Test] public void Save_V3_TurnsScrapIntoCoins_AndOpensTheStartWorld()
         {
-            var p = Fresh(); var t = ProgressionTuningSO.Load();
-            ProgressionEvents.Record(p, ProgressionEvent.BossDefeated);
-            Assert.AreEqual(t.scrapPerBossFirst, p.scrap);
-            ProgressionEvents.Record(p, ProgressionEvent.BossDefeated);
-            Assert.AreEqual(t.scrapPerBossFirst + t.scrapPerBossRepeat, p.scrap);
+            var p = new PlayerProfile { version = 3, coins = 100, scrap = 12 };
+            p.unlockedWorldIds.Clear(); p.unlockedWorldIds.Add("world-moon");
+            p.Sanitize();
+            Assert.AreEqual(220, p.coins); Assert.AreEqual(0, p.scrap);
+            Assert.Contains("world-moon", p.unlockedWorldIds); Assert.Contains(WorldGateSO.StartWorld, p.unlockedWorldIds);
+            p.Sanitize(); Assert.AreEqual(220, p.coins, "paid once");
         }
 
-        [Test] public void SurfaceGates_EnforceDistanceExtraAndCoins()
+        [Test] public void NewPlayer_OwnsOnlyTheStartWorld_EverythingElseCostsCoins()
+        {
+            var p = Fresh(); int free = 0; int last = -1;
+            foreach (var table in new[] { WorldGateSO.Defaults(), WorldGateSO.Load().gates })
+            {
+                free = 0; last = -1;
+                foreach (var g in table)
+                {
+                    Assert.AreEqual(0, g.unlockMetres, g.worldId); Assert.AreEqual(ExtraGate.None, g.extra, g.worldId);
+                    Assert.Greater(g.coins, last, g.worldId + " must cost more than the world before"); last = g.coins;
+                    if (g.coins == 0) free++;
+                }
+                Assert.AreEqual(1, free);
+            }
+            var wg = ScriptableObject.CreateInstance<WorldGateSO>();
+            Assert.IsFalse(GateText.WorldLocked(p, wg, WorldGateSO.StartWorld)); Assert.IsTrue(GateText.WorldLocked(p, wg, "world-christmas"));
+            foreach (var g in SurfaceGateSO.Load().gates) { Assert.AreEqual(0, g.unlockMetres, g.surfaceId); Assert.AreEqual(ExtraGate.None, g.extra, g.surfaceId); }
+            foreach (var g in VehicleGateSO.Load().gates) Assert.AreEqual(0, g.unlockMetres, g.vehicleId);
+        }
+
+        [Test] public void SurfaceGates_CostCoins()
         {
             var p = Fresh(); var sg = ScriptableObject.CreateInstance<SurfaceGateSO>();
             Assert.IsFalse(GateService.TryUnlockSurface(p, sg, "surface-ice"));
-            p.lifetimeDistance = 6000; p.coins = 5000;
-            Assert.IsFalse(GateService.TryUnlockSurface(p, sg, "surface-ice"), "needs 5 missions");
-            p.AddCounter("gate:Missions", 5);
+            p.coins = 5000;
             Assert.IsTrue(GateService.TryUnlockSurface(p, sg, "surface-ice"));
             Assert.AreEqual(5000 - 2200, p.coins);
             Assert.AreEqual("", GateText.Surface(p, sg, "surface-ice"));
@@ -119,18 +138,47 @@ namespace RoadBuilderGame.Tests
             Assert.Greater(EarningsModel.UncappedChests(g, 8000f), 5000f);   // the old quadratic chest formula alone
         }
 
-        [Test] public void Scrap_DismantleAndReinforce()
+        [Test] public void PlayerLevel_BarAndGifts()
         {
-            var p = Fresh(); var t = ProgressionTuningSO.Load(); var vg = VehicleGateSO.Load(); var so = VehicleProfileSO.Load();
-            p.unlockedVehicleIds.Add("vehicle-bicycle");
-            int gain = ScrapService.Dismantle(p, t, vg, "vehicle-bicycle");
-            Assert.Greater(gain, 0); Assert.AreEqual(gain, p.scrap);
-            Assert.IsFalse(p.unlockedVehicleIds.Contains("vehicle-bicycle"));
-            Assert.AreEqual(0, ScrapService.Dismantle(p, t, vg, "vehicle-car"));
-            p.scrap = 500;
-            float before = VehicleEconomy.Effective(p, t, so, "vehicle-tank").speed;
-            Assert.IsTrue(ScrapService.BuyReinforce(p, t, vg, so, "vehicle-tank"));
-            Assert.Greater(VehicleEconomy.Effective(p, t, so, "vehicle-tank").speed, before);   // the tank's weakest axis is speed
+            var p = Fresh(); var t = ScriptableObject.CreateInstance<ProgressionTuningSO>(); var c = new ProgressionController(p) { T = t, Utc = () => Day, Local = () => Day };
+            Assert.AreEqual(1, PlayerLevel.Of(t, 0f)); Assert.AreEqual(1, PlayerLevel.Of(t, 249f)); Assert.AreEqual(2, PlayerLevel.Of(t, 250f)); Assert.AreEqual(3, PlayerLevel.Of(t, 750f));
+            Assert.IsFalse(c.Rewards(false).Any, "a new player has nothing to collect");
+            p.lifetimeDistance = 760f;
+            int coins = p.coins; var shown = c.Rewards(false);
+            Assert.IsTrue(shown.Any); Assert.AreEqual(coins, p.coins, "looking pays nothing");
+            var paid = c.Rewards(true);
+            Assert.AreEqual(shown.coins, paid.coins); Assert.AreEqual(shown.gems, paid.gems);
+            Assert.AreEqual(coins + paid.coins, p.coins);
+            Assert.IsFalse(c.Rewards(false).Any, "paid once");
+        }
+
+        [Test] public void RewardPopup_ShowsExactlyWhatItPays()
+        {
+            var p = Fresh(); var c = new ProgressionController(p) { Utc = () => Day, Local = () => Day };
+            p.bestDistance = 2600f;
+            RunProgress.Record(p, c.T, null, new RunSummary { vehicleKey = "vehicle-car", worldId = WorldGateSO.StartWorld, distance = 7000f, cleanJumps = 60, nearMisses = 40, flips = 30, coins = 3000, utc = Day });
+            p.lifetimeDistance = 7000f; p.weeklyTokens = 2;
+            DailyChallenge.SubmitScore(p, Day, 500);
+            var shown = c.Rewards(false); int coins = p.coins, gems = p.gems;
+            c.Rewards(true);
+            Assert.AreEqual(coins + shown.coins, p.coins); Assert.AreEqual(gems + shown.gems, p.gems);
+        }
+
+        [Test] public void Calendar_HidesTheFuture_AndStartsAgainAfterTheLastDay()
+        {
+            var p = Fresh(); var day = Day; var c = new ProgressionController(p) { Utc = () => day, Local = () => day };
+            var list = new System.Collections.Generic.List<CalendarDay>(); c.Calendar(list);
+            Assert.AreEqual(30, list.Count); Assert.AreEqual(CalendarDayState.Ready, list[0].state); Assert.IsTrue(list[0].today);
+            for (int i = 1; i < 30; i++) { Assert.AreEqual(CalendarDayState.Future, list[i].state); Assert.AreEqual(0, list[i].coins); Assert.AreEqual("", list[i].cosmeticId); }
+            Assert.IsTrue(c.OpenDay(1)); Assert.IsFalse(c.OpenDay(1)); Assert.IsFalse(c.OpenDay(2)); Assert.IsFalse(c.CalendarWaiting());
+            day = Day.AddDays(40); for (int d = 2; d <= 30; d++) Assert.IsTrue(c.OpenDay(d), "day " + d);
+            c.Calendar(list); Assert.AreEqual(CalendarDayState.Ready, list[0].state, "a new month begins");
+        }
+
+        [Test] public void ResultStars() 
+        {
+            Assert.AreEqual(3, RunResult.StarsFor(10f, 0f, false)); Assert.AreEqual(1, RunResult.StarsFor(100f, 1000f, false));
+            Assert.AreEqual(2, RunResult.StarsFor(600f, 1000f, false)); Assert.AreEqual(3, RunResult.StarsFor(1001f, 1000f, false)); Assert.AreEqual(3, RunResult.StarsFor(1f, 1000f, true));
         }
 
         [Test] public void Leaderboard_KeepsTopTenPerDay()
@@ -192,19 +240,19 @@ namespace RoadBuilderGame.Tests
             Assert.IsFalse(FirstHourTracker.IsDone(p, "first-500m"));
             p.bestDistance = 600;
             Assert.IsTrue(FirstHourTracker.IsDone(p, "first-500m"));
-            Assert.IsTrue(FirstHour.Claim(p, t, "first-500m")); Assert.AreEqual(150 + 500, p.coins);
+            Assert.IsTrue(FirstHour.Claim(p, t, "first-500m")); Assert.AreEqual(PlayerProfile.StartCoins + 500, p.coins);
         }
 
-        [Test] public void Shop_CosmeticsAndFakePurchase()
+        [Test] public void Shop_BuysWithGems_WearsAndTakesOff()
         {
-            var p = Fresh(); var c = new ProgressionController(p) { SelectedVehicle = "vehicle-car", Purchases = new FakePurchaseService() };
+            var p = Fresh(); var c = new ProgressionController(p) { SelectedVehicle = "vehicle-car" };
+            Assert.IsFalse(c.UseShopItem("paint-sunset"), "no gems");
             p.gems = 5;
-            Assert.AreEqual("SUNSET PAINT BOUGHT", c.Act("buy:paint-sunset", out _));
-            Assert.AreEqual(0, p.gems);
-            Assert.AreEqual("+20 GEMS", c.Act("pack:gems-small", out _));
-            c.Purchases = new NoOpPurchaseService();
-            Assert.AreEqual("", c.Act("pack:gems-small", out _));
-            foreach (HubPage page in Enum.GetValues(typeof(HubPage))) Assert.IsNotNull(c.Build(page));
+            Assert.IsTrue(c.UseShopItem("paint-sunset")); Assert.AreEqual(0, p.gems); Assert.IsTrue(Cosmetics.IsEquipped(p, "vehicle-car", "paint-sunset"));
+            Assert.IsTrue(c.UseShopItem("paint-sunset")); Assert.IsFalse(Cosmetics.IsEquipped(p, "vehicle-car", "paint-sunset")); Assert.AreEqual(0, p.gems);
+            Assert.IsFalse(c.UseShopItem("paint-trip-1"), "calendar gifts are not for sale");
+            var list = new System.Collections.Generic.List<ShopItem>(); c.Shop(list);
+            Assert.That(list.Count, Is.InRange(5, 16)); foreach (var i in list) Assert.IsTrue(i.gems > 0 || i.owned, i.id);
         }
 
         [Test] public void SaveMigration_V2_KeepsFreeVehiclesAndSurface()

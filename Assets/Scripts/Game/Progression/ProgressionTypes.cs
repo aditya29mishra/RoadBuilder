@@ -12,7 +12,6 @@ namespace RoadBuilderGame
     [Serializable] public struct WeeklyChallengeDef { public string id, label; public WeeklyKind kind; public int target, coins; }
     [Serializable] public struct AlbumDay { public int day; public int coins, gems; [Tooltip("Cosmetic id (optional cosmetic reward). Empty = a coin or gem reward.")] public string cosmeticId; }
     [Serializable] public struct AchievementDef { public string id, label; public AchievementMetric metric; public int target, gems; }
-    [Serializable] public struct GemPack { public string id; public int gems; public string priceLabel; }
     [Serializable] public struct StageEventRule { [Tooltip("Matches when the stage event id contains this text (case-insensitive).")] public string idContains; public ProgressionEvent raises; }
     [Serializable] public struct RunBand { public int metres, minCoins, maxCoins; }
 
@@ -21,31 +20,35 @@ namespace RoadBuilderGame
     {
         public string vehicleKey, worldId, surfaceId;
         public float distance;
+        /// <summary>Metres of this run that an earlier settlement already counted (a revived run); 0 for a normal run.</summary>
+        public float creditedDistance;
         public int cleanJumps, nearMisses, flips, coins;
         public bool finished, daily;
         public DateTime utc;
     }
 
-    /// <summary>One thing a hub row shows.</summary>
-    public sealed class HubRow
+    /// <summary>Rewards that wait and are handed over with one tap.</summary>
+    public struct RewardBundle
     {
-        public string title = "", detail = "", button = "", action = "";
-        public bool enabled, done;
+        public int coins, gems, count;
+        public bool Any => count > 0;
+        public void Add(int c, int g) { coins += c; gems += g; count++; }
     }
 
-    public enum HubPage { Mastery = 0, Journey = 1, Daily = 2, Weekly = 3, Album = 4, Shop = 5, Unlocks = 6, Workshop = 7 }
+    public enum CalendarDayState { Taken, Ready, Future }
 
-    /// <summary>What a hub page shows: a heading, a short footer line and rows. The screen pages through the rows.</summary>
-    public sealed class HubView
+    /// <summary>One day of the gift calendar. What a future day holds is not told.</summary>
+    public struct CalendarDay
     {
-        public HubPage page;
-        public string title = "", subtitle = "", footer = "";
-        public readonly System.Collections.Generic.List<HubRow> rows = new System.Collections.Generic.List<HubRow>();
-        public HubRow Add(string title, string detail, string button, string action, bool enabled, bool done = false)
-        {
-            var r = new HubRow { title = title, detail = detail, button = button, action = action, enabled = enabled, done = done };
-            rows.Add(r);
-            return r;
-        }
+        public int day, coins, gems;
+        public CalendarDayState state;
+        public bool today;
+        /// <summary>Paint or sticker gift ("" = none) and its colour.</summary>
+        public string cosmeticId;
+        public CosmeticKind cosmeticKind;
+        public Color cosmeticColor;
     }
+
+    /// <summary>One thing in the gem shop, for the vehicle in use.</summary>
+    public struct ShopItem { public string id; public CosmeticKind kind; public Color color; public int gems; public bool owned, equipped, affordable; }
 }

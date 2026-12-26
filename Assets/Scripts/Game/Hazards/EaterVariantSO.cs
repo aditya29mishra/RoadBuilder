@@ -36,7 +36,7 @@ namespace RoadBuilderGame
         private static List<EaterVariantSO> _defaults;
         public static IReadOnlyList<EaterVariantSO> Defaults()
         {
-            if (_defaults != null) return _defaults;
+            if (_defaults != null && _defaults[0] != null) return _defaults;
             _defaults = new List<EaterVariantSO>
             {
                 Row("hills", "Dirt Maw", EaterSignature.BurrowEmerge, EaterDefeatOption.BoostRingLure, new Color(0.5f, 0.34f, 0.2f), 300, "Dirt Maw is full!"),

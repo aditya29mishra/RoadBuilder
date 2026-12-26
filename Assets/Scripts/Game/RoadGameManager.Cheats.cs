@@ -6,7 +6,7 @@ namespace RoadBuilderGame
     /// <summary>
     /// Cheat / dev actions for the in-game panel (<see cref="CheatPanel"/>). Everything here is inert unless GameplayTuning.cheatsEnabled is true
     /// (it must be false, or the panel compiled out, in a release build: Docs/design/PLAY_STORE_READINESS.md). Toggles are session-only: no PlayerPrefs, nothing saved
-    /// except what the normal profile already holds (coins, gems, scrap, unlocks).
+    /// except what the normal profile already holds (coins, gems, unlocks).
     /// </summary>
     public partial class RoadGameManager
     {
@@ -157,7 +157,6 @@ namespace RoadBuilderGame
 
         public void CheatAddCoins(int n) { if (!CheatsOn) return; totalCoins += n; _profile.coins = totalCoins; SavePlayerData(); SyncModel(); }
         public void CheatAddGems(int n) { if (!CheatsOn) return; _profile.gems += n; SavePlayerData(); SyncModel(); }
-        public void CheatAddScrap(int n) { if (!CheatsOn) return; _profile.scrap += n; SavePlayerData(); SyncModel(); }
 
         // ---------------------------------------------------------------- unlocks and selection
         public bool CheatIsUnlocked(CatalogKind kind, string id)

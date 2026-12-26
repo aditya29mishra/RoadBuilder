@@ -48,7 +48,7 @@ namespace RoadBuilderGame
         /// <summary>The five shipped tiers: Scout (first appearance, one projectile), Hunter 3000 m+ (two bursts), Interceptor 5000 m+ (projectile and road trap), Commander 8000 m+ (alternating patterns), Overlord 10000 m+ (three phases).</summary>
         public static IReadOnlyList<BossTierSO> Defaults()
         {
-            if (_defaults != null) return _defaults;
+            if (_defaults != null && _defaults[0] != null) return _defaults;      // the objects are gone after a build or Play mode in the Editor
             _defaults = new List<BossTierSO>
             {
                 Make(BossTierId.Scout, "Scout", 0f, 3, false, false, new[] { "AP-1" }, new[] { "AP-1" }, new[] { "AP-1" }, 34f, 0.05f),

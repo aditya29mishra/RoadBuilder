@@ -25,8 +25,7 @@ namespace RoadBuilderGame.Editor
             // first import (importSettingsMissing), so those values are never reset; a brand-new Vehicles2 file needs its ppu set by the inspector.
             imp.spritePixelsPerUnit = SmoothArt.DefaultPpu(path);
             imp.filterMode = FilterMode.Bilinear;
-            imp.mipmapEnabled = SmoothArt.UsesMipmaps(path);
-            if (imp.mipmapEnabled) { imp.mipmapFilter = TextureImporterMipFilter.KaiserFilter; imp.mipMapBias = -0.6f; }      // a little sharper than the default
+            imp.mipmapEnabled = false;      // with mipmaps, a picture that is not a power of two is never compressed: cap the size instead (ReleaseBuilder.CompressArt)
             if (SmoothArt.IsRoadFolder(path))
             {
                 // Road strips tile along the road: Repeat wrap, Full Rect mesh (no tight-mesh trimming of the transparent gaps and drips).

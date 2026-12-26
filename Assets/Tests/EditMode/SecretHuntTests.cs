@@ -71,9 +71,9 @@ namespace RoadBuilderGame.Tests
         public void TicklingTheCar_FiveQuickTaps_SlowTapsNever()
         {
             var p = new PlayerProfile(); var got = new List<string>(); var h = Make(p, got, null);
-            for (int i = 0; i < 8; i++) { Assert.Greater(h.TickHome(0.02f, true, Vector2.zero, Vector2.zero), 0f); h.TickHome(3f, false, Vector2.zero, Vector2.zero); }
-            Assert.AreEqual(0, got.Count); Assert.AreEqual(0f, h.TickHome(0.02f, true, new Vector2(5f, 0f), Vector2.zero), "a tap beside the car does nothing");
-            for (int i = 0; i < 5; i++) h.TickHome(0.2f, true, Vector2.zero, Vector2.zero); Assert.AreEqual(1, got.Count); Assert.IsTrue(h.Has(SecretTuning.Tickle));
+            for (int i = 0; i < 8; i++) { Assert.Greater(h.TickHome(0.02f, true, Vector2.zero, Vector2.zero, "world-coast"), 0f); h.TickHome(3f, false, Vector2.zero, Vector2.zero, "world-coast"); }
+            Assert.AreEqual(0, got.Count); Assert.AreEqual(0f, h.TickHome(0.02f, true, new Vector2(5f, 0f), Vector2.zero, "world-coast"), "a tap beside the car does nothing");
+            for (int i = 0; i < 5; i++) h.TickHome(0.2f, true, Vector2.zero, Vector2.zero, "world-coast"); Assert.AreEqual(1, got.Count); Assert.IsTrue(h.Has(SecretTuning.Tickle));
         }
     }
 }

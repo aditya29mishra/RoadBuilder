@@ -75,7 +75,7 @@ namespace RoadBuilderGame.Tests
                 else if (m.smooth_project_path != SmoothArt.Vehicles4Folder && m.smooth_project_path != SmoothArt.Vehicles5Folder)      // superseded Vehicles2/3 files are kept for rollback; their S is no longer in the manifest
                     Assert.AreEqual(16f * m.smooth_scale, imp.spritePixelsPerUnit, 1e-3f, path + " ppu must be 16 x S");
                 Assert.AreEqual(FilterMode.Bilinear, imp.filterMode, path);
-                Assert.AreEqual(SmoothArt.UsesMipmaps(path), imp.mipmapEnabled, path + " mipmaps");
+                Assert.IsFalse(imp.mipmapEnabled, path + ": mipmaps would switch compression off");
                 var android = imp.GetPlatformTextureSettings("Android");
                 Assert.IsTrue(android.overridden, path);
                 Assert.AreEqual(TextureImporterFormat.ASTC_5x5, android.format, path);

@@ -119,6 +119,7 @@ namespace RoadBuilderGame
             _model.Reset(_seed); _model.ApplyTier(_tier);
             _world.Configure(WorldProjectiles.ForWorld(worldId)); _world.Begin();
             _vel = Vector2.zero; _gone = false; _offInit = false; _pos = AnchorWorld(carPos, false);
+            _rig.SetLook(_art != null ? _art.LookFor(worldId) : null);
             _boss.gameObject.SetActive(true); _boss.position = new Vector3(_pos.x, _pos.y, 0f); _rig.Enter();
             _graceLeft = ArrivalGraceS;
             _model.Begin();
@@ -139,11 +140,11 @@ namespace RoadBuilderGame
             if (_built) return;
             for (int k = 0; k < 3; k++) if (_skins[k] == null) _skins[k] = DefaultSkin((ProjectileKind)k);
             _art = HazardArtSet.Load();
-            if (_art == null || _art.rob0Idle == null) Debug.LogError("[RO-B0] HazardArt has no RO-B0 sprites: run Road Builder > Stage > Assign RO-B0 Art");
+            if (_art == null || _art.robot.idle == null) Debug.LogError("[RO-B0] HazardArt has no RO-B0 sprites: run Road Builder > Art > Build Painted Art");
             for (int k = 0; k < 3; k++)                     // the three behaviour families wear RO-B0's own projectiles unless the skin brings art: bolt = energy, bomb and roller = rock
             {
                 var rs = _art != null ? (k == 0 ? _art.rob0Bolt : _art.rob0Rock) : null;
-                if (_skins[k].sprite == null && rs != null) { _rob[k] = rs; _family[k] = k == 0 ? 2 : 1; }
+                _family[k] = k == 0 ? 2 : 1; _rob[k] = _skins[k].sprite != null ? _skins[k].sprite : rs;
             }
             int n = 0;
             for (int k = 0; k < 3; k++)
@@ -173,7 +174,7 @@ namespace RoadBuilderGame
             }
             _retSr = SpriteFactory.CreateSprite("ReturnedShot", null, SpriteFactory.Circle, Color.white, 30); _ret = _retSr.transform; _ret.gameObject.SetActive(false);
             for (int i = 0; i < _traps.Length; i++) { var pod = SpriteFactory.CreateSprite("TrapPod" + i, null, _art != null && _art.rob0Rock != null ? _art.rob0Rock : SpriteFactory.Circle, Color.white, 22); _traps[i].Pod = pod.transform; pod.gameObject.SetActive(false); }
-            _boss = new GameObject("RO-B0").transform;
+            _boss = RuntimeParts.Group("Boss");
             _fx = new RoB0Fx(SpriteFactory.Circle);
             _rig = new RoB0Rig(_boss, _art, _fx) { Shake = a => Shake?.Invoke(a) };
             _boss.gameObject.SetActive(false);
@@ -249,7 +250,7 @@ namespace RoadBuilderGame
             if (!_gone && _model.State != BossState.Retreat)
             {
                 if (_hudCam == null) _hudCam = Camera.main;
-                if (_hudCam != null) { float sz = _hudCam.orthographicSize; float maxY = _hudCam.transform.position.y + sz * 0.68f - RoB0Data.TopClearance; if (_pos.y > maxY) { _off.y -= _pos.y - maxY; _pos.y = maxY; _vel.y = Mathf.Min(_vel.y, 0f); } }
+                if (_hudCam != null) { float sz = _hudCam.orthographicSize; float maxY = _hudCam.transform.position.y + sz * 0.68f - (_rig.Top * RoB0Data.RigScale + RoB0Data.TopMargin); if (_pos.y > maxY) { _off.y -= _pos.y - maxY; _pos.y = maxY; _vel.y = Mathf.Min(_vel.y, 0f); } }
             }
             _boss.position = new Vector3(_pos.x, _pos.y, 0f);
             ShowHeld();

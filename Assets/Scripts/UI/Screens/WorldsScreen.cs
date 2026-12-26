@@ -5,9 +5,9 @@ using UnityEngine.UI;
 namespace RoadBuilderGame.UI
 {
     /// <summary>
-    /// World select, built like the vehicle select: the live world with the showcase car on the chosen
-    /// road, fills the screen, one card rail runs along the bottom, and two tabs switch the rail between worlds and roads.
-    /// A tap equips at once; RACE starts a run. Views only.
+    /// World select: the live world with the showcase car fills the screen, one rail of small cards runs along the bottom and two round
+    /// buttons switch it between worlds and roads. A tap on an owned card puts it on at once. A tap on a locked one turns the main button into its price.
+    /// Views only.
     /// </summary>
     public class WorldsScreen : AnimatedScreen
     {
@@ -16,35 +16,40 @@ namespace RoadBuilderGame.UI
         [SerializeField] private Button roadTab;
         [SerializeField] private Image worldTabImage;
         [SerializeField] private Image roadTabImage;
-        [SerializeField] private TMP_Text worldTabLabel;
-        [SerializeField] private TMP_Text roadTabLabel;
         [SerializeField] private Button raceButton;
-        [SerializeField] private TMP_Text summaryText;
-        [SerializeField] private TMP_Text hintText;
-        [Tooltip("Pill behind the hint so it reads against the world; shown only while the hint has text.")]
-        [SerializeField] private GameObject hintBanner;
+        [SerializeField] private Image raceImage;
+        [SerializeField] private GameObject raceFace;
+        [SerializeField] private GameObject priceFace;
+        [SerializeField] private TMP_Text priceText;
+        [SerializeField] private TMP_Text coinsText;
         [SerializeField] private Button backButton;
+        [Header("Road strengths: five dots each (roads only)")]
+        [SerializeField] private GameObject traits;
+        [SerializeField] private Image[] gripDots = new Image[5];
+        [SerializeField] private Image[] speedDots = new Image[5];
+        [SerializeField] private Image[] coinDots = new Image[5];
 
         private CatalogKind _tab = CatalogKind.World;
+        private CatalogEntry _wanted;           // a locked card the player is looking at; null = the main button races
+        private int _lastCoins = -1;
 
         private void Awake()
         {
             worldTab.onClick.AddListener(() => SetTab(CatalogKind.World));
             roadTab.onClick.AddListener(() => SetTab(CatalogKind.Surface));
-            raceButton.onClick.AddListener(() => GameServices.Actions?.StartRace());
-            backButton.onClick.AddListener(() => GameServices.Actions?.GoHome());
+            raceButton.onClick.AddListener(OnMainPressed);
+            backButton.onClick.AddListener(GoHome);
         }
 
-        public override void OnBackPressed() { GameServices.Actions?.GoHome(); }
+        public override void OnBackPressed() { GoHome(); }
+
+        private static void GoHome() { ScreenNav.Go(() => GameServices.Actions?.GoHome()); }
 
         public override void OnShow(object args)
         {
             GameServices.Model.Changed += Refresh;
-            _tab = CatalogKind.World;
-            SetHint(string.Empty, ColorToken.TextPrimary);
-            rail.Populate(_tab, OnTapped);
-            Refresh();
-            rail.Reveal(GameServices.Model.SelectedId(_tab));
+            _lastCoins = -1;
+            OpenTab(CatalogKind.World);
         }
 
         public override void OnHide() { GameServices.Model.Changed -= Refresh; }
@@ -55,12 +60,11 @@ namespace RoadBuilderGame.UI
             GameServices.Model.Changed -= Refresh;
         }
 
-        private void SetTab(CatalogKind kind)
+        private void SetTab(CatalogKind kind) { if (kind != _tab) OpenTab(kind); }
+
+        private void OpenTab(CatalogKind kind)
         {
-            if (kind == _tab) return;
-            _tab = kind;
-            SetHint(string.Empty, ColorToken.TextPrimary);
-            if (kind == CatalogKind.Surface) ShowTraits(AssetCatalog.Load()?.Find(GameServices.Model.SelectedSurfaceId) ?? new CatalogEntry { displayName = "Road" });
+            _tab = kind; _wanted = null;
             rail.Populate(_tab, OnTapped);
             Refresh();
             rail.Reveal(GameServices.Model.SelectedId(_tab));
@@ -68,73 +72,62 @@ namespace RoadBuilderGame.UI
 
         private void OnTapped(CatalogEntry e)
         {
-            if (e.playable)
+            if (!e.playable) { rail.ShakeLocked(e.id); return; }
+            if (GameServices.Model.IsLocked(e))
             {
-                ShowTraits(e);
-                int noticeBefore = GameServices.Model.NoticeId;
-                GameServices.Actions?.SelectCatalogItem(_tab, e.id);
-                string gate = GameServices.Model.LockLine(e.id);
-                if (GameServices.Model.NoticeId != noticeBefore)
-                {
-                    SetHint(GameServices.Model.Notice, ColorToken.Danger);      // the manager refused the pick and says what is needed
-                    rail.ShakeLocked(e.id);
-                }
-                else if (gate.Length > 0)
-                {
-                    SetHint(e.displayName + " is locked: " + gate, ColorToken.Danger);
-                    rail.ShakeLocked(e.id);
-                }
+                _wanted = e;
+                Refresh();
+                UIAnim.Punch(raceButton.transform, 0.08f);
                 return;
             }
-            // Not playable yet: say why instead of silently doing nothing.
-            SetHint(e.displayName + ": " + (string.IsNullOrEmpty(e.playNote) ? "not playable yet." : e.playNote), ColorToken.Danger);
-            rail.ShakeLocked(e.id);
+            _wanted = null;
+            GameServices.Actions?.SelectCatalogItem(_tab, e.id);
+            Refresh();
         }
 
-        /// <summary>The message line sits on its own pill so it keeps its contrast over the world.</summary>
-        private void SetHint(string text, ColorToken colour)
+        private void OnMainPressed()
         {
-            bool has = text.Length > 0;
-            if (hintBanner != null)
+            if (_wanted == null) { ScreenNav.Go(() => GameServices.Actions?.StartRace()); return; }
+            var m = GameServices.Model; string id = _wanted.id;
+            if (m.Coins < m.PriceOf(id))
             {
-                // Activate first: enabling the label re-applies its theme style, which would overwrite the colour set below.
-                bool wasShown = hintBanner.activeSelf;
-                hintBanner.SetActive(has);
-                if (has) UIAnim.Punch(hintBanner.transform, wasShown ? 0.05f : 0.1f);
+                rail.ShakeLocked(id);
+                UIAnim.Punch(coinsText.transform.parent, 0.2f);      // not enough yet: look at the coins
+                return;
             }
-            hintText.SetText(text);
-            hintText.color = UIThemeManager.Current.GetColor(colour);
-        }
-
-        /// <summary>Roads change the run, so say how: grip, speed, ink cost and coin value of the tapped track.</summary>
-        private void ShowTraits(CatalogEntry e)
-        {
-            if (e.kind != CatalogKind.Surface) { SetHint(string.Empty, ColorToken.TextPrimary); return; }
-            SetHint(e.displayName + ": " + e.TraitsLine(), ColorToken.TextPrimary);
+            GameServices.Actions?.SelectCatalogItem(_tab, id);
+            if (!m.IsLocked(_wanted)) _wanted = null;
+            Refresh();
+            UIAnim.Punch(raceButton.transform, 0.12f);
         }
 
         private void Refresh()
         {
-            var m = GameServices.Model;
-            var theme = UIThemeManager.Current;
-            var cat = AssetCatalog.Load();
-            string world = cat?.Find(m.SelectedWorldId)?.displayName ?? "";
-            string road = cat?.Find(m.SelectedSurfaceId)?.displayName ?? "";
+            var m = GameServices.Model; var theme = UIThemeManager.Current;
+            coinsText.SetText("{0}", m.Coins);
+            if (_lastCoins >= 0 && _lastCoins != m.Coins) UIAnim.Punch(coinsText.transform.parent, 0.12f);
+            _lastCoins = m.Coins;
 
-            rail.Refresh(m.SelectedId(_tab), null);
-
+            rail.Refresh(m.SelectedId(_tab), _wanted);
             bool worlds = _tab == CatalogKind.World;
-            worldTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonCalm);
-            roadTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyButtonCalm : SpriteSlot.SkyButtonCoral);
-            worldTabLabel.SetText("WORLD\n<size=62%>" + world + "</size>");
-            roadTabLabel.SetText("ROAD\n<size=62%>" + road + "</size>");
-            var onAccent = theme.GetColor(ColorToken.TextOnAccent);
-            var onSteel = theme.GetColor(ColorToken.TextPrimary);
-            worldTabLabel.color = worlds ? onAccent : onSteel;
-            roadTabLabel.color = worlds ? onSteel : onAccent;
+            worldTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyRoundCoral : SpriteSlot.SkyRound);
+            roadTabImage.sprite = theme.GetSprite(worlds ? SpriteSlot.SkyRound : SpriteSlot.SkyRoundCoral);
 
-            summaryText.SetText(world + " on " + road);
-            if (hintText.text.Length == 0) SetHint(string.Empty, ColorToken.TextPrimary);
+            bool buying = _wanted != null; int price = buying ? m.PriceOf(_wanted.id) : 0; bool rich = m.Coins >= price;
+            raceFace.SetActive(!buying); priceFace.SetActive(buying);
+            priceText.SetText("{0}", price);
+            priceText.color = theme.GetColor(rich ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
+            raceImage.sprite = theme.GetSprite(rich ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
+
+            var road = worlds ? null : _wanted ?? AssetCatalog.Load()?.Find(m.SelectedSurfaceId);
+            traits.SetActive(road != null);
+            if (road == null) return;
+            Dots(gripDots, road.GripDots, theme); Dots(speedDots, road.SpeedDots, theme); Dots(coinDots, road.CoinDots, theme);
+        }
+
+        private static void Dots(Image[] dots, int on, UITheme theme)
+        {
+            for (int i = 0; i < dots.Length; i++) dots[i].sprite = theme.GetSprite(i < on ? SpriteSlot.SkyPipOn : SpriteSlot.SkyPipOff);
         }
     }
 }

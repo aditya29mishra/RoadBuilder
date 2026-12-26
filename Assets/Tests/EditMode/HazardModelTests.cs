@@ -372,7 +372,7 @@ namespace RoadBuilderGame.Tests
             foreach (var id in new[] { StageCues.EaterSurge, StageCues.ProjBolt, StageCues.BossPhase, StageCues.BossRing, StageCues.Finish, StageCues.FireBolt, StageCues.PhaseFlare })
             {
                 Assert.IsTrue(StageCues.Registry.Contains(id), id);
-                StageCues.Placeholder(id, out string sfx, out _, out _);
+                StageCues.Placeholder(id, out string sfx, out _);
                 Assert.IsNotNull(sfx, id);
             }
         }

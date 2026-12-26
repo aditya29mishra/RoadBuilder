@@ -16,7 +16,8 @@ namespace RoadBuilderGame.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Boot()
         {
-            DOTween.Init(true, true, LogBehaviour.ErrorsOnly).SetCapacity(200, 50);
+            // No recycling: a stored reference to a finished tween would point at somebody else's tween, and killing or pausing it broke that one (invisible Pause popup).
+            DOTween.Init(false, true, LogBehaviour.ErrorsOnly).SetCapacity(200, 50);
             DOTween.defaultEaseType = Ease.OutCubic;
         }
 
@@ -30,7 +31,7 @@ namespace RoadBuilderGame.UI
             rt.anchoredPosition = restPos;
             rt.localScale = Vector3.one;
 
-            var seq = DOTween.Sequence().SetUpdate(true).SetLink(cg.gameObject);
+            var seq = DOTween.Sequence().SetUpdate(true).SetLink(cg.gameObject).SetTarget(cg);      // the target lets Hide stop a show that is still running
             switch (style)
             {
                 case ShowStyle.SlideUp:
@@ -98,6 +99,19 @@ namespace RoadBuilderGame.UI
                     label.SetText(format, v);
                 }, to, duration)
                 .SetEase(Ease.OutQuad).SetUpdate(true).SetLink(label.gameObject).SetTarget(label);
+        }
+
+        /// <summary>For a tween whose reference is kept: unscaled, dies with its owner, and never recycled, so an old reference cannot reach somebody else's tween.</summary>
+        internal static T Own<T>(this T tween, GameObject owner) where T : Tween
+        {
+            return tween.SetUpdate(true).SetLink(owner).SetRecyclable(false);
+        }
+
+        /// <summary>A finger or the mouse went down in this frame, wherever it is.</summary>
+        internal static bool TapStarted()
+        {
+            var pointer = UnityEngine.InputSystem.Pointer.current;
+            return pointer != null && pointer.press.wasPressedThisFrame;
         }
 
         /// <summary>Endless gentle pulse. The caller owns it and must kill it (StopPulse) when done.</summary>

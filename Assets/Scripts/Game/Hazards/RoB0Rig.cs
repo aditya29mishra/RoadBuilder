@@ -16,7 +16,7 @@ namespace RoadBuilderGame
         private readonly Transform _root, _fall, _spin, _sway, _kick, _shake, _muzzle, _shieldT;
         private readonly SpriteRenderer _body, _flash, _shield, _flameL, _flameR;
         private readonly Transform _bodyT, _flameLT, _flameRT;
-        private readonly Sprite[] _pose = new Sprite[D.PoseCount];
+        private readonly Sprite[] _pose = new Sprite[D.PoseCount]; private BossLook _look;
         private readonly Material _flashMat; private readonly RoB0Fx _fx;
         private readonly Tweener _tRecoil, _tShake, _tEnterMove, _tEnterScale; private readonly Sequence _tPop, _tDefeat;
         private static readonly int FlashId = Shader.PropertyToID("_Flash");
@@ -35,19 +35,19 @@ namespace RoadBuilderGame
         public RoB0Rig(Transform root, HazardArtSet a, RoB0Fx fx)
         {
             _root = root; _fx = fx;
-            _pose[(int)Pose.Idle] = a.rob0Idle; _pose[(int)Pose.Blink] = a.rob0EyeOpen; _pose[(int)Pose.Angry] = a.rob0EyeAngry;
-            _pose[(int)Pose.Firing] = a.rob0Firing; _pose[(int)Pose.Hurt] = a.rob0Hurt; _pose[(int)Pose.Damaged] = a.rob0Damaged;
+            _look = a.robot; for (int i = 0; i < D.PoseCount; i++) _pose[i] = _look.Pose((Pose)i);
             _fall = Node("Fall", _root); _spin = Node("Spin", _fall); _sway = Node("Sway", _spin); _kick = Node("Kick", _sway); _shake = Node("Shake", _kick);
             _muzzle = Node("Muzzle", _shake);
             _flameL = SpriteFactory.CreateSprite("FlameL", _shake, Flame(), D.FlameColor, D.OrderFlameTop); _flameR = SpriteFactory.CreateSprite("FlameR", _shake, Flame(), D.FlameColor, D.OrderFlameTop);
-            _flameLT = _flameL.transform; _flameRT = _flameR.transform; _flameLT.localPosition = D.JetL; _flameRT.localPosition = D.JetR;
+            _flameLT = _flameL.transform; _flameRT = _flameR.transform;
             _body = SpriteFactory.CreateSprite("Body", _shake, _pose[0], Color.white, D.OrderBody); _bodyT = _body.transform;
             _flash = SpriteFactory.CreateSprite("Flash", _shake, _pose[0], Color.white, D.OrderFlash); _flash.transform.SetParent(_bodyT, false);
             if (a.flashShader != null) { _flashMat = new Material(a.flashShader) { name = "RoB0Flash" }; _flash.sharedMaterial = _flashMat; }
             _flash.enabled = false;
             _held = SpriteFactory.CreateSprite("HeldShot", _shake, null, Color.white, D.OrderFx - 1); _heldT = _held.transform; _held.enabled = false;
             _shield = SpriteFactory.CreateSprite("Shield", _sway, a.rob0Shield, Color.white, D.OrderShield); _shieldT = _shield.transform;
-            _shieldT.localPosition = D.ShieldCentre; _shieldT.localScale = Vector3.one * D.ShieldScale; _shield.enabled = false;
+            _shieldT.localScale = Vector3.one * D.ShieldScale; _shield.enabled = false;
+            ApplyLook();
             _ph = ((_rs >> 4) & 0xFF) * 0.0245f;
 
             // tweens: created once, restarted (SetAutoKill(false)). Each animates one property of one transform.
@@ -65,7 +65,12 @@ namespace RoadBuilderGame
                 .SetAutoKill(false).Pause();
         }
 
-        private static Transform Node(string n, Transform parent) { var t = new GameObject(n).transform; t.SetParent(parent, false); return t; }
+        /// <summary>Swaps the character (robot or alien). Call while hidden.</summary>
+        public void SetLook(BossLook look) { if (look == null || look == _look) return; _look = look; for (int i = 0; i < D.PoseCount; i++) _pose[i] = look.Pose((Pose)i); _cur = (Pose)(-1); ApplyLook(); }
+        private void ApplyLook() { _flameLT.localPosition = _look.jetL; _flameRT.localPosition = _look.jetR; _shieldT.localPosition = _look.shieldCentre; _body.sprite = _flash.sprite = _pose[0]; }
+        public float Top => _look.top;
+
+        private static Transform Node(string n, Transform parent) { return RuntimeParts.Group(n, parent); }
 
         private static Sprite Flame()
         {
@@ -126,7 +131,7 @@ namespace RoadBuilderGame
             if (_defeated) return;
             _wind = 0f; _held.enabled = false; _throw = ThrowSeconds;
             _fireLeft = D.FireSeconds; _boost = 1f; _tRecoil.Restart(); ApplyPose(Resolve());
-            Vector2 m = _shake.TransformPoint(D.FlashPoint);
+            Vector2 m = _shake.TransformPoint(_look.firingMuzzle);
             _fx.Emit(m, Vector2.zero, 0.14f, 0.5f, 1.5f, new Color(1f, 0.95f, 0.7f, 0.9f));
             _fx.Burst(m, 6, 6f, 0.3f, 0.2f, 0.05f, new Color(0.6f, 0.9f, 1f, 0.9f), 0f, ref _rs);
         }
@@ -252,11 +257,11 @@ namespace RoadBuilderGame
                 if ((_sparkIn -= dt) <= 0f)
                 {
                     _sparkIn = Mathf.Lerp(D.SparkMin, D.SparkMax, Rand());
-                    Vector2 sp = _shake.TransformPoint(D.SparkPoint);
+                    Vector2 sp = _shake.TransformPoint(_look.spark);
                     _fx.Burst(sp, 5, 4f, 0.35f, 0.22f, 0.04f, new Color(1f, 0.9f, 0.4f, 1f), 6f, ref _rs);
                     _flashAmt = Mathf.Max(_flashAmt, 0.25f);
                 }
-                if ((_smokeIn -= dt) <= 0f) { _smokeIn = 0.22f; _fx.Emit(_shake.TransformPoint(D.SparkPoint), new Vector2(0.5f, 1.4f), 0.9f, 0.25f, 0.9f, new Color(0.25f, 0.25f, 0.3f, 0.5f), 0f); }
+                if ((_smokeIn -= dt) <= 0f) { _smokeIn = 0.22f; _fx.Emit(_shake.TransformPoint(_look.spark), new Vector2(0.5f, 1.4f), 0.9f, 0.25f, 0.9f, new Color(0.25f, 0.25f, 0.3f, 0.5f), 0f); }
             }
             else if (_defeated && (_smokeIn -= dt) <= 0f) { _smokeIn = 0.06f; _fx.Emit(_body.transform.position, new Vector2(0.4f, 1.2f), 1f, 0.4f, 1.3f, new Color(0.2f, 0.2f, 0.25f, 0.7f), 0f); }
             _fx.Tick(dt);
@@ -277,8 +282,7 @@ namespace RoadBuilderGame
             if (p == _cur) return;
             _cur = p; int i = (int)p; var s = _pose[i] != null ? _pose[i] : _pose[0];
             _body.sprite = s; _flash.sprite = s;
-            _bodyT.localPosition = D.PoseOffset[i]; _bodyT.localScale = Vector3.one * D.PoseScale[i];
-            _muzzle.localPosition = D.PoseMuzzle[i];
+            _muzzle.localPosition = i == (int)Pose.Firing ? _look.firingMuzzle : _look.muzzle;
         }
 
         private float Rand() { _rs = _rs * 1664525u + 1013904223u; return ((_rs >> 8) & 0xFFFF) / 65535f; }

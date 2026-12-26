@@ -135,8 +135,6 @@ namespace RoadBuilderGame
             return false;
         }
 
-        public static void AddScrap(PlayerProfile p, int n) { if (n > 0) p.scrap += n; }
-        public static bool SpendScrap(PlayerProfile p, int n) { if (n < 0 || p.scrap < n) return false; p.scrap -= n; return true; }
     }
 
     public struct DailyChallengeDef { public uint seed; public string date, vehicleId, worldId; public string[] eventIds; public int rewardCoins; }
@@ -211,20 +209,23 @@ namespace RoadBuilderGame
         }
     }
 
-    public enum AdPlacement { DoubleCoins, Revive, ExtraDailyReward }
+    public enum AdPlacement { DoubleCoins, Revive, ExtraDailyReward, DoubleGift }
 
-    /// <summary>Rewarded-ad seam. No SDK exists in the project; the user picks one later (Google Play Families review first).</summary>
+    /// <summary>Rewarded-ad seam. The game knows only this; the AdMob version lives in RB.Ads and plugs itself in through <see cref="AdOffers.ServiceFactory"/>.</summary>
     public interface IAdService
     {
         bool IsRewardedReady(AdPlacement placement);
         /// <summary>Shows a rewarded ad and calls back true when the reward is earned.</summary>
         void ShowRewarded(AdPlacement placement, Action<bool> onResult);
+        /// <summary>An ad finished loading, so an offer may now be shown. Raised on the main thread.</summary>
+        event Action ReadyChanged;
     }
 
     public sealed class NoOpAdService : IAdService
     {
         public bool IsRewardedReady(AdPlacement placement) { return false; }
         public void ShowRewarded(AdPlacement placement, Action<bool> onResult) { if (onResult != null) onResult(false); }
+        public event Action ReadyChanged { add { } remove { } }
     }
 
     /// <summary>Editor and development builds only: pretends an ad was watched.</summary>
@@ -232,9 +233,10 @@ namespace RoadBuilderGame
     {
         public bool IsRewardedReady(AdPlacement placement) { return true; }
         public void ShowRewarded(AdPlacement placement, Action<bool> onResult) { if (onResult != null) onResult(true); }
+        public event Action ReadyChanged { add { } remove { } }
     }
 
-    /// <summary>Offer limits (blueprint D7): 2x coins max 2/day, revive max 1 per run, extra daily reward max 1/day. Never while a run is active. Counters live in the profile.</summary>
+    /// <summary>Offer limits (blueprint D7): 2x coins max 2/day, 2x on a gift max 5/day, revive max 1 per run, extra daily reward max 1/day. Never while a run is active. Counters live in the profile.</summary>
     public sealed class AdOffers
     {
         private readonly PlayerProfile _p;
@@ -246,8 +248,16 @@ namespace RoadBuilderGame
 
         public AdOffers(PlayerProfile p, ProgressionTuningSO t, IAdService ads, Func<DateTime> utcNow) { _p = p; _t = t; _ads = ads ?? new NoOpAdService(); _utc = utcNow ?? (() => DateTime.UtcNow); }
 
+        /// <summary>Set by the ad SDK's assembly before the first scene. Null, or a null result, falls back to the services here.</summary>
+        public static Func<IAdService> ServiceFactory;
+
+        /// <summary>An ad finished loading: offers that were hidden may be possible now.</summary>
+        public event Action ReadyChanged { add { _ads.ReadyChanged += value; } remove { _ads.ReadyChanged -= value; } }
+
         public static IAdService CreateDefaultService()
         {
+            var sdk = ServiceFactory != null ? ServiceFactory() : null;
+            if (sdk != null) return sdk;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             return new EditorFakeAdService();
 #else
@@ -259,7 +269,7 @@ namespace RoadBuilderGame
         public void BeginRun(bool continuation = false) { RunActive = true; if (!continuation) _reviveThisRun = 0; }
         public void EndRun() { RunActive = false; }
 
-        private void RollDay() { string k = DailyChallenge.DateKey(_utc()); if (_p.adDate != k) { _p.adDate = k; _p.adDoubleUsed = 0; _p.adExtraDailyUsed = 0; } }
+        private void RollDay() { string k = DailyChallenge.DateKey(_utc()); if (_p.adDate != k) { _p.adDate = k; _p.adDoubleUsed = 0; _p.adExtraDailyUsed = 0; _p.adGiftUsed = 0; } }
 
         public int Remaining(AdPlacement a)
         {
@@ -267,6 +277,7 @@ namespace RoadBuilderGame
             switch (a)
             {
                 case AdPlacement.DoubleCoins: return Mathf.Max(0, _t.doubleCoinsPerDay - _p.adDoubleUsed);
+                case AdPlacement.DoubleGift: return Mathf.Max(0, _t.doubleGiftPerDay - _p.adGiftUsed);
                 case AdPlacement.ExtraDailyReward: return Mathf.Max(0, _t.extraDailyRewardPerDay - _p.adExtraDailyUsed);
                 default: return Mathf.Max(0, _t.revivePerRun - _reviveThisRun);
             }
@@ -290,6 +301,7 @@ namespace RoadBuilderGame
         {
             RollDay();
             if (a == AdPlacement.DoubleCoins) _p.adDoubleUsed++;
+            else if (a == AdPlacement.DoubleGift) _p.adGiftUsed++;
             else if (a == AdPlacement.ExtraDailyReward) _p.adExtraDailyUsed++;
             else _reviveThisRun++;
         }

@@ -34,7 +34,7 @@ namespace RoadBuilderGame
 
         public static IReadOnlyList<ProjectileDefinitionSO> Defaults()
         {
-            if (_defaults != null) return _defaults;
+            if (_defaults != null && _defaults[0] != null) return _defaults;
             _defaults = new List<ProjectileDefinitionSO>
             {
                 Row("hills", "PRJ-BOULDER", "Boulder Ball", ProjectilePattern.Arc, 9f, TelegraphShape.Marker, "dust cloud", ProjectileSurfaceEffect.BreakWeak, 0.1f, 1.8f, new Color(0.62f, 0.55f, 0.45f), 1.1f),

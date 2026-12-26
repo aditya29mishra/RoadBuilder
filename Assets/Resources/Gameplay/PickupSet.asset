@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 609745878637b496585119740242c76f, type: 3}
+  m_Name: PickupSet
+  m_EditorClassIdentifier: RB.Core::RoadBuilderGame.PickupSetSO
+  prefab: {fileID: 5053785516169816959, guid: e39c5217b0987422f8b8638153a808dd, type: 3}
+  entries:
+  - type: 0
+    spriteKey: Coin
+    worldSize: 0.8
+    glow: {r: 1, g: 0.85, b: 0.3, a: 0.28}
+  - type: 1
+    spriteKey: Heart
+    worldSize: 1.05
+    glow: {r: 1, g: 0.4, b: 0.45, a: 0.45}
+  - type: 2
+    spriteKey: InkCanister
+    worldSize: 1.2
+    glow: {r: 0.4, g: 0.75, b: 1, a: 0.5}
+  - type: 3
+    spriteKey: Pickup_Gem
+    worldSize: 1.1
+    glow: {r: 0.8, g: 0.6, b: 1, a: 0.5}
+  - type: 4
+    spriteKey: Pickup_Shield
+    worldSize: 1.25
+    glow: {r: 0.4, g: 0.75, b: 1, a: 0.5}
+  - type: 5
+    spriteKey: Pickup_Magnet
+    worldSize: 1.25
+    glow: {r: 1, g: 0.4, b: 0.45, a: 0.45}
+  - type: 6
+    spriteKey: Pickup_Double
+    worldSize: 1.25
+    glow: {r: 1, g: 0.85, b: 0.3, a: 0.28}
+  - type: 7
+    spriteKey: Pickup_SlowMo
+    worldSize: 1.25
+    glow: {r: 0.5, g: 1, b: 0.6, a: 0.5}
+  - type: 8
+    spriteKey: Pickup_Ghost
+    worldSize: 1.25
+    glow: {r: 0.8, g: 0.6, b: 1, a: 0.5}
+  - type: 9
+    spriteKey: Pickup_Ring
+    worldSize: 2
+    glow: {r: 1, g: 1, b: 1, a: 0}
+  - type: 10
+    spriteKey: Pickup_Ring
+    worldSize: 2.6
+    glow: {r: 1, g: 1, b: 1, a: 0}
+  popSeconds: 0.18
+  prewarm: 48

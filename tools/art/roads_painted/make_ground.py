@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ground pieces of every painted world, cut from its own near layer: uv run --with pillow --with numpy --with scipy tools/art/roads_painted/make_ground.py
-ground_<world>_<width>x256.png  the ground below the near layer's ground line, continued downward (feathered top), repeats along x, ends in one plain colour that the game continues below
+ground_<world>_<width>x256.png  the ground below the near layer's ground line, continued downward (feathered top), repeats along x; the game stacks it under itself, so it has no plain or dark lower edge
 verge_<world>_1024x64.png    a ragged strip of the same ground that covers road edges and pillar feet, repeats along x"""
 import glob, os, json
 import numpy as np
@@ -21,7 +21,9 @@ for f in sorted(glob.glob("Assets/Art/Smooth/Backgrounds/Painted/*/bg_*_near.png
         e = min(bh, H - y); acc[y:y + e] += np.roll(flat, i * 731, 1)[:e] * ramp[:e]; wt[y:y + e] += ramp[:e]
     deep = acc / np.maximum(wt, 1e-3); t = np.linspace(0, 1, H)[:, None, None]; top = band[-12:].mean((0, 1))
     end = fill * .55 + top * .45; deep = deep - base + top * (1 - t) + end * t; q = np.clip((t - .55) / .43, 0, 1); q = q * q * (3 - 2 * q); deep = deep * (1 - q) + end * q; al = np.clip(np.arange(H) / 26, 0, 1)[:, None] * np.ones((1, w))
-    Image.fromarray(np.clip(np.dstack([deep, al * 255]), 0, 255).astype(np.uint8), "RGBA").save(f"{OUT}ground_{n}_{w}x{H}.png")
+    # the slab in the game is stacked under itself, so it keeps one tone from top to bottom (no dark or plain lower edge) and only its top is feathered
+    slab = acc / np.maximum(wt, 1e-3); slab = slab - nd.gaussian_filter1d(slab.mean(1, keepdims=True), 24, axis=0) + top
+    Image.fromarray(np.clip(np.dstack([slab, al * 255]), 0, 255).astype(np.uint8), "RGBA").save(f"{OUT}ground_{n}_{w}x{H}.png")
     # verge: top edge ragged (blades of grass, or crumbs), bottom edge fades away
     V = 64; src = deep[24:24 + V]; x0 = int(np.argmin([np.abs(np.diff(src[:, s:s + 1100].mean(0), axis=0)).max() for s in range(0, w - 1100, 40)])) * 40
     p = src[:, x0:x0 + 1088]; k = np.linspace(0, 1, 64)[None, :, None]; v = p[:, :1024].copy(); v[:, :64] = p[:, 1024:1088] * (1 - k) + p[:, :64] * k

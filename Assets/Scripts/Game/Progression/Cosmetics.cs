@@ -21,12 +21,12 @@ namespace RoadBuilderGame
 
         public static bool Owned(PlayerProfile p, string id) { return p.cosmeticsOwned != null && p.cosmeticsOwned.Contains(id); }
 
-        /// <summary>Adds a cosmetic and equips it on the vehicle it belongs to when that slot is empty. An owned duplicate pays scrap instead (blueprint D1: scrap from duplicate parts). Returns true when it was new.</summary>
+        /// <summary>Adds a cosmetic and equips it on the vehicle it belongs to when that slot is empty. An owned duplicate pays coins instead. Returns true when it was new.</summary>
         public static bool Grant(PlayerProfile p, ProgressionTuningSO t, string id, string equipOn = null)
         {
             if (p == null || string.IsNullOrEmpty(id)) return false;
             if (p.cosmeticsOwned == null) p.cosmeticsOwned = new List<string>();
-            if (p.cosmeticsOwned.Contains(id)) { MasteryService.AddScrap(p, t != null ? t.scrapPerDuplicate : 5); return false; }
+            if (p.cosmeticsOwned.Contains(id)) { if (t != null) p.coins += t.duplicateCoins; return false; }
             p.cosmeticsOwned.Add(id);
             string veh = equipOn ?? VehicleOf(id);
             if (!string.IsNullOrEmpty(veh))
@@ -104,7 +104,7 @@ namespace RoadBuilderGame
             return (h % 360u) / 360f;
         }
 
-        /// <summary>Gives everything a save already earned but never recorded (mastery levels claimed before cosmetics existed, finished goals). No scrap is paid for these. Safe to run at every load.</summary>
+        /// <summary>Gives everything a save already earned but never recorded (mastery levels claimed before cosmetics existed, finished goals). No coins are paid for these. Safe to run at every load.</summary>
         public static void Reconcile(PlayerProfile p, ProgressionTuningSO t)
         {
             if (p == null || t == null || p.vehicleProgress == null) return;
@@ -124,10 +124,10 @@ namespace RoadBuilderGame
             }
         }
 
-        /// <summary>Test hook: grants and equips without paying scrap.</summary>
+        /// <summary>Test hook: grants and equips without paying coins.</summary>
         public static void GrantQuiet_ForTests(PlayerProfile p, string id) { GrantQuiet(p, null, id); }
 
-        private static void GrantQuiet(PlayerProfile p, ProgressionTuningSO t, string id) { int scrap = p.scrap; Grant(p, t, id); p.scrap = scrap; }
+        private static void GrantQuiet(PlayerProfile p, ProgressionTuningSO t, string id) { int coins = p.coins; Grant(p, t, id); p.coins = coins; }
 
         /// <summary>Awards the goal sticker when a vehicle's mastery goal has just been met. Returns true when granted.</summary>
         public static bool CheckGoal(PlayerProfile p, ProgressionTuningSO t, string vehicleId)
@@ -165,12 +165,11 @@ namespace RoadBuilderGame
 
         private static void Add(SpriteRenderer body, string name, Sprite sprite, Color color, Vector3 worldPos, float worldSize)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(body.transform, true);
+            var r = RuntimeParts.Sprite(name, body.transform);
+            var go = r.gameObject;
             go.transform.position = worldPos;
             float s = worldSize / Mathf.Max(0.01f, sprite.bounds.size.y);
             var ls = body.transform.lossyScale; go.transform.localScale = new Vector3(s / Mathf.Max(0.0001f, Mathf.Abs(ls.x)), s / Mathf.Max(0.0001f, Mathf.Abs(ls.y)), 1f);
-            var r = go.AddComponent<SpriteRenderer>();
             r.sprite = sprite; r.color = color;
             r.sortingLayerID = body.sortingLayerID; r.sortingOrder = body.sortingOrder + 1;
         }

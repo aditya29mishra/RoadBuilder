@@ -2,7 +2,7 @@
 """Clear Sky UI art (look C). Two jobs:
   plates : draws the cream, coral and yellow button shapes (9-slice, own procedural art)
   pieces : cuts the ChatGPT pictures (logo, icon sheet, brush) from Docs/incoming-art/ui-gpt into sprites
-Run: uv run -q --with pillow --with numpy --with scipy tools/ui/clear_sky.py plates|pieces|icons2|sheet <out>
+Run: uv run -q --with pillow --with numpy --with scipy tools/ui/clear_sky.py plates|pieces|icons2|icons3|sheet <out>
 """
 import sys
 from pathlib import Path
@@ -55,6 +55,7 @@ def plates():
     plate("UI_Sky_Button_Off", 200, 212, 88, 14, GREY, 0.24)
     plate("UI_Sky_Button_Calm", 200, 212, 88, 14, CREAM, 0.30)
     plate("UI_Sky_Round_Cream", 164, 164, 82, 7, CREAM)
+    plate("UI_Sky_Round_Coral", 164, 164, 82, 7, CORAL)
     plate("UI_Sky_Pill_Cream", 90, 68, 34, 5, CREAM)
     plate("UI_Sky_Pill_Yellow", 70, 52, 26, 4, YELLOW, 0.22)
     plate("UI_Sky_Dot", 44, 44, 22, 0, RED, 0.25, ring=5)
@@ -166,6 +167,24 @@ def icons2():
     print("ok")
 
 
+def icons3():
+    """Third ChatGPT sheet (menus round 2): 4 x 3 icons. Also draws the coral round plate for the tab in use."""
+    plate("UI_Sky_Round_Coral", 164, 164, 82, 7, CORAL)
+    sheet = Image.open(SRC / "r2_icons.png").convert("RGBA")
+    names = ["Planet", "Road", "Streak", "Shop", "GiftOpen", "GiftClosed", "Flame", "Tick", "Flag", "Star", "StarOff", "Paint"]
+    cw, ch = sheet.width / 4, sheet.height / 3
+    for i, n in enumerate(names):
+        x, y = i % 4, i // 4
+        c = sheet.crop((round(x * cw), round(y * ch), round((x + 1) * cw), round((y + 1) * ch)))
+        a = np.array(c.getchannel("A"))
+        edge = max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max())
+        if edge > 20:
+            print("WARNING", n, "touches its cell edge", edge)
+        size = 320 if n == "GiftOpen" else 200
+        fit(trim(clean(c)), size, size).save(OUT / f"UI_Sky_Icon_{n}.png")
+    print("ok")
+
+
 def clean(im, keep=0.004):
     """Remove the faint coloured specks the generator leaves around the edges: weak alpha and small islands."""
     from scipy import ndimage as nd
@@ -234,4 +253,5 @@ def sheet():
     s.save(sys.argv[2])
 
 
-{"plates": plates, "pieces": pieces, "icons2": icons2, "sheet": sheet}[sys.argv[1]]()
+if __name__ == "__main__":
+    {"plates": plates, "pieces": pieces, "icons2": icons2, "icons3": icons3, "sheet": sheet}[sys.argv[1]]()

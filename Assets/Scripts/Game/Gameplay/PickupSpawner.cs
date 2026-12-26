@@ -5,26 +5,40 @@ namespace RoadBuilderGame
 {
     /// <summary>
     /// Spawns coins, ink canisters and hearts ahead of the car along a world-space wave, and removes
-    /// them behind it. Extracted from RoadGameManager unchanged.
+    /// them behind it. Every pickup is one pooled prefab (<see cref="PickupSetSO"/>): nothing is created or destroyed during a run.
     /// </summary>
     public sealed class PickupSpawner
     {
         private readonly RoadBuilder _road;
         private readonly List<Collectible> _active = new List<Collectible>();
+        private readonly Stack<Collectible> _pool = new Stack<Collectible>();
+        private readonly PickupSetSO _set;
+        private readonly Transform _root;
         private float _nextSpawnX = 14f;
 
-        public PickupSpawner(RoadBuilder road)
+        /// <param name="root">Scene parent of every pickup, so the hierarchy stays grouped.</param>
+        public PickupSpawner(RoadBuilder road, PickupSetSO set, Transform root)
         {
-            _road = road;
+            _road = road; _set = set; _root = root;
+            for (int i = 0; i < set.prewarm; i++) _pool.Push(NewPickup());
         }
 
-        /// <summary>Destroy every live pickup and restart spawning at <paramref name="firstSpawnX"/>.</summary>
+        private Collectible NewPickup() { var c = Object.Instantiate(_set.prefab, _root); c.gameObject.SetActive(false); return c; }
+        private void Return(int i) { var c = _active[i]; _active.RemoveAt(i); if (c == null) return; if (!c.IsFree) c.Release(); _pool.Push(c); }
+
+        /// <summary>Release every live pickup and restart spawning at <paramref name="firstSpawnX"/>.</summary>
         public void Reset(float firstSpawnX)
         {
-            foreach (var col in _active)
-                if (col != null) Object.Destroy(col.gameObject);
-            _active.Clear();
+            for (int i = _active.Count - 1; i >= 0; i--) Return(i);
             _nextSpawnX = firstSpawnX;
+        }
+
+        /// <summary>The first two coin groups of a run are placed by hand: a line that says "drive here", then an arc that says "draw a hill".</summary>
+        public void PlaceOpening(float startX)
+        {
+            CoinShape(Shape.Line, startX + Tuning.firstCoinLineM);
+            CoinShape(Shape.Arc, startX + Tuning.firstCoinArcM);
+            _nextSpawnX = Mathf.Max(_nextSpawnX, startX + Tuning.firstCoinArcM + 16f);
         }
 
         /// <summary>Set by the manager: how full the ink tank is (0 to 1) and whether a heart would help.</summary>
@@ -34,6 +48,8 @@ namespace RoadBuilderGame
         public System.Func<float> InkPerMeter = () => 1.2f;      // ink one metre of road costs
         public GameplayTuning Tuning = GameplayTuning.Load();
 
+        private static readonly Collectible.Type[] PowerKinds = { Collectible.Type.Shield, Collectible.Type.Magnet, Collectible.Type.Double, Collectible.Type.SlowMo, Collectible.Type.Ghost };
+        private static readonly string[] PowerKeys = System.Array.ConvertAll((Collectible.Type[])System.Enum.GetValues(typeof(Collectible.Type)), t => "Pickup_" + t);
         private enum Shape { Arc, Line, Zigzag, Ring, Pile }
         private float _lastInkX = -100f;
         private static readonly System.Collections.Generic.Dictionary<string, Sprite> Sprites = new System.Collections.Generic.Dictionary<string, Sprite>();
@@ -63,10 +79,9 @@ namespace RoadBuilderGame
 
         private Collectible Place(Collectible.Type t, string sprite, float x, float y)
         {
-            var go = new GameObject("Pickup_" + t);
-            go.transform.position = new Vector3(x, y, 0f);
-            var pickup = go.AddComponent<Collectible>();
-            pickup.Init(t, Icon(sprite));
+            var pickup = _pool.Count > 0 ? _pool.Pop() : NewPickup();
+            _set.TryGet(t, out var look);
+            pickup.Init(t, Icon(sprite), look, new Vector3(x, y, 0f), _set.popSeconds);
             _active.Add(pickup);
             return pickup;
         }
@@ -111,7 +126,7 @@ namespace RoadBuilderGame
 
             Collectible nearest = null;
             foreach (var c in _active)
-                if (c != null && c.itemType == Collectible.Type.Ink && c.transform.position.x > carX - 0.5f
+                if (c != null && c.IsLive && c.itemType == Collectible.Type.Ink && c.transform.position.x > carX - 0.5f
                     && (nearest == null || c.transform.position.x < nearest.transform.position.x)) nearest = c;
 
             if (nearest == null) { Place(Collectible.Type.Ink, "InkCanister", x, y); _lastInkX = x; return; }
@@ -144,8 +159,7 @@ namespace RoadBuilderGame
         public void PlaceCoinGate(float x, float h01)
         {
             var g = Place(Collectible.Type.CoinGate, "Pickup_Ring", x, GroundY(x) + 0.5f + 1.5f * h01);
-            var sr = g.GetComponent<SpriteRenderer>();
-            if (sr != null) sr.color = new Color(1f, 0.85f, 0.3f, 1f);
+            g.Tint = new Color(1f, 0.85f, 0.3f, 1f);
             if (_nextSpawnX < x + 4f) _nextSpawnX = x + 4f;
         }
 
@@ -174,25 +188,20 @@ namespace RoadBuilderGame
                 else if (roll >= heartEdge && roll < gemEdge) { Place(Collectible.Type.Gem, "Pickup_Gem", x, y + 0.4f); advance = Random.Range(9f, 14f); }
                 else if (roll >= gemEdge && roll < powerEdge)
                 {
-                    var kinds = new[] { Collectible.Type.Shield, Collectible.Type.Magnet, Collectible.Type.Double, Collectible.Type.SlowMo, Collectible.Type.Ghost };
-                    var k = kinds[Random.Range(0, kinds.Length)];
-                    Place(k, "Pickup_" + k, x, y + 0.5f); advance = Random.Range(11f, 15f);
+                    var k = PowerKinds[Random.Range(0, PowerKinds.Length)];
+                    Place(k, PowerKeys[(int)k], x, y + 0.5f); advance = Random.Range(11f, 15f);
                 }
                 else
                 {
                     var shape = (Shape)Random.Range(0, 5);
-                    if (Random.value < t.coinShapeKeepChance) CoinShape(shape, x);          // value 10 per coin, so fewer shapes (D5 earnings band)
+                    if (Random.value < t.coinShapeKeepChance) CoinShape(shape, x);
                     advance = Random.Range(12f, 17f);
                 }
                 _nextSpawnX += advance;
             }
             for (int i = _active.Count - 1; i >= 0; i--)
             {
-                if (_active[i] == null || _active[i].transform.position.x < carX - 18f)
-                {
-                    if (_active[i] != null) Object.Destroy(_active[i].gameObject);
-                    _active.RemoveAt(i);
-                }
+                if (_active[i] == null || _active[i].IsFree || _active[i].transform.position.x < carX - 18f) Return(i);
             }
         }
     }

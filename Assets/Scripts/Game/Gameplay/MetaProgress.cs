@@ -35,6 +35,9 @@ namespace RoadBuilderGame
             }
         }
 
+        /// <summary>Days in a row up to now: it stays while the last gift was today or yesterday.</summary>
+        public int Streak => _p.lastDailyClaim == Today || _p.lastDailyClaim == _now().AddDays(-1).ToString("yyyy-MM-dd") ? _p.dailyStreak : 0;
+
         public bool ClaimDaily(out int coins, out int gems)
         {
             coins = gems = 0;
@@ -79,22 +82,8 @@ namespace RoadBuilderGame
             }
         }
 
-        public static string Describe(MissionState m)
-        {
-            switch ((MissionKind)m.kind)
-            {
-                case MissionKind.Distance: return "Reach " + m.target + " m in one run";
-                case MissionKind.Coins: return "Collect " + m.target + " coins";
-                case MissionKind.Flips: return "Land " + m.target + " flips";
-                case MissionKind.AirTime: return "Spend " + m.target + " s in the air";
-                case MissionKind.Boosts: return "Use boost " + m.target + " times";
-                case MissionKind.Gems: return "Find " + m.target + (m.target == 1 ? " gem" : " gems");
-                default: return "Open " + m.target + " distance chests";
-            }
-        }
-
         /// <summary>Adds a finished run to the missions and the vehicle's mastery.</summary>
-        public void RecordRun(RunStats s, float distance, string vehicleId)
+        public void RecordRun(RunStats s, float distance, string vehicleId, float creditedDistance = 0f)
         {
             EnsureMissions();
             foreach (var m in _p.missions)
@@ -113,7 +102,7 @@ namespace RoadBuilderGame
                 m.progress = Mathf.Min(m.progress, m.target);
             }
             _p.gems += s.gems;
-            AddXp(string.IsNullOrEmpty(vehicleId) ? "vehicle-start" : vehicleId, Mathf.FloorToInt(distance / 10f) + s.flips * 5);
+            AddXp(string.IsNullOrEmpty(vehicleId) ? "vehicle-start" : vehicleId, Mathf.FloorToInt(Mathf.Max(0f, distance - creditedDistance) / 10f) + s.flips * 5);
         }
 
         public bool ClaimMission(int index, out int coins, out int gems)
@@ -132,7 +121,6 @@ namespace RoadBuilderGame
         public bool AnythingToClaim()
         {
             EnsureMissions();
-            if (DailyAvailable) return true;
             foreach (var m in _p.missions) if (!m.claimed && m.progress >= m.target) return true;
             return false;
         }

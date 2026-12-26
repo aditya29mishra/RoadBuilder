@@ -12,7 +12,59 @@ namespace RoadBuilderGame
     [CreateAssetMenu(menuName = "Road Builder/Gameplay Tuning", fileName = "GameplayTuning")]
     public class GameplayTuning : ScriptableObject
     {
+        [Header("Speed (m/s)")]
+        public float startSpeed = 5.5f;
+        public float maxSpeed = 11.5f;
+        public float speedGainPerMetre = 0.03f;
+        [Tooltip("Hard limits of the car: X above the drive target, Y going up, Z falling. Stops any force from launching the car.")] public Vector3 speedLimits = new Vector3(9f, 13f, 26f);
+
+        [Tooltip("Roads, craters and events may throw the car upward. Off: the car leaves the ground only where the drawn road does.")] public bool carHops = false;
+
+        [Header("Camera")]
+        [Tooltip("The car is put back on the road when a wheel is under the road while its body is above it for this long.")] public float straddleSeconds = 0.3f;
+        [Tooltip("...or when it has moved less than stuckMetres for this long.")] public float stuckSeconds = 2.5f;
+        public float stuckMetres = 1f;
+        [Tooltip("Size of every vehicle in the world (1 = the size in the catalogue). Body, wheels and colliders grow together.")] public float vehicleScale = 1.3f;
+        [Tooltip("Half of the view height in a run. Smaller shows a bigger car.")] public float cameraHalfHeight = 5.2f;
+        [Range(0.15f, 0.5f), Tooltip("Where the car stands across the screen (0 left, 1 right).")] public float carScreenX = 0.3f;
+        [Tooltip("The road ahead is always visible for at least this many seconds at the top speed.")] public float minLookAheadSeconds = 1.2f;
+        [Tooltip("The view widens by this share at full speed.")] public float speedZoom = 0.1f;
+        [Tooltip("The view widens by this share high in the air.")] public float airZoom = 0.12f;
+
+        [Header("Race start")]
+        [Tooltip("Seconds the car is held when a run starts from a menu (READY, then GO). Drawing already works.")] public float startHoldSeconds = 0.9f;
+        [Tooltip("Seconds the car is held after Retry or a revive.")] public float retryHoldSeconds = 0.25f;
+        [Range(0.5f, 1f), Tooltip("The view starts at this share of its normal size, close on the car, and opens during the hold.")] public float startZoom = 0.8f;
+        [Tooltip("The view never opens faster than this, however short the hold is.")] public float startZoomMinSeconds = 0.45f;
+        [Range(0f, 1f), Tooltip("How far the engine revs up while the car is held.")] public float startRev01 = 0.55f;
+        [Tooltip("Dust puffs behind the car when it is released.")] public int launchDustPuffs = 8;
+
+        [Header("Game over camera")]
+        [Range(0.5f, 1f), Tooltip("The view closes in on the car to this share of its normal size.")] public float gameOverZoom = 0.85f;
+        [Tooltip("Real seconds of that move.")] public float gameOverZoomSeconds = 0.6f;
+
+        [Header("First Home after launch: the car arrives")]
+        [Tooltip("Seconds before the car starts, so the first frames after loading are not spent on it.")] public float homeArrivalDelay = 0.05f;
+        [Tooltip("The drawing lesson of the very first run ends after this many metres drawn by the player.")] public float lessonDoneMetres = 8f;
+        [Tooltip("The car waits this long at most for the splash to open.")] public float homeArrivalMaxWait = 2.5f;
+        [Tooltip("How far left of its place it starts (must be off the screen).")] public float homeArrivalMetres = 9f;
+        public float homeArrivalSeconds = 1.1f;
+        [Range(0.05f, 1f), Tooltip("Share of that time spent braking.")] public float homeArrivalBrakeShare = 0.6f;
+        [Tooltip("How hard the nose dips when it stops (degrees per second).")] public float homeArrivalNod = 140f;
+        [Tooltip("Seconds the suspension gets to calm down after the nod.")] public float homeArrivalSettleSeconds = 0.5f;
+
+        [Header("Driver")]
+        [Tooltip("Wave after the arrival (seconds).")] public float driverWaveSeconds = 1.6f;
+        [Tooltip("Cheer on a new record or a finished course (seconds).")] public float driverCheerSeconds = 3f;
+        [Tooltip("Dizzy on a normal game over (seconds).")] public float driverDizzySeconds = 4f;
+
+        [Header("Landing and dust")]
+        public float landingSquashSeconds = 0.1f;
+        public float landingSquashAmount = 0.16f;
+        [Tooltip("Seconds between two dust puffs at full speed.")] public float dustInterval = 0.09f;
+
         [Header("Boost")]
+        [Tooltip("The very first run starts with a full boost meter, so the button is learnt at once.")] public bool firstRunFreeBoost = true;
         [Tooltip("Coins one boost costs when the free meter is not full.")] public int boostCoinCost = 5;
         public float boostDuration = 1.4f;
         [Tooltip("Extra seconds per boost upgrade level above 1.")] public float boostDurationPerLevel = 0.08f;
@@ -21,7 +73,7 @@ namespace RoadBuilderGame
         [Header("Free boost meter (0 to 1; a full meter makes the next boost free)")]
         public float meterPerAirSecond = 0.25f;
         public float meterPerFlip = 0.35f;
-        public float meterPerComboCoin = 0.04f;
+        public float meterPerComboCoin = 0.015f;
 
         [Header("Ink")]
         public float inkRegenPerSec = 1f;
@@ -37,12 +89,13 @@ namespace RoadBuilderGame
         public int inkChance = 14;
 
         [Header("Coins and combo")]
-        public int coinValue = 10;
-        [Range(0f, 1f), Tooltip("Chance that a coin slot spawns its coin shape (the rest stay empty). With coinValue 10 this is 0.1 so run earnings keep the D5 bands (EarningsModel); raise it only together with a lower coinValue.")]
-        public float coinShapeKeepChance = 0.1f;
+        public int coinValue = 1;
+        [Range(0f, 1f), Tooltip("Chance that a coin slot spawns its coin shape. Many cheap coins instead of a few dear ones: the income per metre is the same as value 10 at 0.1.")]
+        public float coinShapeKeepChance = 1f;
+        [Tooltip("Metres from the start line of the hand-placed first coin line and first coin arc.")] public float firstCoinLineM = 18f, firstCoinArcM = 45f;
         public float comboWindow = 2.2f;
-        public int comboPerStep = 5;
-        public int maxMultiplier = 5;
+        public int comboPerStep = 12;
+        public int maxMultiplier = 3;
 
         [Header("Power-ups (seconds)")]
         public float magnetTime = 10f;
@@ -56,17 +109,21 @@ namespace RoadBuilderGame
         public float airMinSeconds = 0.8f;
         public int airCoinsPerSecond = 6;
         [Tooltip("Longest air time that still pays (a long fall off the road is not a trick).")] public float airMaxPaidSeconds = 4f;
-        public int flipCoins = 25;
+        public int flipCoins = 10;
+        [Tooltip("A front flip is rarer (it needs a high edge) and pays more.")] public int frontFlipCoins = 15;
+        [Tooltip("Flips without losing a heart pay x2, x3 ... up to this.")] public int flipStreakMax = 3;
         public float flipDegrees = 300f;
         public float milestoneEvery = 250f;
         public int milestoneCoins = 12;
         [Tooltip("Chest k pays milestoneCoins x min(k, this). 0 = no cap (the old quadratic growth). Blueprint D5 needs a cap: uncapped chests alone pay about 26,000 coins by 8,000 m.")] public int milestoneIndexCap = 1;
         [Range(0f, 1f)] public float milestoneGemChance = 0.25f;
-        public int recordBonus = 100;
+        public int recordBonus = 25;
+        [Tooltip("Paid once, when the lifetime distance first passes firstJourneyMetres.")] public int firstJourneyCoins = 40;
+        public float firstJourneyMetres = 250f;
 
         [Header("Frenzy (fills from coins, flips, rings and near misses; then 'overdrive' for a few seconds)")]
         public float frenzyDuration = 7f;
-        public float frenzyPerCoin = 0.012f;      // times the combo multiplier
+        public float frenzyPerCoin = 0.004f;      // times the combo multiplier
         public float frenzyPerFlip = 0.12f;
         public float frenzyPerAirSecond = 0.04f;
         public float frenzyPerNearMiss = 0.15f;

@@ -8,7 +8,7 @@ namespace RoadBuilderGame.UI
 {
     /// <summary>
     /// One item in a card rail or grid. Its look depends on what it shows: worlds fill the
-    /// picture, cars and roads keep their whole shape. The selected card lifts and gets a coral frame; locked ones carry a padlock.
+    /// picture, cars and roads keep their whole shape. The selected card lifts and gets a coral frame; locked ones show a padlock and their price.
     /// Views only: it displays an entry and reports taps.
     /// </summary>
     public class CollectionCard : MonoBehaviour
@@ -19,38 +19,41 @@ namespace RoadBuilderGame.UI
         [SerializeField] private RectTransform picture;
         [Tooltip("Rounds the corners of the picture; it lies on top of it.")]
         [SerializeField] private Image window;
-        [SerializeField] private TMP_Text nameText;
         [SerializeField] private TMP_Text badgeText;
         [SerializeField] private Image frame;
         [SerializeField] private Image lockTag;
         [SerializeField] private Button button;
+        [Tooltip("Coin and price on the lower edge while the item is locked.")]
+        [SerializeField] private RectTransform price;
+        [SerializeField] private TMP_Text priceText;
+        [SerializeField] private Image tick;
 
-        private const float Lift = 14f;
+        private const float Lift = 12f;
         private Tween _lift, _shake;
         private bool _selected;
 
         public CatalogEntry Entry { get; private set; }
-        /// <summary>The player's current pick. Shown as EQUIPPED.</summary>
+        /// <summary>The player's current pick. Shown with a green tick.</summary>
         public bool Equipped { get; set; }
 
-        // Card size and the boxes inside it, in card pixels from the top-left: picture, name, badge.
-        private struct Layout { public Vector2 size; public Vector4 picture, name, badge; }
+        /// <summary>Room under the picture for the price pill, which hangs over the lower edge.</summary>
+        public const float PillRoom = 24f;
+
+        // Size of the plate and the margin around the picture on it.
+        private struct Layout { public Vector2 plate; public float margin; }
 
         private static Layout LayoutFor(CatalogKind kind)
         {
             switch (kind)
             {
-                case CatalogKind.World:
-                    return new Layout { size = new Vector2(340, 252), picture = new Vector4(12, 12, 328, 172), name = new Vector4(18, 175, 322, 213), badge = new Vector4(18, 211, 322, 239) };
-                case CatalogKind.Surface:
-                    return new Layout { size = new Vector2(300, 224), picture = new Vector4(18, 16, 282, 140), name = new Vector4(18, 147, 282, 185), badge = new Vector4(18, 183, 282, 211) };
-                default:
-                    return new Layout { size = new Vector2(300, 224), picture = new Vector4(18, 14, 282, 144), name = new Vector4(18, 147, 282, 185), badge = new Vector4(18, 183, 282, 211) };
+                case CatalogKind.World: return new Layout { plate = new Vector2(232, 156), margin = 9f };
+                case CatalogKind.Surface: return new Layout { plate = new Vector2(196, 140), margin = 16f };
+                default: return new Layout { plate = new Vector2(210, 144), margin = 14f };
             }
         }
 
         /// <summary>Card size for a kind (the grid and rails use it for cell sizes).</summary>
-        public static Vector2 SizeFor(CatalogKind kind) { return LayoutFor(kind).size; }
+        public static Vector2 SizeFor(CatalogKind kind) { return LayoutFor(kind).plate + new Vector2(0f, PillRoom); }
 
         private static void Box(RectTransform rt, Vector4 b)
         {
@@ -63,19 +66,14 @@ namespace RoadBuilderGame.UI
         public void Bind(CatalogEntry entry, bool selected, Action<CollectionCard> onClick)
         {
             Entry = entry;
-            var theme = UIThemeManager.Current;
             var l = LayoutFor(entry.kind);
 
-            ((RectTransform)transform).sizeDelta = l.size;
-            visual.sizeDelta = l.size;
-            Box(picture != null ? picture : preview.rectTransform, l.picture);
-            Box(nameText.rectTransform, l.name);
-            Box(badgeText.rectTransform, l.badge);
+            ((RectTransform)transform).sizeDelta = SizeFor(entry.kind);
+            visual.sizeDelta = l.plate;
+            Box(picture != null ? picture : preview.rectTransform, new Vector4(l.margin, l.margin, l.plate.x - l.margin, l.plate.y - l.margin));
 
             preview.sprite = entry.PreviewFor(ThemeArtStyles.For(GameServices.Model.World));
             FitPicture(entry, l);
-            nameText.SetText(entry.displayName);
-            nameText.color = theme.GetColor(ColorToken.TextPrimary);
 
             Refresh();
             SetSelected(selected, false);
@@ -95,7 +93,7 @@ namespace RoadBuilderGame.UI
             }
             if (cover)
             {
-                var box = new Vector2(l.picture.z - l.picture.x, l.picture.w - l.picture.y);
+                var box = l.plate - Vector2.one * (l.margin * 2f);
                 var sr = preview.sprite.rect;
                 float k = Mathf.Max(box.x / sr.width, box.y / sr.height);
                 rt.sizeDelta = new Vector2(sr.width * k, sr.height * k);
@@ -103,7 +101,7 @@ namespace RoadBuilderGame.UI
             }
             else
             {
-                if (picture != null) rt.sizeDelta = new Vector2(l.picture.z - l.picture.x, l.picture.w - l.picture.y);
+                if (picture != null) rt.sizeDelta = l.plate - Vector2.one * (l.margin * 2f);
                 preview.preserveAspect = true;
             }
 
@@ -136,26 +134,17 @@ namespace RoadBuilderGame.UI
             bool usable = entry.playable || entry.kind == CatalogKind.World;
             preview.color = usable ? Color.white : new Color(1f, 1f, 1f, 0.4f);
 
-            string gate = GameServices.Model.LockLine(entry.id);
-            bool locked = (entry.kind == CatalogKind.Vehicle && usable && !GameServices.Model.IsVehicleUnlocked(entry)) || ((entry.kind == CatalogKind.World || entry.kind == CatalogKind.Surface) && gate.Length > 0);
+            var m = GameServices.Model;
+            bool locked = usable && m.IsLocked(entry);
             lockTag.gameObject.SetActive(locked);
-
-            if (!usable) Badge("COMING SOON", ColorToken.Danger);
-            else if (Equipped) Badge("EQUIPPED", ColorToken.Success);
-            else if (locked && gate.Length > 0) { badgeText.SetText(gate); badgeText.color = theme.GetColor(ColorToken.Danger); }
-            else if (locked) { badgeText.SetText("{0} COINS", entry.cost); badgeText.color = theme.GetColor(ColorToken.Coin); }
-            else if (entry.Placeholder) Badge("PLACEHOLDER", ColorToken.Danger);
-            else if (!entry.Reviewed) Badge("UNREVIEWED", ColorToken.Secondary);
-            else Badge(string.Empty, ColorToken.Secondary);
-            // Without a second line the name moves down to the middle of the free strip.
-            var box = LayoutFor(entry.kind).name; float drop = badgeText.text.Length == 0 ? 14f : 0f;
-            Box(nameText.rectTransform, new Vector4(box.x, box.y + drop, box.z, box.w + drop));
-        }
-
-        private void Badge(string text, ColorToken token)
-        {
-            badgeText.SetText(text);
-            badgeText.color = UIThemeManager.Current.GetColor(token);
+            tick.gameObject.SetActive(usable && Equipped);
+            string note = !usable ? "COMING SOON" : entry.Placeholder ? "PLACEHOLDER" : !entry.Reviewed ? "UNREVIEWED" : string.Empty;      // the last two only ever show in development builds
+            if (locked) note = string.Empty;
+            badgeText.SetText(note);
+            badgeText.color = theme.GetColor(ColorToken.Danger);
+            price.gameObject.SetActive(locked);
+            int coins = m.PriceOf(entry.id);
+            if (locked) { priceText.SetText("{0}", coins); priceText.color = theme.GetColor(m.Coins >= coins ? ColorToken.TextPrimary : ColorToken.Danger); }
         }
 
         public void SetSelected(bool selected) { SetSelected(selected, true); }

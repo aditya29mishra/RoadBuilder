@@ -35,7 +35,7 @@ namespace RoadBuilderGame
         private void Build()
         {
             if (_built) return; _built = true;
-            _root = new GameObject("FinishGate").transform;
+            _root = RuntimeParts.Group("FinishGate");
             var art = HazardArtSet.Load();
             if (art != null && art.finishGate != null) { var g = SpriteFactory.CreateSprite("Gate", _root, art.finishGate, Color.white, 11); g.transform.localPosition = new Vector3(0f, 2.4f, 0f); }
             else

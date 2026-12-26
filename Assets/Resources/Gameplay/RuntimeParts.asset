@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed81cc9abf3984e8ba7ed67c29e5cc9b, type: 3}
+  m_Name: RuntimeParts
+  m_EditorClassIdentifier: RB.Core::RoadBuilderGame.RuntimeParts
+  group: {fileID: 1833983962259006722, guid: 4736833b73a2e406ebd039c7d1c54cab, type: 3}
+  sprite: {fileID: 851373215088359989, guid: 5be4e63b7cc7a40108648f264ebd3541, type: 3}
+  mesh: {fileID: 1155110327778678796, guid: fe79a79ab229e45c7bf72e46d4fa704b, type: 3}
+  roadPiece: {fileID: 8335653916724138912, guid: 1a0b5491af8be481da402cb696beabf8, type: 3}
+  car: {fileID: 4513548146895510339, guid: fd6c3fc4a82a8455ab1bf1497f5a4442, type: 3}
+  carBody: {fileID: 7383307668613354278, guid: 8d04bd02e39b746858661c1765a40ada, type: 3}
+  carWheel: {fileID: 6501996776533138859, guid: 25076ffab78e34b59856f5311003ef0c, type: 3}
+  carRoof: {fileID: 7726862717382705812, guid: 4df548885c52940c5b2423bdf0e82972, type: 3}
+  driver: {fileID: 1164522605605471854, guid: 680ed01f86ab1457c88fa15eb2c9b923, type: 3}
+  stageProp: {fileID: 3146956879631963531, guid: dfec39ecb4d674d8e8194b98de980ed3, type: 3}

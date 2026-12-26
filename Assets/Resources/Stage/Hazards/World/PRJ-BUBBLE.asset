@@ -55,5 +55,5 @@ MonoBehaviour:
   arcHeight: 0
   tint: {r: 0.6, g: 0.9, b: 1, a: 1}
   scale: 1.1
-  sprite: {fileID: 21300000, guid: 8fa9f7eda77c547c8a0e2e0f05e515dd, type: 3}
+  sprite: {fileID: 21300000, guid: d283695d1d7d24eed9a385f8015872a9, type: 3}
   tellSprite: {fileID: 21300000, guid: 33665d39858cb4ae9aa5d82455caab93, type: 3}

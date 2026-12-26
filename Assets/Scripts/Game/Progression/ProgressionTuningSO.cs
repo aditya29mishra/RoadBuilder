@@ -7,12 +7,16 @@ namespace RoadBuilderGame
     [Serializable] public struct MasteryLevel { public int metres; public MasteryReward reward; public int amount; }
     [Serializable] public struct FirstHourStep { public string id; public int minute; public int coins; public int gems; public string note; }
 
-    /// <summary>Scrap, vehicle mastery, daily challenge, rewarded-ad limits and the first-hour reward schedule as data (blueprint D1, D3b, D5 to D7).</summary>
+    /// <summary>Player level, vehicle mastery, daily challenge, rewarded-ad limits and the first-hour reward schedule as data (blueprint D1, D3b, D5 to D7).</summary>
     [CreateAssetMenu(menuName = "Road Builder/Progression/Progression Tuning", fileName = "ProgressionTuning")]
     public class ProgressionTuningSO : ScriptableObject
     {
-        [Header("Scrap (earned in play only)")]
-        public int scrapPerBossFirst = 20, scrapPerBossRepeat = 10, scrapPerDuplicate = 5;
+        [Header("Cosmetics already owned pay coins instead")]
+        public int duplicateCoins = 50;
+
+        [Header("Player level: level n+1 starts n(n+1)/2 steps in; every level brings a gift")]
+        public int levelStepMetres = 250;
+        public int levelGiftCoins = 50, levelGiftCoinsPerLevel = 25, levelGemEvery = 5;
 
         [Header("Vehicle mastery (lifetime metres on that vehicle)")]
         public MasteryLevel[] mastery =
@@ -26,10 +30,6 @@ namespace RoadBuilderGame
         [Tooltip("Per-vehicle goal stub: counter id and target, e.g. bike clean landings.")] public string[] goalIds = { "vehicle-bicycle:clean-landings", "vehicle-tank:fragile-breaks", "vehicle-race-car:near-misses", "vehicle-moon-rover:low-gravity-stages" };
         public int[] goalTargets = { 10, 20, 15, 5 };
 
-        [Header("Scrap sources")]
-        [Tooltip("Dismantling an owned vehicle pays price / this many scrap (clamped).")] public int dismantleCoinsPerScrap = 200;
-        public int dismantleMinScrap = 5, dismantleMaxScrap = 250;
-        [Tooltip("Scrap price of a vehicle's reinforce upgrade = base + tier x perTier.")] public int reinforceScrapBase = 20, reinforceScrapPerTier = 15;
         [Tooltip("The reinforce upgrade moves the vehicle's weakest axis this fraction of the way back to 1.")] [Range(0f, 1f)] public float reinforceFraction = 0.5f;
 
         [Header("Counters raised by run results")]
@@ -54,7 +54,7 @@ namespace RoadBuilderGame
 
         [Header("Daily challenge")]
         public string[] dailyVehicleIds = { "vehicle-car", "vehicle-sports-car", "vehicle-monster-truck" };
-        public string[] dailyWorldIds = { "world-rolling-hills", "world-desert", "world-night-city" };
+        public string[] dailyWorldIds = { "world-summer", "world-desert", "world-night-city", "world-christmas", "world-moon", "world-candy-land" };
         public string[] dailyEventIds = { "EVT-ICE", "EVT-METEOR", "EVT-MUD", "EVT-GLASS", "EVT-RINGS" };   // stage ladder pool ids; the run start filters picks through the compatibility matrix
         public int dailyCoinsMin = 100, dailyCoinsMax = 250, dailyMasteryPoints = 1, dailyWeeklyTokens = 1;
         public int dailyEventCount = 3;
@@ -95,7 +95,7 @@ namespace RoadBuilderGame
             new CosmeticDef { id = "trim-trip", label = "ROAD TRIP TRIM", kind = CosmeticKind.Trim, color = new Color(1f, 0.8f, 0.3f) },
         };
 
-        [Header("Gems: earned from achievements, milestones and the daily; buying is optional and only offered when a purchase service exists")]
+        [Header("Gems: earned from achievements, levels and the calendar; never sold")]
         public AchievementDef[] achievements =
         {
             new AchievementDef { id = "ach-dist-1k", label = "DRIVE 1,000 M", metric = AchievementMetric.LifetimeMetres, target = 1000, gems = 1 },
@@ -111,12 +111,6 @@ namespace RoadBuilderGame
             new AchievementDef { id = "ach-upgrades", label = "BUY 10 UPGRADES", metric = AchievementMetric.UpgradeLevels, target = 10, gems = 2 },
             new AchievementDef { id = "ach-mastery", label = "REACH MASTERY LEVEL 3", metric = AchievementMetric.MasteryLevels, target = 3, gems = 2 },
             new AchievementDef { id = "ach-daily", label = "CLAIM 5 DAILY CHALLENGES", metric = AchievementMetric.DailyClaims, target = 5, gems = 2 },
-        };
-        public GemPack[] gemPacks =
-        {
-            new GemPack { id = "gems-small", gems = 20, priceLabel = "SMALL PACK" },
-            new GemPack { id = "gems-medium", gems = 60, priceLabel = "MEDIUM PACK" },
-            new GemPack { id = "gems-large", gems = 140, priceLabel = "LARGE PACK" },
         };
         public bool shopEnabled = true;
 
@@ -143,8 +137,8 @@ namespace RoadBuilderGame
             return a;
         }
 
-        [Header("Rewarded ads (no SDK; kids-safe)")]
-        public int doubleCoinsPerDay = 2, revivePerRun = 1, extraDailyRewardPerDay = 1;
+        [Header("Rewarded ads (AdMob through RB.Ads; kids-safe)")]
+        public int doubleCoinsPerDay = 2, revivePerRun = 1, extraDailyRewardPerDay = 1, doubleGiftPerDay = 5;
 
         [Header("First hour schedule (data only, never forced UI)")]
         public FirstHourStep[] firstHour =
@@ -162,11 +156,16 @@ namespace RoadBuilderGame
         };
 
         private static ProgressionTuningSO _cached;
+        private static bool _cachedPlaying;
+        /// <summary>The one shared instance. While the game runs it is a copy that carries the published settings (<see cref="LiveConfig"/>), so the asset itself never changes.</summary>
         public static ProgressionTuningSO Load()
         {
-            if (_cached != null) return _cached;
+            if (_cached != null && _cachedPlaying == Application.isPlaying) return _cached;
+            _cachedPlaying = Application.isPlaying;
             _cached = Resources.Load<ProgressionTuningSO>("Progression/ProgressionTuning");
             if (_cached == null) _cached = CreateInstance<ProgressionTuningSO>();
+            else if (_cachedPlaying) _cached = Instantiate(_cached);
+            if (_cachedPlaying) LiveConfig.ApplySaved(_cached);
             return _cached;
         }
     }

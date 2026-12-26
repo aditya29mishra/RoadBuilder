@@ -40,6 +40,7 @@ namespace RoadBuilderGame
         /// <summary>0 to 1 while charging; while frenzying it is the time left as a fraction.</summary>
         public float Frenzy01, FrenzyLeft;
 
+        private int _flipStreak;      // flips in a row without a lost heart
         private float _comboLeft, _cooldown, _airFor, _flipAccum, _lastRot, _nextMilestone;
         private bool _wasGrounded = true, _recordPaid;
         private int _boostLevel;
@@ -60,13 +61,20 @@ namespace RoadBuilderGame
         {
             Stats.Reset();
             _boostLevel = Mathf.Max(0, boostLevel);
-            Boost01 = 0f; Combo = 0; Multiplier = 1; _comboLeft = 0f;
+            Boost01 = _t.firstRunFreeBoost && previousBest <= 1f ? 1f : 0f; Combo = 0; Multiplier = 1; _comboLeft = 0f;
             MagnetLeft = DoubleLeft = SlowLeft = GhostLeft = BoostLeft = 0f; Shield = false; Frenzy01 = FrenzyLeft = 0f;
-            _cooldown = 0f; _airFor = 0f; _flipAccum = 0f; _wasGrounded = true;
+            _cooldown = 0f; _airFor = 0f; _flipAccum = 0f; _wasGrounded = true; _flipStreak = 0;
             _nextMilestone = _t.milestoneEvery; _recordPaid = previousBest <= 1f;   // no "record" bonus on the very first run
             _previousBest = previousBest;
         }
         private float _previousBest;
+
+        /// <summary>A revive continues a run that was already paid: chests and the record behind this point are not paid again.</summary>
+        public void ResumeFrom(float distance)
+        {
+            if (_t.milestoneEvery > 0f) _nextMilestone = (Mathf.Floor(distance / _t.milestoneEvery) + 1f) * _t.milestoneEvery;
+            _recordPaid = true;
+        }
 
         /// <summary>Call every frame while racing. dt is unscaled so power-up times stay in real seconds under slow-mo.</summary>
         public void Tick(float dt, RoadCar car, float distance)
@@ -139,7 +147,9 @@ namespace RoadBuilderGame
             {
                 Stats.flips += flips;
                 Boost01 = Mathf.Min(1f, Boost01 + _t.meterPerFlip * flips);
-                Pay(flips > 1 ? flips + "x FLIP" : "FLIP", _t.flipCoins * flips);
+                bool back = _flipAccum > 0f; _flipStreak = Mathf.Min(_flipStreak + 1, Mathf.Max(1, _t.flipStreakMax));
+                string name = (flips > 1 ? "DOUBLE " : "") + (back ? "BACK FLIP" : "FRONT FLIP") + (_flipStreak > 1 ? " x" + _flipStreak : "");
+                Pay(name, (back ? _t.flipCoins : _t.frontFlipCoins) * flips * _flipStreak);
                 AddFrenzy(_t.frenzyPerFlip * flips);
                 Raise(Cue.Flip);
             }
@@ -147,7 +157,7 @@ namespace RoadBuilderGame
         }
 
         /// <summary>The car crashed or respawned: whatever the air state was does not count.</summary>
-        public void Interrupt() { _airFor = 0f; _flipAccum = 0f; _wasGrounded = true; }
+        public void Interrupt() { _airFor = 0f; _flipAccum = 0f; _wasGrounded = true; _flipStreak = 0; }
 
         private void Pay(string label, int coins)
         {

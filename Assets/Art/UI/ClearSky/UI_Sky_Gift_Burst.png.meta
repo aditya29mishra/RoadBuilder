@@ -1,0 +1,1274 @@
+fileFormatVersion: 2
+guid: 33ed3d22603b54a809a476e634338985
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8929609124155631947
+    second: UI_Sky_Gift_Burst_0
+  - first:
+      213: -7755416131933074962
+    second: UI_Sky_Gift_Burst_1
+  - first:
+      213: -5647761930632033864
+    second: UI_Sky_Gift_Burst_2
+  - first:
+      213: 3038176426163777091
+    second: UI_Sky_Gift_Burst_3
+  - first:
+      213: 2005869015584728834
+    second: UI_Sky_Gift_Burst_4
+  - first:
+      213: -4369591533290500624
+    second: UI_Sky_Gift_Burst_5
+  - first:
+      213: -8252123738040111316
+    second: UI_Sky_Gift_Burst_6
+  - first:
+      213: 7573049703586937608
+    second: UI_Sky_Gift_Burst_7
+  - first:
+      213: 5019874574357092030
+    second: UI_Sky_Gift_Burst_8
+  - first:
+      213: -2667265229139293103
+    second: UI_Sky_Gift_Burst_9
+  - first:
+      213: 5223193901035679780
+    second: UI_Sky_Gift_Burst_10
+  - first:
+      213: 5696473376157424655
+    second: UI_Sky_Gift_Burst_11
+  - first:
+      213: 9147881086570664729
+    second: UI_Sky_Gift_Burst_12
+  - first:
+      213: 4459397012990889707
+    second: UI_Sky_Gift_Burst_13
+  - first:
+      213: -6012294439469808973
+    second: UI_Sky_Gift_Burst_14
+  - first:
+      213: -4007351194098090496
+    second: UI_Sky_Gift_Burst_15
+  - first:
+      213: -4731569740475800329
+    second: UI_Sky_Gift_Burst_16
+  - first:
+      213: 3982956717009023472
+    second: UI_Sky_Gift_Burst_17
+  - first:
+      213: -2699020755537952770
+    second: UI_Sky_Gift_Burst_18
+  - first:
+      213: 9213356706848930478
+    second: UI_Sky_Gift_Burst_19
+  - first:
+      213: 6951565633502331601
+    second: UI_Sky_Gift_Burst_20
+  - first:
+      213: -5154229672876543494
+    second: UI_Sky_Gift_Burst_21
+  - first:
+      213: -1951897914868905867
+    second: UI_Sky_Gift_Burst_22
+  - first:
+      213: 1703347721231187606
+    second: UI_Sky_Gift_Burst_23
+  - first:
+      213: 2593411269926573947
+    second: UI_Sky_Gift_Burst_24
+  - first:
+      213: -8460220986555792044
+    second: UI_Sky_Gift_Burst_25
+  - first:
+      213: 4354225365838377535
+    second: UI_Sky_Gift_Burst_26
+  - first:
+      213: 7763611511695845372
+    second: UI_Sky_Gift_Burst_27
+  - first:
+      213: -8826667015698041733
+    second: UI_Sky_Gift_Burst_28
+  - first:
+      213: -1627322892716553903
+    second: UI_Sky_Gift_Burst_29
+  - first:
+      213: 3730120193650739017
+    second: UI_Sky_Gift_Burst_30
+  - first:
+      213: 742720532478952983
+    second: UI_Sky_Gift_Burst_31
+  - first:
+      213: -4881464933113231074
+    second: UI_Sky_Gift_Burst_32
+  - first:
+      213: -667225303232940206
+    second: UI_Sky_Gift_Burst_33
+  - first:
+      213: -7336456053342402384
+    second: UI_Sky_Gift_Burst_34
+  - first:
+      213: 997871349487840742
+    second: UI_Sky_Gift_Burst_35
+  - first:
+      213: 7698451511012418752
+    second: UI_Sky_Gift_Burst_36
+  - first:
+      213: -8743439230645003400
+    second: UI_Sky_Gift_Burst_37
+  - first:
+      213: 7350234601927217019
+    second: UI_Sky_Gift_Burst_38
+  - first:
+      213: -5120283816732578846
+    second: UI_Sky_Gift_Burst_39
+  - first:
+      213: -5148344680688568903
+    second: UI_Sky_Gift_Burst_40
+  - first:
+      213: 6340854505996692448
+    second: UI_Sky_Gift_Burst_41
+  - first:
+      213: -4306330373619079884
+    second: UI_Sky_Gift_Burst_42
+  - first:
+      213: -5692438642545639297
+    second: UI_Sky_Gift_Burst_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_0
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 590
+        width: 65
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b492264ff285ceb70800000000000000
+      internalID: 8929609124155631947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 581
+        width: 108
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee98bc23e1a3f5490800000000000000
+      internalID: -7755416131933074962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_2
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 631
+        width: 43
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b904bc727e1f91b0800000000000000
+      internalID: -5647761930632033864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_3
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 625
+        width: 100
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e2576dc55c92a20800000000000000
+      internalID: 3038176426163777091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 603
+        width: 48
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207e3ebfd3746db10800000000000000
+      internalID: 2005869015584728834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_5
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 569
+        width: 122
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd4aacc6a71c53c0800000000000000
+      internalID: -4369591533290500624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_6
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 646
+        width: 58
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fec8f8e219a7d80800000000000000
+      internalID: -8252123738040111316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_7
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 566
+        width: 54
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b3da8e490e81960800000000000000
+      internalID: 7573049703586937608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_8
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 544
+        width: 53
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb6d195345d2aa540800000000000000
+      internalID: 5019874574357092030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_9
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 541
+        width: 62
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cc667e768fbfad0800000000000000
+      internalID: -2667265229139293103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_10
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 581
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420f738ed238c7840800000000000000
+      internalID: 5223193901035679780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_11
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 502
+        width: 133
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c555aba50fd0f40800000000000000
+      internalID: 5696473376157424655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_12
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 505
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9131f84716dc3fe70800000000000000
+      internalID: 9147881086570664729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_13
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 524
+        width: 57
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee82c7d4f5f2ed30800000000000000
+      internalID: 4459397012990889707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_14
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 425
+        width: 62
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b28852df0a009ca0800000000000000
+      internalID: -6012294439469808973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_15
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 465
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ebb8122570368c0800000000000000
+      internalID: -4007351194098090496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_16
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 437
+        width: 116
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4e3f4d366165eb0800000000000000
+      internalID: -4731569740475800329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 101
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f13411180e464730800000000000000
+      internalID: 3982956717009023472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_18
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 404
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efff0c04ce62b8ad0800000000000000
+      internalID: -2699020755537952770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_19
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 394
+        width: 48
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa71b44c1b6cdf70800000000000000
+      internalID: 9213356706848930478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_20
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 414
+        width: 52
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d248b9dc1ce87060800000000000000
+      internalID: 6951565633502331601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 284
+        width: 56
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af17a69bb6f7878b0800000000000000
+      internalID: -5154229672876543494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_22
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 281
+        width: 51
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578c962203779e4e0800000000000000
+      internalID: -1951897914868905867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_23
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 313
+        width: 101
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69eb4fc4ab183a710800000000000000
+      internalID: 1703347721231187606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_24
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 255
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77d77c3fc5adf320800000000000000
+      internalID: 2593411269926573947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_25
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 194
+        width: 118
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455890f36d1479a80800000000000000
+      internalID: -8460220986555792044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_26
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 203
+        width: 127
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32baca86e05d6c30800000000000000
+      internalID: 4354225365838377535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_27
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 266
+        width: 54
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7a3c85983edbb60800000000000000
+      internalID: 7763611511695845372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_28
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 140
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7439aa6d11618580800000000000000
+      internalID: -8826667015698041733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_29
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 163
+        width: 60
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159c4c473769a69e0800000000000000
+      internalID: -1627322892716553903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_30
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 151
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94740189d8c04c330800000000000000
+      internalID: 3730120193650739017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_31
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 160
+        width: 48
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7160cc1a36cae4a00800000000000000
+      internalID: 742720532478952983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_32
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 165
+        width: 59
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e198246a18d814cb0800000000000000
+      internalID: -4881464933113231074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_33
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 144
+        width: 51
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257f5af2f1a8db6f0800000000000000
+      internalID: -667225303232940206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_34
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 82
+        width: 146
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b80346f61caf2a90800000000000000
+      internalID: -7336456053342402384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_35
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 71
+        width: 54
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed23c594b629dd00800000000000000
+      internalID: 997871349487840742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_36
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 0
+        width: 109
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4e6727cd466da60800000000000000
+      internalID: 7698451511012418752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 68
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b903e285019a680800000000000000
+      internalID: -8743439230645003400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_38
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 84
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f08af5d67410660800000000000000
+      internalID: 7350234601927217019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_39
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 93
+        width: 126
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb29724ff811f8b0800000000000000
+      internalID: -5120283816732578846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_40
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 54
+        width: 55
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5394e3ac76d88b0800000000000000
+      internalID: -5148344680688568903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_41
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 54
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb2e52f39d3ff750800000000000000
+      internalID: 6340854505996692448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_42
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 21
+        width: 58
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435a5f25757dc34c0800000000000000
+      internalID: -4306330373619079884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Sky_Gift_Burst_43
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 20
+        width: 73
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f704c55e6356001b0800000000000000
+      internalID: -5692438642545639297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_Sky_Gift_Burst_0: 8929609124155631947
+      UI_Sky_Gift_Burst_1: -7755416131933074962
+      UI_Sky_Gift_Burst_10: 5223193901035679780
+      UI_Sky_Gift_Burst_11: 5696473376157424655
+      UI_Sky_Gift_Burst_12: 9147881086570664729
+      UI_Sky_Gift_Burst_13: 4459397012990889707
+      UI_Sky_Gift_Burst_14: -6012294439469808973
+      UI_Sky_Gift_Burst_15: -4007351194098090496
+      UI_Sky_Gift_Burst_16: -4731569740475800329
+      UI_Sky_Gift_Burst_17: 3982956717009023472
+      UI_Sky_Gift_Burst_18: -2699020755537952770
+      UI_Sky_Gift_Burst_19: 9213356706848930478
+      UI_Sky_Gift_Burst_2: -5647761930632033864
+      UI_Sky_Gift_Burst_20: 6951565633502331601
+      UI_Sky_Gift_Burst_21: -5154229672876543494
+      UI_Sky_Gift_Burst_22: -1951897914868905867
+      UI_Sky_Gift_Burst_23: 1703347721231187606
+      UI_Sky_Gift_Burst_24: 2593411269926573947
+      UI_Sky_Gift_Burst_25: -8460220986555792044
+      UI_Sky_Gift_Burst_26: 4354225365838377535
+      UI_Sky_Gift_Burst_27: 7763611511695845372
+      UI_Sky_Gift_Burst_28: -8826667015698041733
+      UI_Sky_Gift_Burst_29: -1627322892716553903
+      UI_Sky_Gift_Burst_3: 3038176426163777091
+      UI_Sky_Gift_Burst_30: 3730120193650739017
+      UI_Sky_Gift_Burst_31: 742720532478952983
+      UI_Sky_Gift_Burst_32: -4881464933113231074
+      UI_Sky_Gift_Burst_33: -667225303232940206
+      UI_Sky_Gift_Burst_34: -7336456053342402384
+      UI_Sky_Gift_Burst_35: 997871349487840742
+      UI_Sky_Gift_Burst_36: 7698451511012418752
+      UI_Sky_Gift_Burst_37: -8743439230645003400
+      UI_Sky_Gift_Burst_38: 7350234601927217019
+      UI_Sky_Gift_Burst_39: -5120283816732578846
+      UI_Sky_Gift_Burst_4: 2005869015584728834
+      UI_Sky_Gift_Burst_40: -5148344680688568903
+      UI_Sky_Gift_Burst_41: 6340854505996692448
+      UI_Sky_Gift_Burst_42: -4306330373619079884
+      UI_Sky_Gift_Burst_43: -5692438642545639297
+      UI_Sky_Gift_Burst_5: -4369591533290500624
+      UI_Sky_Gift_Burst_6: -8252123738040111316
+      UI_Sky_Gift_Burst_7: 7573049703586937608
+      UI_Sky_Gift_Burst_8: 5019874574357092030
+      UI_Sky_Gift_Burst_9: -2667265229139293103
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

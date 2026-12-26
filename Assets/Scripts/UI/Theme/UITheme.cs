@@ -52,7 +52,12 @@ namespace RoadBuilderGame.UI
         SkyPanel, SkyRow, SkyCard, SkyCardFrame, SkyCardWindow, SkyTrack, SkyBarBlue, SkyBarYellow, SkyPipOn, SkyPipOff, SkyToggleOn, SkyToggleOff,
         SkySpeedo, SkyNeedle, SkyHub, SkyHeartOn, SkyHeartOff,
         SkyIconLock, SkyIconGem, SkyIconBoost, SkyIconEngine, SkyIconSpring, SkyIconInk, SkyIconShield, SkyIconSound, SkyIconAgain, SkyIconHouse,
-        SkyIconPause, SkyIconBack, SkyIconScrap, SkyIconFilm
+        SkyIconPause, SkyIconBack, SkyIconScrap, SkyIconFilm,
+        // Menus round 2 (2026-12-26): pictures instead of words
+        SkyRoundCoral, SkyIconPlanet, SkyIconRoad, SkyIconStreak, SkyIconShop, SkyIconGiftOpen, SkyIconGiftClosed, SkyIconFlame, SkyIconTick,
+        SkyIconFlag, SkyIconStar, SkyIconStarOff, SkyIconPaint,
+        // The gift that opens by itself
+        SkyGiftBox, SkyGiftLid, SkyGiftBurst, SkyCoinTurn0, SkyCoinTurn1, SkyCoinTurn2, SkyCoinTurn3, SkyCoinTurn4, SkyCoinTurn5
     }
 
     [Serializable]

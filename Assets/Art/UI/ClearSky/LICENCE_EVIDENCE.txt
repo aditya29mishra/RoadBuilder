@@ -8,3 +8,9 @@ User-approved exception to the no-generative-AI rule, for the Clear Sky UI (look
 The user should confirm the commercial terms before release. NOT yet reviewed by the asset-inspector.
 
 Second icon sheet (2026-12-26): 16 icons cut from Docs/incoming-art/ui-gpt/c_icons2.png (ChatGPT, same account, prompt PROMPT_ICONS_2.md). All other new files: own work, tools/ui/clear_sky.py plates.
+
+Motion pass (2026-12-26): UI_Sky_Stroke.png and UI_Sky_Stamp.png cut from Docs/incoming-art/ui-gpt/motion/ (ChatGPT, same account) by tools/ui/motion_art.py.
+
+Third icon sheet (2026-12-26): 12 icons (Planet, Road, Streak, Shop, GiftOpen, GiftClosed, Flame, Tick, Flag, Star, StarOff, Paint) cut from Docs/incoming-art/ui-gpt/r2_icons.png (ChatGPT, same account, prompt PROMPT_MENUS_ROUND2.md) by tools/ui/clear_sky.py icons3. UI_Sky_Round_Coral.png: own work, same script.
+
+Gift art (2026-12-26): UI_Sky_Gift_Box, Gift_Lid, Gift_Burst, Coin_Turn0 to 5 and the new Icon_Shop cut from Docs/incoming-art/ui-gpt/gift/ (ChatGPT, same account, prompt PROMPT_GIFT_AND_BUBBLES.md) by tools/ui/gift_art.py.

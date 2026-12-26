@@ -27,6 +27,9 @@ namespace RoadBuilderGame.Tests
         };
         private static StageWorldContext Ctx(int i) { return new StageWorldContext { Tags = Worlds[i % Worlds.Length] }; }
 
+        /// <summary>The car never jumps by itself (owner's rule, 2026-12-26), so the events built on hopping or a bouncing road stay out of the runs.</summary>
+        private static bool MakesTheCarJump(string id) { return id == "EVT-FLAPPY" || id == "EVT-ELASTIC"; }
+
         [Test]
         public void B01_TwentySixEvents_ValidWithCuesTokensAndCounterplay()
         {
@@ -42,7 +45,7 @@ namespace RoadBuilderGame.Tests
                 Assert.IsNotEmpty(StageCues.BannerText(d.bannerKey), id + " banner");
                 Assert.IsTrue(Enum.TryParse<ColorToken>(d.tintColorToken, out var tok), id + " token"); Assert.Greater(theme.GetColor(tok).a, 0.5f, id + " token colour set");
                 Assert.AreEqual(5f, d.announcerLeadS); Assert.AreEqual(3f, d.signLeadS); Assert.AreEqual(1f, d.cueLeadS);
-                Assert.IsTrue(Array.IndexOf(Endless().eventPool, d) >= 0, id + " is in the endless pool");
+                Assert.AreEqual(!MakesTheCarJump(id), Array.IndexOf(Endless().eventPool, d) >= 0, id + " in the endless pool");
             }
         }
 
@@ -186,7 +189,7 @@ namespace RoadBuilderGame.Tests
                     for (int j = i + 1; j < ev.Count; j++)
                         if (StageLadderPlanner.Overlaps(ev[i], ev[j])) { Assert.IsTrue(m.CanOverlap(ev[i].Id, ev[j].Id), "seed " + s + " " + ev[i].Id + "+" + ev[j].Id); stacks++; Assert.AreNotEqual("EVT-CHAOS", ev[i].Id); Assert.AreNotEqual("EVT-CHAOS", ev[j].Id); }
             }
-            foreach (var id in A2) Assert.IsTrue(drawn.ContainsKey(id) && drawn[id] > 0, id + " is drawn by some world in 2000 seeds");
+            foreach (var id in A2) Assert.AreEqual(!MakesTheCarJump(id), drawn.ContainsKey(id), id + " is drawn by some world in 2000 seeds");
             Assert.Greater(extreme, 100, "the 5% Extreme weight is used (Chaos Finale)");
             TestContext.WriteLine("A2 draws over 2000 seeds: " + string.Join(", ", drawn) + " | extreme " + extreme + " | stacks " + stacks);
         }

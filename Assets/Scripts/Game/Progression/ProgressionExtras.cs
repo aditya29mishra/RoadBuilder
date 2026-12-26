@@ -65,7 +65,7 @@ namespace RoadBuilderGame
 
         public static int Tier(VehicleGateSO gates, string id) { return gates != null && gates.TryGet(id, out var g) ? g.tier : 1; }
 
-        /// <summary>The multipliers for a run: the vehicle's profile, with the weakest axis moved back toward 1 when the scrap reinforce upgrade is owned.</summary>
+        /// <summary>The multipliers for a run: the vehicle's profile, with the weakest axis moved back toward 1 when an old save owns the reinforce upgrade.</summary>
         public static VehicleStats Effective(PlayerProfile p, ProgressionTuningSO t, VehicleProfileSO so, string vehicleId)
         {
             var s = VehicleStats.Identity;
@@ -177,12 +177,35 @@ namespace RoadBuilderGame
     {
         public static void Start(PlayerProfile p, DateTime utc) { if (string.IsNullOrEmpty(p.albumStart)) p.albumStart = DailyChallenge.DateKey(utc); }
 
+        /// <summary>After the last day a new month of gifts begins, once the last gift is taken.</summary>
+        public static void Renew(PlayerProfile p, ProgressionTuningSO t, DateTime utc)
+        {
+            Start(p, utc);
+            if (t.album == null || t.album.Length == 0 || !Claimed(p, t.album.Length)) return;
+            var s = DateTime.Parse(p.albumStart, System.Globalization.CultureInfo.InvariantCulture);
+            if ((utc.Date - s.Date).TotalDays < t.album.Length) return;
+            p.claims.RemoveAll(c => c.StartsWith("album:", StringComparison.Ordinal));
+            p.albumStart = DailyChallenge.DateKey(utc);
+        }
+
         /// <summary>Highest day that has been reached (1..30). The album opens on day 1 the first time it is looked at.</summary>
         public static int DayReached(PlayerProfile p, DateTime utc, int total)
         {
             if (string.IsNullOrEmpty(p.albumStart)) return 1;
             var s = DateTime.Parse(p.albumStart, System.Globalization.CultureInfo.InvariantCulture);
             return Mathf.Clamp((int)(utc.Date - s.Date).TotalDays + 1, 1, total);
+        }
+
+        /// <summary>The calendar is shown a few days at a time: the first page with a gift that waits, so none is ever out of sight, or else the page of today.</summary>
+        public static int PageStart(System.Collections.Generic.IReadOnlyList<CalendarDay> days, int perPage)
+        {
+            int at = 0;
+            for (int i = 0; i < days.Count; i++)
+            {
+                if (days[i].state == CalendarDayState.Ready) { at = i; break; }
+                if (days[i].today) at = i;
+            }
+            return perPage > 0 ? at / perPage * perPage : 0;
         }
 
         public static bool Claimed(PlayerProfile p, int day) { return p.HasClaim("album:" + day); }
@@ -289,43 +312,6 @@ namespace RoadBuilderGame
         }
     }
 
-    /// <summary>Scrap sources and sinks (blueprint D1): dismantling a vehicle, duplicate cosmetics (see Cosmetics.Grant), the boss reward (ProgressionEvents.BossDefeated), and the scrap-priced vehicle-specific reinforce upgrade.</summary>
-    public static class ScrapService
-    {
-        /// <summary>Vehicles that cannot be dismantled: the starter, and the slice pair that the profile flags re-own on load.</summary>
-        public static bool CanDismantle(string id) { return !string.IsNullOrEmpty(id) && id != "vehicle-car" && id != "vehicle-sports-car" && id != "vehicle-monster-truck"; }
-
-        public static int DismantleValue(ProgressionTuningSO t, VehicleGateSO gates, string id)
-        {
-            int price = gates != null && gates.TryGet(id, out var g) ? g.coins : 0;
-            return Mathf.Clamp(price / Mathf.Max(1, t.dismantleCoinsPerScrap), t.dismantleMinScrap, t.dismantleMaxScrap);
-        }
-
-        /// <summary>Removes an owned vehicle from the garage for scrap. Upgrades and mastery stay in the save, so buying it again restores them.</summary>
-        public static int Dismantle(PlayerProfile p, ProgressionTuningSO t, VehicleGateSO gates, string id)
-        {
-            if (!CanDismantle(id) || p.unlockedVehicleIds == null || !p.unlockedVehicleIds.Contains(id)) return 0;
-            int scrap = DismantleValue(t, gates, id);
-            p.unlockedVehicleIds.Remove(id);
-            MasteryService.AddScrap(p, scrap);
-            return scrap;
-        }
-
-        public static int ReinforceCost(ProgressionTuningSO t, VehicleGateSO gates, string vehicleId) { return t.reinforceScrapBase + t.reinforceScrapPerTier * VehicleEconomy.Tier(gates, vehicleId); }
-
-        public static bool HasReinforce(PlayerProfile p, string vehicleId) { return p.scrapUpgrades != null && p.scrapUpgrades.Contains("scrap:" + vehicleId); }
-
-        public static bool CanReinforce(VehicleProfileSO so, string vehicleId) { var vp = so.Find(vehicleId); return vp != null && vp.Goodness(VehicleProfileSO.WeakAxis(vp)) < 0.999f; }
-
-        public static bool BuyReinforce(PlayerProfile p, ProgressionTuningSO t, VehicleGateSO gates, VehicleProfileSO so, string vehicleId)
-        {
-            if (HasReinforce(p, vehicleId) || !CanReinforce(so, vehicleId)) return false;
-            if (!MasteryService.SpendScrap(p, ReinforceCost(t, gates, vehicleId))) return false;
-            p.scrapUpgrades.Add("scrap:" + vehicleId);
-            return true;
-        }
-    }
-
     /// <summary>Which first-hour steps the profile has already done (the checklist ticks itself; the reward is claimed with a tap). Never forced.</summary>
     public static class FirstHourTracker
     {
@@ -359,6 +345,25 @@ namespace RoadBuilderGame
         }
     }
 
+    /// <summary>The player's level: lifetime metres, one bar from this level to the next, a gift at every new level.</summary>
+    public static class PlayerLevel
+    {
+        /// <summary>Lifetime metres at which a level starts: 0, 250, 750, 1500, 2500 ...</summary>
+        public static int StartMetres(ProgressionTuningSO t, int level) { int n = Mathf.Max(0, level - 1); return t.levelStepMetres * n * (n + 1) / 2; }
+
+        public static int Of(ProgressionTuningSO t, float metres) { int l = 1; while (metres >= StartMetres(t, l + 1)) l++; return l; }
+
+        public static int GiftCoins(ProgressionTuningSO t, int level) { return t.levelGiftCoins + t.levelGiftCoinsPerLevel * level; }
+        public static int GiftGems(ProgressionTuningSO t, int level) { return t.levelGemEvery > 0 && level % t.levelGemEvery == 0 ? 1 : 0; }
+
+        private const string Paid = "level-gifts-paid";
+        /// <summary>Levels whose gift waits. The first level has none.</summary>
+        public static int Waiting(PlayerProfile p, ProgressionTuningSO t) { return Mathf.Max(0, Of(t, p.lifetimeDistance) - 1 - p.Counter(Paid)); }
+        /// <summary>The level whose gift is next.</summary>
+        public static int NextGift(PlayerProfile p) { return p.Counter(Paid) + 2; }
+        public static void MarkPaid(PlayerProfile p) { p.AddCounter(Paid, 1); }
+    }
+
     /// <summary>One call at the end of a run: the counters that gates, mastery goals and the weekly challenge read, and the daily leaderboard.</summary>
     public static class RunProgress
     {
@@ -367,7 +372,7 @@ namespace RoadBuilderGame
             if (p == null || t == null) return;
             var utc = r.utc == default(DateTime) ? DateTime.UtcNow : r.utc;
             WeeklyService.Roll(p, utc);
-            int metres = Mathf.FloorToInt(Mathf.Max(0f, r.distance));
+            int metres = Mathf.FloorToInt(Mathf.Max(0f, r.distance - r.creditedDistance));      // a revived run adds only its new metres
             WeeklyService.AddProgress(p, utc, WeeklyKind.Distance, metres);
             WeeklyService.AddProgress(p, utc, WeeklyKind.CleanJumps, r.cleanJumps);
             WeeklyService.AddProgress(p, utc, WeeklyKind.NearMisses, r.nearMisses);
@@ -377,15 +382,15 @@ namespace RoadBuilderGame
                 WeeklyService.AddProgress(p, utc, WeeklyKind.SpecialSurfaceMetres, metres);
             if (!string.IsNullOrEmpty(r.worldId)) p.AddCounter("world-metres:" + r.worldId, metres);
             if (Array.IndexOf(t.waterSurfaceIds, r.surfaceId) >= 0) p.AddCounter("surf-metres:water", metres);
-            if (Array.IndexOf(t.lavaSurfaceIds, r.surfaceId) >= 0 && r.distance >= t.lavaSurviveMetres) ProgressionEvents.Record(p, ProgressionEvent.LavaStageSurvived);
-            if (r.distance >= t.fallbackLongRunMetres) p.AddCounter("gate:LongRuns", 1);
+            if (Array.IndexOf(t.lavaSurfaceIds, r.surfaceId) >= 0 && r.distance >= t.lavaSurviveMetres && r.creditedDistance < t.lavaSurviveMetres) ProgressionEvents.Record(p, ProgressionEvent.LavaStageSurvived);
+            if (r.distance >= t.fallbackLongRunMetres && r.creditedDistance < t.fallbackLongRunMetres) p.AddCounter("gate:LongRuns", 1);
             if (!string.IsNullOrEmpty(r.vehicleKey))
             {
                 if (Array.IndexOf(t.lowGravityWorldIds, r.worldId) >= 0 && t.lowGravityStageMetres > 0)
                     MasteryService.AddGoal(p, r.vehicleKey, "low-gravity-stages", metres / t.lowGravityStageMetres);
                 Cosmetics.CheckGoal(p, t, r.vehicleKey);
             }
-            if (r.daily) LeaderboardService.Submit(p, DailyChallenge.DateKey(utc), metres, r.vehicleKey, t.leaderboardSize);
+            if (r.daily) LeaderboardService.Submit(p, DailyChallenge.DateKey(utc), Mathf.FloorToInt(Mathf.Max(0f, r.distance)), r.vehicleKey, t.leaderboardSize);
         }
     }
 
@@ -410,35 +415,6 @@ namespace RoadBuilderGame
         public static bool Active { get { return Current != null && Current.EventIds != null && Current.EventIds.Count > 0; } }
     }
 
-    /// <summary>Optional purchase seam (gems). No billing SDK exists in the project; the user picks one later (Google Play Families review and a parent gate first).</summary>
-    public interface IPurchaseService
-    {
-        bool IsAvailable { get; }
-        /// <summary>Starts a purchase of a product id and calls back true when it went through.</summary>
-        void Purchase(string productId, Action<bool> onResult);
-    }
-
-    public sealed class NoOpPurchaseService : IPurchaseService
-    {
-        public bool IsAvailable { get { return false; } }
-        public void Purchase(string productId, Action<bool> onResult) { if (onResult != null) onResult(false); }
-    }
-
-    /// <summary>Editor and development builds only: pretends the purchase went through. Never a real charge.</summary>
-    public sealed class FakePurchaseService : IPurchaseService
-    {
-        public bool IsAvailable { get { return true; } }
-        public void Purchase(string productId, Action<bool> onResult) { if (onResult != null) onResult(true); }
-        public static IPurchaseService CreateDefault()
-        {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            return new FakePurchaseService();
-#else
-            return new NoOpPurchaseService();
-#endif
-        }
-    }
-
     /// <summary>Expected coins of a run, from the real earning formulas in <see cref="GameplayTuning"/> and <see cref="RunDirector"/>, for a declared player profile. EditMode tests check it against the D5 bands.</summary>
     public static class EarningsModel
     {
@@ -446,7 +422,7 @@ namespace RoadBuilderGame
         {
             public float coinsPickedPer100m, avgMultiplier, jumpsPer100m, avgAirSeconds, flipsPer100m, nearMissesPer100m;
             /// <summary>A median player: invented, not measured (see Docs/PROGRESSION.md). Coins picked is per 100 m at full coin density; the model scales it by coinShapeKeepChance.</summary>
-            public static Profile Median => new Profile { coinsPickedPer100m = 4f, avgMultiplier = 1.5f, jumpsPer100m = 0.6f, avgAirSeconds = 1.2f, flipsPer100m = 0.1f, nearMissesPer100m = 0f };
+            public static Profile Median => new Profile { coinsPickedPer100m = 15f, avgMultiplier = 1.3f, jumpsPer100m = 0.6f, avgAirSeconds = 1.2f, flipsPer100m = 0.1f, nearMissesPer100m = 0f };
         }
 
         /// <summary>Coins from 250 m chests, pickups, air time, flips and near misses for a run of <paramref name="metres"/> metres (record bonus and event payouts excluded).</summary>

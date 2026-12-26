@@ -77,7 +77,7 @@ namespace RoadBuilderGame
         {
             var d = e.Definition; var m = GameServices.Model;
             m.StageBanner = StageCues.BannerText(d.bannerKey);
-            m.StageBannerTint = d.tintColorToken ?? "";
+            m.StageBannerTint = d.tintColorToken ?? ""; m.StageBannerIcon = "";      // the icon belongs to surface hints
             m.StageBannerId++;
             _audio?.StageCue(d.announcerCueId);
         }
@@ -117,6 +117,9 @@ namespace RoadBuilderGame
         {
             if (_tracked == e) { _tracked = null; var m = GameServices.Model; m.StageSignOn = false; m.StageSignActive = false; }
         }
+
+        /// <summary>The event is over before its distance is: the hazard is gone, so its 'M LEFT' sign goes too.</summary>
+        public void Over(string eventId) { if (_tracked != null && _tracked.Phase == StagePhase.Active && _tracked.Definition.id == eventId) OnEnded(_tracked); }
 
         private static void Haptic()
         {

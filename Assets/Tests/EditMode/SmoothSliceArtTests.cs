@@ -81,18 +81,19 @@ namespace RoadBuilderGame.Tests
         {
             var a = SmoothSliceArt.Load();
             var sizes = new (string n, Collectible.Type t)[] { ("Coin", Collectible.Type.Coin), ("Heart", Collectible.Type.Heart), ("InkCanister", Collectible.Type.Ink), ("Pickup_Ring", Collectible.Type.Ring) };
+            var set = PickupSetSO.Load();
             foreach (var (n, t) in sizes)
             {
-                var g1 = new GameObject(); var g2 = new GameObject();
+                Assert.IsTrue(set.TryGet(t, out var look), n + " has a row in the pickup set");
+                var c1 = Object.Instantiate(set.prefab); var c2 = Object.Instantiate(set.prefab);
                 try
                 {
-                    g1.AddComponent<Collectible>().Init(t, Resources.Load<Sprite>("RoadBuilder/" + n));
-                    g2.AddComponent<Collectible>().Init(t, a.Pickup(n));
-                    var b1 = g1.GetComponent<SpriteRenderer>().bounds.size; var b2 = g2.GetComponent<SpriteRenderer>().bounds.size;
-                    Assert.AreEqual(b1.x, b2.x, 1e-3f, n + " width"); Assert.AreEqual(b1.y, b2.y, 1e-3f, n + " height");
-                    Assert.AreEqual(g1.GetComponent<CircleCollider2D>().radius, g2.GetComponent<CircleCollider2D>().radius, n + " collider");
+                    c1.Init(t, Resources.Load<Sprite>("RoadBuilder/" + n), look, Vector3.zero, 0.1f);
+                    c2.Init(t, a.Pickup(n), look, Vector3.zero, 0.1f);
+                    var b1 = c1.GetComponent<SpriteRenderer>().bounds.size; var b2 = c2.GetComponent<SpriteRenderer>().bounds.size;
+                    Assert.AreEqual(look.worldSize, b1.x, 1e-3f, n + " width"); Assert.AreEqual(b1.x, b2.x, 1e-3f, n + " width"); Assert.AreEqual(b1.y, b2.y, 1e-3f, n + " height");
                 }
-                finally { Object.DestroyImmediate(g1); Object.DestroyImmediate(g2); }
+                finally { Object.DestroyImmediate(c1.gameObject); Object.DestroyImmediate(c2.gameObject); }
             }
         }
     }

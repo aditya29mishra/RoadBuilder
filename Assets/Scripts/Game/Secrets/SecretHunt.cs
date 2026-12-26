@@ -116,13 +116,17 @@ namespace RoadBuilderGame
         }
 
         // ------------------------------------------------------------------ home screen: tickle the car
+        private TapBurst _taps;
+        public void LeaveHome() { _taps?.Clear(); }
         /// <summary>Call every frame on the home screen. Returns the hop speed when the tap at <paramref name="world"/> tickled the car, else 0.</summary>
-        public float TickHome(float dt, bool tapped, Vector2 world, Vector2 car)
+        public float TickHome(float dt, bool tapped, Vector2 world, Vector2 car, string worldId)
         {
-            _fx?.Tick(dt); if (_tickleLeft > 0f) { _tickleLeft -= dt; if (_tickleLeft <= 0f) _tickle = 0; }
-            if (!tapped || Vector2.Distance(world, car) > _t.tickleReach) return 0f;
+            _fx?.Tick(dt); _taps?.Tick(dt); if (_tickleLeft > 0f) { _tickleLeft -= dt; if (_tickleLeft <= 0f) _tickle = 0; }
+            if (!tapped) return 0f;
+            if (_taps == null) _taps = new TapBurst();
+            bool onCar = Vector2.Distance(world, car) <= _t.tickleReach; _taps.Burst(worldId, world, onCar);
+            if (!onCar) return 0f;
             _tickle++; _tickleLeft = _t.tickleWindow; Fx();
-            for (int i = 0; i < 5; i++) _fx.Emit(car + new Vector2(Rand() * 2f - 1f, 0.8f), new Vector2(Rand() * 2f - 1f, 2f + 2f * Rand()), 0.7f, 0.3f, 0.05f, Color.HSVToRGB(Rand(), 0.6f, 1f), 3f);
             if (_tickle < _t.tickles) return _t.tickleHop;
             _tickle = 0; Pop(car); Find(SecretTuning.Tickle); return _t.tickleHop * 1.9f;
         }

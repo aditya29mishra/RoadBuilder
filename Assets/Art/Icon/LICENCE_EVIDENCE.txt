@@ -1,0 +1,1 @@
+App icon (2026-12-26). AI-generated with ChatGPT image generation on the user's own account, from our prompt; originals in Docs/incoming-art/ui-gpt/icon/. Cut and composed by tools/ui/app_icon.py.

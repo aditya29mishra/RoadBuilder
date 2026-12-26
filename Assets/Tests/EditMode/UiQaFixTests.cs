@@ -66,9 +66,9 @@ namespace RoadBuilderGame.Tests
         {
             var go = Prefab("HomeScreen");
             var so = new SerializedObject(go.GetComponent<HomeScreen>());
-            foreach (var f in new[] { "coinsText", "bestText", "titlePlate", "rewardsDot", "progressDot", "dailyText", "exitHint" })
+            foreach (var f in new[] { "coinsText", "titlePlate", "calendarDot", "levelFill", "levelBubble", "challengeCoins", "exitHint" })
                 Assert.IsNotNull(so.FindProperty(f).objectReferenceValue, f);
-            foreach (var f in new[] { "playButton", "garageButton", "worldsButton", "settingsButton", "rewardsButton", "progressButton", "dailyButton" })
+            foreach (var f in new[] { "playButton", "garageButton", "worldsButton", "settingsButton", "calendarButton", "shopButton", "challengeButton", "levelButton" })
             {
                 var b = (Button)so.FindProperty(f).objectReferenceValue;
                 Assert.IsNotNull(b, f);
@@ -83,7 +83,7 @@ namespace RoadBuilderGame.Tests
         }
 
         [TestCase("WorldsScreen")] [TestCase("GarageScreen")] [TestCase("HudScreen")] [TestCase("PauseScreen")] [TestCase("ResultScreen")]
-        [TestCase("RewardsScreen")] [TestCase("ProgressHubScreen")] [TestCase("SettingsScreen")] [TestCase("CollectionScreen")]
+        [TestCase("CalendarScreen")] [TestCase("ShopScreen")] [TestCase("RewardPopup")] [TestCase("SettingsScreen")] [TestCase("LegalScreen")] [TestCase("CollectionScreen")]
         public void Screens_ClearSky_NoOldArt_ButtonsTappable(string name)
         {
             var go = Prefab(name);
@@ -136,26 +136,16 @@ namespace RoadBuilderGame.Tests
         }
 
         [Test]
-        public void Result_OfferPlates_FitTheirLabels()
+        public void Result_Offers_SayTheyAreAds()
         {
-            var go = Prefab("ResultScreen");
-            var screen = go.GetComponent<ResultScreen>();
-            var so = new SerializedObject(screen);
-            var cases = new[] { ("doubleButton", "2X COINS (2 LEFT)"), ("reviveButton", "REVIVE"), ("extraDailyButton", "EXTRA DAILY") };
-            foreach (var (field, line) in cases)
+            var so = new SerializedObject(Prefab("ResultScreen").GetComponent<ResultScreen>());
+            foreach (var field in new[] { "doubleButton", "reviveButton" })
             {
                 var button = (Button)so.FindProperty(field).objectReferenceValue;
                 Assert.IsNotNull(button, field);
-                var plate = (RectTransform)button.transform;
-                var label = button.GetComponentInChildren<TMP_Text>(true);
-                var lr = label.rectTransform;
-                label.text = line + "\n<size=62%>OPTIONAL AD</size>";
-                label.enableAutoSizing = false;
-                label.fontSize = 20f;                           // even at a comfortable 20 px the first line must fit its box without wrapping
-                label.ForceMeshUpdate();
-                float room = plate.rect.width + lr.offsetMin.x + lr.offsetMax.x;       // label box inside the plate (offsets are the padding)
-                Assert.LessOrEqual(label.GetPreferredValues(line).x, room, field + ": the offer text must fit on its plate");
-                Assert.GreaterOrEqual(plate.rect.width, 300f, field + " plate is no longer 210 px wide");
+                bool marked = false; foreach (var t in button.GetComponentsInChildren<TMP_Text>(true)) marked |= t.text == "AD";
+                Assert.IsTrue(marked, field + " must say that it is an ad");
+                Assert.IsFalse(button.gameObject.activeSelf, field + " is hidden until the game allows it");
             }
         }
 

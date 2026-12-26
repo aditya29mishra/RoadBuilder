@@ -498,7 +498,7 @@ MonoBehaviour:
   sway: {x: 0.07, y: 0.1}
   swaySeconds: 2.8
   tiltDegrees: 3.5
-  startBack: 1.5
+  startBack: 2.8
 --- !u!1 &3176913735291103018
 GameObject:
   m_ObjectHideFlags: 0

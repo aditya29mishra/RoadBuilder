@@ -23,7 +23,7 @@ namespace RoadBuilderGame
         private void OnSecretReward(string label, int coins, int gems, bool first)
         {
             if (first) { ShowStageBanner(label); _audio?.StageCue(StageCues.SecretFound); }
-            else if (SoundManager.Instance) SoundManager.Instance.PlaySfx("claim", 0.7f);
+            else if (SoundManager.Instance) SoundManager.Instance.PlaySfx("claim");
             if (_state == ScreenState.Playing) _run.AwardEvent(first ? "SECRET!" : label, coins, gems, 0f);        // paid with the run
             else { totalCoins += coins; _profile.coins = totalCoins; _profile.gems += gems; SyncModel(); }
             if (first) SavePlayerData();
@@ -39,9 +39,10 @@ namespace RoadBuilderGame
                 Vector2 sp = ptr.position.ReadValue(); world = _cam.ScreenToWorldPoint(new Vector3(sp.x, sp.y, -_cam.transform.position.z));
                 if (OverButton(sp)) tap = false;
             }
-            float hop = _secrets.TickHome(Time.deltaTime, tap, world, _car.Body.position);
+            float hop = _secrets.TickHome(Time.deltaTime, tap, world, _car.Body.position, _selWorldId);
             if (hop <= 0f) return;
-            _car.ApplyHop(hop); _audio?.StageCue(StageCues.BossDodged);
+            if (_tuning.carHops) _car.ApplyHop(hop);
+            _audio?.StageCue(StageCues.BossDodged);
         }
 
         private static readonly System.Collections.Generic.List<RaycastResult> TapHits = new System.Collections.Generic.List<RaycastResult>();

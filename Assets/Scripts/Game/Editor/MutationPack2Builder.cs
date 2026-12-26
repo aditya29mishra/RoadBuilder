@@ -128,7 +128,8 @@ namespace RoadBuilderGame.Editor
                 e.forbiddenWith = f.ToArray(); EditorUtility.SetDirty(e);
             }
 
-            L.matrix = matrix; L.eventPool = all.ToArray(); L.bossEveryM = 5000f; L.bossFirstStage = 3;
+            L.matrix = matrix; L.eventPool = all.FindAll(e => e.id != "EVT-FLAPPY" && e.id != "EVT-ELASTIC").ToArray();     // no event that makes the car jump
+            L.bossEveryM = 5000f; L.bossFirstStage = 3;
             EditorUtility.SetDirty(L);
             AssetDatabase.SaveAssets();
             return StageSliceBuilder.ValidateAll();

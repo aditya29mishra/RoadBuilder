@@ -253,6 +253,7 @@ namespace RoadBuilderGame
             }
             f.PieceIndex = cp;
 
+            if (c.X <= _protectUntilX) impulse = 0f;       // no bounce on the start line
             if (Mathf.Abs(sway - _swayApplied) > 0.004f && _road != null) { _road.SetOffsetY(sway); _swayApplied = sway; }
             o.TargetSpeed = Mathf.Max(0f, target); o.DriveCut = cut; o.Impulse = impulse; o.Torque = torque; o.VerticalAccel = vert; o.GripMul = Mathf.Clamp(grip, 0.2f, 2f); o.Damage = dmg;
         }

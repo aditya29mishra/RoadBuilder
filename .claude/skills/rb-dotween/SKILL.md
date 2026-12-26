@@ -22,7 +22,7 @@ events; the view animates in response. Gameplay state must not depend on a tween
 ## Boot once
 
 ```csharp
-DOTween.Init(recycleAllByDefault: true, useSafeMode: true, LogBehaviour.ErrorsOnly)
+DOTween.Init(recycleAllByDefault: false, useSafeMode: true, LogBehaviour.ErrorsOnly)   // never true: a kept reference to a finished tween would then control a stranger's tween (invisible Pause popup, 2026-12-26)
         .SetCapacity(200, 50);   // tweens, sequences, avoids runtime growth
 DOTween.defaultEaseType = Ease.OutCubic;
 DOTween.defaultAutoKill = true;

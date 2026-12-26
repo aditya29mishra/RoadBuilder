@@ -18,16 +18,16 @@ MonoBehaviour:
   wheelClassic: {fileID: 21300000, guid: b881f569711b4484d818cc033c3b1ab0, type: 3}
   wheelSport: {fileID: 21300000, guid: 5584fd29f74f54ea6a8154d40c41d441, type: 3}
   wheelMonster: {fileID: 21300000, guid: 3faeab7cde27f461ca8386b4aaab18c6, type: 3}
-  coin: {fileID: 21300000, guid: f58058d841d574cd3bb21b73700f33ca, type: 3}
-  heart: {fileID: 21300000, guid: a0a14aa07d8164129b87a799c1c4065c, type: 3}
-  ink: {fileID: 21300000, guid: 8ff8d76be35944ad295cad9d3103d88e, type: 3}
-  ring: {fileID: 21300000, guid: d098bea6a5c1e4ceebb01a5463265390, type: 3}
-  ringOverload: {fileID: 21300000, guid: 095f8a3a8ca5944fa9e4a13274dca597, type: 3}
-  star: {fileID: 21300000, guid: 9b617557b43a94792bcb30c15b264293, type: 3}
-  starWhite: {fileID: 21300000, guid: ab62d5f815e4f400b94f3542e649a154, type: 3}
-  gem: {fileID: 21300000, guid: 0dde8d85ad9c34296bf5df3ce65fcc1f, type: 3}
-  magnet: {fileID: 21300000, guid: e3f0676d70fa4487bbf6ce5ca569cfda, type: 3}
-  shield: {fileID: 21300000, guid: 34c27629a76f04e2a80040adac171797, type: 3}
-  doublePoints: {fileID: 21300000, guid: 88a6c6f2f8e6a4528a6501035506b730, type: 3}
-  slowMo: {fileID: 21300000, guid: 750a92aae6a324691b42a8bd79623ea7, type: 3}
-  ghost: {fileID: 21300000, guid: 5ec8048e3b9624e8182dd2f48446212a, type: 3}
+  coin: {fileID: 21300000, guid: 3829372fcb9634195a2aeaa219060048, type: 3}
+  heart: {fileID: 21300000, guid: bebbeea8857d04df6b53741fb253b372, type: 3}
+  ink: {fileID: 21300000, guid: 1cc2fa24b229d409aaabdfc2c2bac054, type: 3}
+  ring: {fileID: 21300000, guid: b68617f61f15c42d8b85f8837b57530f, type: 3}
+  ringOverload: {fileID: 21300000, guid: 10db3ef80983f4ed9ac70cd578ad2ae8, type: 3}
+  star: {fileID: 21300000, guid: 9a572e417a3c54e5a932d06ab120a45e, type: 3}
+  starWhite: {fileID: 21300000, guid: 1bc7249a1c18c482bbf18aed6b342d60, type: 3}
+  gem: {fileID: 21300000, guid: a4c4df5da3a6d41f9b3272bc041c0baa, type: 3}
+  magnet: {fileID: 21300000, guid: 378a882b12ecd47dfaa28eac7d0ecc22, type: 3}
+  shield: {fileID: 21300000, guid: c56df93605717420ab6917d7289208d8, type: 3}
+  doublePoints: {fileID: 21300000, guid: f00fb4b0600a74dc8b66a0ebd1fe971b, type: 3}
+  slowMo: {fileID: 21300000, guid: a22f51df9b14b4bac8cc1c33a1ecc7cb, type: 3}
+  ghost: {fileID: 21300000, guid: 11cb80be276904596918c3b993c2ebf7, type: 3}

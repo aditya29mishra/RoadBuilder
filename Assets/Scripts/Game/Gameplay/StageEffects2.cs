@@ -104,15 +104,15 @@ namespace RoadBuilderGame
         private void EnsurePool()
         {
             if (_pool != null) return;
-            var rootGo = new GameObject("StageWorld2"); _root = rootGo.transform;
+            _root = RuntimeParts.Group("StageWorld");
             _pool = new FxProp[PoolSize];
             for (int i = 0; i < PoolSize; i++)
             {
-                var go = new GameObject("fx" + i); go.transform.SetParent(_root, false);
+                var rb = RuntimeParts.StageProp("Prop" + i, _root); var go = rb.gameObject;
                 var p = new FxProp { Go = go, T = go.transform };
-                p.Sr = go.AddComponent<SpriteRenderer>(); p.Sr.sortingOrder = 30;
-                p.Rb = go.AddComponent<Rigidbody2D>(); p.Rb.bodyType = RigidbodyType2D.Kinematic; p.Rb.simulated = false;
-                p.Col = go.AddComponent<BoxCollider2D>(); p.Col.size = Vector2.one; p.Col.enabled = false;
+                p.Sr = go.GetComponent<SpriteRenderer>(); p.Sr.sortingOrder = 30;
+                p.Rb = rb; p.Rb.bodyType = RigidbodyType2D.Kinematic; p.Rb.simulated = false;
+                p.Col = go.GetComponent<BoxCollider2D>(); p.Col.size = Vector2.one; p.Col.enabled = false;
                 go.SetActive(false);
                 _pool[i] = p;
             }
@@ -162,11 +162,11 @@ namespace RoadBuilderGame
             for (int i = 0; i < src.Length; i++)
             {
                 var r = src[i]; if (r == null || r.sprite == null || !r.enabled || r.transform == p.T) continue;
-                var go = new GameObject("copy"); go.transform.SetParent(p.T, false);
+                var sr = RuntimeParts.Sprite("copy", p.T); var go = sr.gameObject;
                 go.transform.localPosition = (Vector3)(Vector2)body.InverseTransformPoint(r.transform.position);
                 go.transform.localRotation = Quaternion.Inverse(body.rotation) * r.transform.rotation;
                 go.transform.localScale = r.transform.lossyScale;
-                var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = r.sprite; sr.color = tint; sr.flipX = r.flipX; sr.flipY = r.flipY; sr.sortingLayerID = r.sortingLayerID; sr.sortingOrder = r.sortingOrder + order;
+                sr.sprite = r.sprite; sr.color = tint; sr.flipX = r.flipX; sr.flipY = r.flipY; sr.sortingLayerID = r.sortingLayerID; sr.sortingOrder = r.sortingOrder + order;
                 list.Add(go);
             }
             p.Kids = list.ToArray(); p.Sr.enabled = false;
@@ -345,21 +345,17 @@ namespace RoadBuilderGame
         private void EnsureCursor()
         {
             if (_cursor != null) return;
-            var go = new GameObject("MirrorCursor"); _cursor = go.AddComponent<SpriteRenderer>();
+            _cursor = RuntimeParts.Sprite("MirrorCursor"); var go = _cursor.gameObject;
             _cursor.sprite = Circle(); _cursor.sortingOrder = 360; _cursor.color = new Color(0.9f, 0.95f, 1f, 0.8f); go.transform.localScale = new Vector3(0.9f, 0.9f, 1f); _cursor.enabled = false;
         }
 
         private void EnsureOverlay(Camera cam)
         {
             if (_ovlSr != null) return;
-            var a = new GameObject("StageOverlay"); a.transform.SetParent(cam.transform, false); a.transform.localPosition = new Vector3(0f, 0f, 5f);
-            _ovlSr = a.AddComponent<SpriteRenderer>(); _ovlSr.sprite = Square(); _ovlSr.sortingOrder = 390; _ovlSr.enabled = false;
-            var b = new GameObject("StageFog"); b.transform.SetParent(cam.transform, false); b.transform.localPosition = new Vector3(0f, 0f, 5f);
-            _fogSr = b.AddComponent<SpriteRenderer>(); _fogSr.sprite = Ramp(); _fogSr.sortingOrder = 380; _fogSr.enabled = false;
-            var k = new GameObject("StageFogBack"); k.transform.SetParent(cam.transform, false); k.transform.localPosition = new Vector3(0f, 0f, 5f);
-            _fogBackSr = k.AddComponent<SpriteRenderer>(); _fogBackSr.sprite = Ramp(); _fogBackSr.sortingOrder = 380; _fogBackSr.enabled = false;
-            var f = new GameObject("StageFogFill"); f.transform.SetParent(cam.transform, false); f.transform.localPosition = new Vector3(0f, 0f, 5f);
-            _fogFillSr = f.AddComponent<SpriteRenderer>(); _fogFillSr.sprite = Square(); _fogFillSr.sortingOrder = 380; _fogFillSr.enabled = false;
+            _ovlSr = RuntimeParts.Sprite("StageOverlay", cam.transform); _ovlSr.transform.localPosition = new Vector3(0f, 0f, 5f); _ovlSr.sprite = Square(); _ovlSr.sortingOrder = 390; _ovlSr.enabled = false;
+            _fogSr = RuntimeParts.Sprite("StageFog", cam.transform); _fogSr.transform.localPosition = new Vector3(0f, 0f, 5f); _fogSr.sprite = Ramp(); _fogSr.sortingOrder = 380; _fogSr.enabled = false;
+            _fogBackSr = RuntimeParts.Sprite("StageFogBack", cam.transform); _fogBackSr.transform.localPosition = new Vector3(0f, 0f, 5f); _fogBackSr.sprite = Ramp(); _fogBackSr.sortingOrder = 380; _fogBackSr.enabled = false;
+            _fogFillSr = RuntimeParts.Sprite("StageFogFill", cam.transform); _fogFillSr.transform.localPosition = new Vector3(0f, 0f, 5f); _fogFillSr.sprite = Square(); _fogFillSr.sortingOrder = 380; _fogFillSr.enabled = false;
         }
 
         // ------------------------------------------------------------------ per frame
@@ -388,11 +384,6 @@ namespace RoadBuilderGame
             bool down = false, up = false; Vector2 pos = Vector2.zero;
             var p = Pointer.current;
             if (p != null) { down = p.press.wasPressedThisFrame; up = p.press.wasReleasedThisFrame; pos = p.position.ReadValue(); }
-            if (!down && !up)
-            {
-                if (Input.GetMouseButtonDown(0)) { down = true; pos = Input.mousePosition; }
-                else if (Input.GetMouseButtonUp(0)) { up = true; pos = Input.mousePosition; }
-            }
             if (down && !(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())) { _tapOn = true; _tapT = 0f; _tapPos = pos; }
             if (_tapOn) { _tapT += dt; if (_tapT > 0.3f) _tapOn = false; }
             if (up && _tapOn) { if (_tapT < 0.2f && (pos - _tapPos).sqrMagnitude < 1600f) Hop(); _tapOn = false; }

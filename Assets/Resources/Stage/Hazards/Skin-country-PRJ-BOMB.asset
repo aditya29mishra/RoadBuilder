@@ -15,7 +15,7 @@ MonoBehaviour:
   worldId: country
   archetypeId: PRJ-BOMB
   displayName: Pumpkin Bomb
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 90e9739bd79cc43559e48e1cb483186f, type: 3}
   tellSprite: {fileID: 0}
   tint: {r: 0.95, g: 0.5, b: 0.1, a: 1}
   tellTint: {r: 1, g: 0.2, b: 0.15, a: 0.85}

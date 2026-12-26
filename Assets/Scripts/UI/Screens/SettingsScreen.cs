@@ -14,6 +14,7 @@ namespace RoadBuilderGame.UI
         [SerializeField] private Button adaptiveButton;
         [SerializeField] private Image adaptiveButtonImage;
         [SerializeField] private TMP_Text adaptiveLabel;
+        [SerializeField] private Button privacyButton, termsButton;
         [SerializeField] private Button closeButton;
 
         public override bool IsPopup => true;
@@ -24,6 +25,8 @@ namespace RoadBuilderGame.UI
                 GameServices.Actions?.SetSoundEnabled(!GameServices.Model.SoundEnabled));
             if (adaptiveButton != null)
                 adaptiveButton.onClick.AddListener(() => GameServices.Actions?.SetAdaptiveChallenge(!GameServices.Model.AdaptiveChallenge));
+            if (privacyButton != null) privacyButton.onClick.AddListener(() => Stack?.Push<LegalScreen>(LegalPage.Privacy));
+            if (termsButton != null) termsButton.onClick.AddListener(() => Stack?.Push<LegalScreen>(LegalPage.Terms));
             closeButton.onClick.AddListener(() => Stack?.Pop());
         }
 

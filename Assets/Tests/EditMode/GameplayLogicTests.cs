@@ -142,7 +142,7 @@ namespace RoadBuilderGame.Tests
             // A huge run completes everything that a single run can complete.
             var stats = new RunStats { coins = 9999, flips = 99, boosts = 99, gems = 9, milestones = 9, airTime = 999f };
             meta.RecordRun(stats, 5000f, "vehicle-car");
-            for (int i = 0; i < p.missions.Count; i++) Assert.GreaterOrEqual(p.missions[i].progress, p.missions[i].target, MetaProgress.Describe(p.missions[i]));
+            for (int i = 0; i < p.missions.Count; i++) Assert.GreaterOrEqual(p.missions[i].progress, p.missions[i].target, ((MissionKind)p.missions[i].kind).ToString());
             Assert.IsTrue(meta.ClaimMission(0, out int coins, out _));
             Assert.Greater(coins, 0);
             Assert.IsFalse(meta.ClaimMission(0, out _, out _), "no double claim");
@@ -182,16 +182,12 @@ namespace RoadBuilderGame.Tests
         }
 
         [Test]
-        public void SurfaceTraits_AreDescribedForThePicker()
+        public void SurfaceTraits_AreOneToFiveDots()
         {
-            var ice = new CatalogEntry { friction = 0.35f, speedFactor = 1.15f, inkFactor = 1.3f, coinFactor = 1.5f };
-            StringAssert.Contains("very slippery", ice.TraitsLine());
-            StringAssert.Contains("fast", ice.TraitsLine());
-            StringAssert.Contains("costly ink", ice.TraitsLine());
-            StringAssert.Contains("coins x1.5", ice.TraitsLine());
-            var mud = new CatalogEntry { friction = 1.6f, speedFactor = 0.85f, inkFactor = 0.75f, coinFactor = 1.3f };
-            StringAssert.Contains("slow", mud.TraitsLine());
-            StringAssert.Contains("cheap ink", mud.TraitsLine());
+            var ice = new CatalogEntry { friction = 0.35f, speedFactor = 1.2f, coinFactor = 1.6f };
+            Assert.AreEqual(1, ice.GripDots); Assert.AreEqual(5, ice.SpeedDots); Assert.AreEqual(5, ice.CoinDots);
+            var mud = new CatalogEntry { friction = 1.6f, speedFactor = 0.8f, coinFactor = 1.1f };
+            Assert.AreEqual(5, mud.GripDots); Assert.AreEqual(1, mud.SpeedDots); Assert.AreEqual(3, mud.CoinDots);
         }
     }
 }

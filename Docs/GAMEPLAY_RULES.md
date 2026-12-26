@@ -26,16 +26,15 @@ far for the ink left, it is pulled in. It runs every frame, so it follows the ro
 ink stayed between 27 and 80 and the car never ran dry.
 
 ## Coins
-Shapes along the terrain: arc (jump), line (safe path), zigzag (skill), ring, pile. Each coin is worth 10 times the combo multiplier
-(1 + combo / 5, max x5, resets after 2.2 s without a coin), doubled by the x2 power-up.
-
+Shapes along the terrain: arc (jump), line (safe path), zigzag (skill), ring, pile. Each coin is worth 1 times the combo multiplier (x2 after 25 coins in a row,
+resets after 2.2 s without a coin), doubled by the x2 power-up. 
 ## Power-ups (pickups in the air)
 Shield (absorbs one crash, respawn without losing a heart), Magnet (coins and gems fly to the car for 10 s), x2 coins (12 s),
 Slow motion (6 s, time scale 0.65), Ghost road (8 s, drawing costs no ink). Gems (rare) are saved in the profile.
 
 ## Skill bonuses and chests
-Air time over 0.8 s pays per second (counted up to 4 s, so a long fall is no trick); a flip (300 degrees in the air) pays 25 and fills the meter;
-a chest every 250 m pays 50 times its number (and sometimes a gem); passing your previous best pays 100 once.
+Air time over 0.8 s pays per second (counted up to 4 s, so a long fall is no trick); a back flip (300 degrees in the air) pays 10, a front flip 15, both fill the meter, and flips without losing a heart pay x2, then x3 (`flipCoins`, `frontFlipCoins`, `flipStreakMax`);
+a chest every 250 m pays 12 (and sometimes a gem); passing your previous best pays 25 once.
 The result screen lists every bonus.
 
 ## Economy values applied from the approved change requests
@@ -44,7 +43,7 @@ Not applied (code formulas, not plain data): engine +0.8 m/s per level, suspensi
 
 ## Daily reward and missions
 7-day streak (50 to 300 coins, 3 gems on day 7); a missed day restarts it. Three missions per day from: distance in one run,
-coins, flips, air time, boosts, gems, chests. Progress is added when a run ends; the player claims on the Rewards screen.
+coins, flips, air time, boosts, gems, chests. Progress is added when a run ends; the player claims on the Calendar screen.
 The day comes from the device clock (offline game).
 
 ## Mastery
@@ -127,8 +126,17 @@ FR-4 gate (boost full, 5 coins or 15 percent ink) downgrades bolts to warning sh
 Cue ids are in `StageCues.Registry` (Eater, robot, fireball and secret sounds are our own, `tools/audio/make_hazard_sfx.py`). Not built: the glass break state and 6 m glass entry platform, edge-meter HUD and vignette (the model fields `GameModel.Eater*`/`Boss*` are written for a HUD), Eater/boss catalogue card unlock, finish-gate prop and slow-mo, hit stop on a perfect near miss, forced rescue ink during the chase (the existing ink rescue below 45 percent runs).
 Tests: `HazardModelTests` (Eater controller, ledger, payouts, boss patterns, meter, phases, timeout, zero allocation, trim API).
 
+## Ground, falls and jumps (2026-12-26)
+- A road can be drawn over the ground, down to about four fifths of the ground on screen (`RoadGround.RoadFloorY`); the camera limits are separate and stay where they are. The car never sinks below that floor.
+- **Balance** (`Core/Vehicles/CarBalance.cs`, used by `RoadCar.Balance`): when the nose lifts off the road the motor gives way (from 8 degrees, off at 30) and the nose is pushed down, so power alone never tips a car over. In the air a plain jump stays level with the road it lands on. A steep ramp (24 degrees or more, 0.85 s of air) turns into one whole back flip, a drop off a high flat edge (3.2 m) into a front flip; the spin is timed to end on the wheels. A hop never becomes a flip.
+- **2x on a gift** (`AdPlacement.DoubleGift`): a film pays the coins of the gift on show once more, at most 5 times a day (`doubleGiftPerDay`). Without an ad provider the button is hidden.
+- When the Eater is gone, its "M LEFT" sign goes at once (`StageWarningPresenter.Over`).
+- The background scrolls with the car only; a fall no longer moves it sideways or backwards.
+- The car never jumps by itself (`GameplayTuning.carHops` off). Flappy Tunnel and Elastic Road are out of the runs for that reason; tests keep them out.
+- Road ends are rounded tips and grass grows along both edges on the ground (`RoadRenderer`), longer in the menu (`RoadGround.MenuTip`).
+
 ## Not built yet
-Gems have no shop to spend them in. Not built: fuel, weather, challenge modes, checkpoints (the safety-platform respawn stays).
+Not built: fuel, weather, challenge modes, checkpoints (the safety-platform respawn stays).
 Wheelie bonus. Sounds for power-ups reuse existing clips. Slow-mo is a global time scale (reset on every screen change).
 
 ## Art
@@ -162,3 +170,13 @@ Our scripts allocate about 2 KB per frame; the remainder seen in the Editor is U
 - Banner/hint lifetime: HudScreen hides banner and icon after 1.7 s of unpaused unscaled time even if the tween is lost; an empty `StageBanner` with a new `StageBannerId` clears it; a surface-zone hint is cleared when its zone exits (RoadGameManager.ClearZoneHint). Banner text has a dark theme outline.
 - RO-B0 (BossController): no projectile or trap can cost a life for `ArrivalGraceS` = 4 s after the boss starts (normal play and cheat jumps).
 - Road-Eater art uses `eater_*_hd.png` (2x, ppu 80, bilinear; `tools/art/smooth_road_eater.py`). Text overflow Ellipsis replaced by Truncate (LilitaOne SDF has no U+2026).
+
+## Alive pass (2026-12-26)
+- **First kilometre:** `StageLadderDefinition.openingRows` and `openingPool`: rings at 90 m, then two gentle events that suit the world (from 390 m and 700 m), all over before the Road-Eater's warning at 940 m. A rejected pick tries the next one.
+- **Size and view:** `GameplayTuning.vehicleScale` 1.3, camera half-height 5.2, car at 30 % of the screen, view opens with speed and air. During a chase the view moves back (`MonsterDef-RoadEater`: viewShift, viewZoom, viewHeadShown) so the whole head shows.
+- **Never stuck:** `StuckWatch`: a wheel under the road for 0.3 s, or under 1 m of progress in 2.5 s, puts the car back on the road; no heart lost.
+- **Respawn:** `RoadBuilder.CreateSafetyPlatformAndFindRespawn` returns the first place with road under the car and 5 m of road ahead, else it adds a runway. Before, it could return a point in the air behind a gap and the car fell for ever.
+- **Bosses:** `HazardArtSet` holds a `BossLook` per boss: robot everywhere, alien in a saucer on Moon and Mars.
+- **Prefabs, not runtime objects:** `RuntimeParts` (`Resources/Gameplay`) hands out prefabs from `Assets/Prefabs/Gameplay`. Rebuild with Road Builder > Setup.
+
+**Falling onto the ground (2026-12-26; replaces every older fall height).** The ground is solid: no road can be drawn below it and no car sinks into it. `GroundFall` (in `RoadGround.cs`) decides a fall: the lowest tyre or bodywork is in the ground, no wheel holds on a road and no road lies under the car, for 0.15 s; or the middle of the car is below the surface. A frozen frame counts as 0.05 s at most, so a slow phone does not cost a heart. The car is then lifted to lie on the ground (`RoadCar.RestOn`) and a heart is lost.

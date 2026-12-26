@@ -1,0 +1,4 @@
+Painted pickups, bosses, Road-Eater and projectiles
+Source: AI-generated with ChatGPT image generation through the user's own account, 2026-12-26. Originals and provenance: Docs/incoming-art/hazards-gpt/.
+Fx/ (puff, dot, bar, glow): own work, drawn by tools/art/hazards_gpt/make_fx.py.
+Rights: user-supplied AI output; the user is operator and rights holder. No third-party pixels, no brand, no existing character.

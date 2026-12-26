@@ -12,6 +12,26 @@ namespace RoadBuilderGame
     }
 
     /// <summary>
+    /// Decides when a car has fallen onto the ground. A tyre that dips in for a moment (the edge of a small gap, a slow frame) is forgiven;
+    /// a car that stays down with no road under it has fallen, and its middle may never go below the surface.
+    /// </summary>
+    public struct GroundFall
+    {
+        private const float TouchDepth = 0.1f, Forgive = 0.15f, LongestStep = 0.05f;      // metres, seconds, seconds (a frozen frame counts as a short one)
+        private float _down;
+
+        /// <summary>True while the lowest point is in the ground and no wheel holds on a road: only then is it worth asking for the road under the car.</summary>
+        public static bool Touches(float lowestPoint, bool onRoad) { return !onRoad && lowestPoint < RoadGround.SurfaceY - TouchDepth; }
+
+        public bool Tick(float dt, bool touches, float middle, bool roadUnder)
+        {
+            _down = touches && !roadUnder ? _down + Mathf.Min(dt, LongestStep) : 0f;
+            if (middle >= RoadGround.SurfaceY && _down < Forgive) return false;
+            _down = 0f; return true;
+        }
+    }
+
+    /// <summary>
     /// The ground the road is built on, as the road art needs it: where it is, what it looks like, and the pillars that stand on it. The world owns all of this; the road owns only its lane and deck. Looks only; it has no collider and changes no rule.
     /// One instance belongs to the RoadBuilder and is shared by its chunks and pillars.
     /// </summary>
@@ -21,7 +41,16 @@ namespace RoadBuilderGame
         public const float LineY = 0.35f;
         /// <summary>Roads and pillars touch the ground a little in front of that line (lower on the screen).</summary>
         public const float ContactY = LineY - 0.42f;
+        /// <summary>The lowest a road can lie: about four fifths down the ground that is on screen, so a road can be drawn over the ground too. The strip below it stays free; the camera does not follow down there.</summary>
+        public const float RoadFloorY = -2.2f;
+        /// <summary>The surface of the lowest road: a car without a road comes to rest here.</summary>
+        public const float SurfaceY = RoadFloorY + 0.19f;
+
         private const float LeaveHeight = 0.30f;      // metres the deck rises clear of the ground until no ground covers its foot any more
+
+        /// <summary>Length (m) of the rounded tip at a road end: short while playing, long in the menu where the road runs out into the brush.</summary>
+        public const float PlayTip = 0.8f, MenuTip = 3.2f;
+        public float TipLength = PlayTip;
 
         public bool Active { get; private set; }
         public Material Verge { get; private set; }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "638239193552",
+    "project_id": "road-builder-racer",
+    "storage_bucket": "road-builder-racer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:638239193552:android:51fa21af5ae58ae6a721d5",
+        "android_client_info": {
+          "package_name": "com.scarrfornight.roadbuilder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIwAV3PcRe_s3xIIqGc3NIYrn4JPKIKjQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

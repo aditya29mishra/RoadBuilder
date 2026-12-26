@@ -90,9 +90,9 @@ MonoBehaviour:
   nearMissRecoverGap: 7
   nearMissWindowS: 4
   nearMissCooldownS: 10
-  viewShift: 2.6
-  viewZoom: 1.1
-  viewHeadShown: 3.4
+  viewShift: 4.6
+  viewZoom: 1.16
+  viewHeadShown: 5.4
   stalkGapMin: 5.4
   pepperAfterLunges: 2
   pepperEvery: 4

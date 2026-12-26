@@ -1,0 +1,6 @@
+Hazard, boss and pickup art (originals, untouched)
+Files: pickups.png (13 pickups), robot.png (boss robot, 6 poses), alien.png (boss alien in a saucer, 6 poses), eater.png (Road-Eater dragon: upper head, lower jaw, body segment, tail), shots.png (projectiles)
+Tool: ChatGPT image generation through the user's own ChatGPT/Codex app, asked for by the user on 2026-12-26 ("create the missing assets").
+Look: painted semi-realistic arcade, no hard outlines, original characters, no brand or existing game character named in the prompts.
+Rights holder / operator: the user. AI-generated: covered by the user's approval of ChatGPT art; commercial terms of the account are the user's to check.
+Derivatives: Assets/Art/Smooth/Painted/ made by tools/art/hazards_gpt/cut_sheets.py (measurements in cut_info.json).

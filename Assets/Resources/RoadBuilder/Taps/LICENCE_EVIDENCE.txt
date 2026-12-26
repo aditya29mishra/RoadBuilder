@@ -1,0 +1,5 @@
+Tap effect pictures, three per world (<world>_0 to <world>_2).
+Source: AI-generated with ChatGPT image generation on the user's account, 2026-12-26.
+Prompt: Docs/ui-art-brief/PROMPT_TAP_EFFECTS.md. Originals: Docs/incoming-art/ui-gpt/taps/taps1.png to taps4.png.
+Cut by tools/ui/tap_art.py.
+Rights: the user (operator of the generated output). User-approved exception to the no-AI rule.

@@ -205,3 +205,246 @@ row 4: teal pause sign (two thick upright bars with round ends) | thick teal arr
 
 
 Critical correction: every icon must be a crisp isolated cutout exactly like the attached style sheet, on a completely empty transparent canvas. All space outside the icon silhouettes must have alpha=0. No colored glow, halo, drop shadow, ambient tint, white backdrop or gradient behind any icon, or any haze anywhere in the gaps. Keep at least 20% of each cell width as blank space around the icon. Verify all 16 subjects and their row-major ordering. Use a real transparent PNG.
+
+Motion pass (2026-12-26): motion/stroke.png (painted road stroke for the screen wipe) and motion/stamp.png (new-record badge), ChatGPT image generation through the user's own account, asked for by the user ("create with GPT and pick the best"). Cut by tools/ui/motion_art.py.
+
+App icon (2026-12-26): icon/icon_fg.png and icon/icon_bg.png, ChatGPT image generation through the user's own account. Composed by tools/ui/app_icon.py.
+
+r2_splash_A.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_logo.png, Docs/incoming-art/ui-gpt/c_brush.png, Docs/incoming-art/vehicles-gpt/00_style_master.png, Docs/incoming-art/hazards-gpt/eater.png
+Prompt:
+Use case: stylized-concept. Create a premium landscape 16:9 (exact widescreen composition) splash illustration for the original kids' mobile game Road Builder Racer, age six and up. The first second of gameplay, caught mid-action, not a loading screen or logo card. Clear Sky painted style matching reference 1, brightly lit, friendly, vivid, strong silhouette, big size contrasts, extreme road angles, speed and flying pieces, one clear focus. The only text is the exact supplied ROAD BUILDER RACER logo from reference 2, preserve its white letters, navy outlines, curved blue dashed road and leaves; integrate that road underline visually into the action and keep all letters unobscured. No buttons, no loading bar, no other text, no watermark. Reference 3 is the approved white/gold magic brush; reference 4 is the approved lime green rally car with helmeted driver. A magic road is visibly drawn by the brush tip at the fresh glowing endpoint ahead of the car.
+The magic brush paints a giant looping road through the sky at full speed, the car races right behind the wet glowing end, the Road-Eater chases with open mouth and bites pieces off the road behind it. The orange-red horned Road-Eater reference 5 is a modular sprite; assemble its head, jaw and segmented body into a friendly goofy dragon-like creature, not separated parts and no magenta. Make the ripped road chunks fly behind the car. Sunny rolling green world, dynamic diagonal composition, car wheels clearly on the road, brush leading.
+
+r2_splash_B.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_logo.png, Docs/incoming-art/ui-gpt/c_brush.png, Docs/incoming-art/vehicles-gpt/00_style_master.png
+Prompt:
+Use case: stylized-concept. Create a premium landscape 16:9 (exact widescreen composition) splash illustration for the original kids' mobile game Road Builder Racer, age six and up. The first second of gameplay, caught mid-action, not a loading screen or logo card. Clear Sky painted style matching reference 1, brightly lit, friendly, vivid, strong silhouette, big size contrasts, extreme road angles, speed and flying pieces, one clear focus. The only text is the exact supplied ROAD BUILDER RACER logo from reference 2, preserve its white letters, navy outlines, curved blue dashed road and leaves; integrate that road underline visually into the action and keep all letters unobscured. No buttons, no loading bar, no other text, no watermark. Reference 3 is the approved white/gold magic brush; reference 4 is the approved lime green rally car with helmeted driver. A magic road is visibly drawn by the brush tip at the fresh glowing endpoint ahead of the car.
+One wild road tears through four worlds side by side (autumn orange foliage, Christmas snow with festive evergreens, Moon grey craters, volcano glowing lava), its surface changing in every world, the car in the air between two of them. The four worlds blend into one sweeping panoramic action scene, not four framed panels. Brush at the far end of the road, wet golden glow. Keep the single car the focal point.
+
+r2_splash_C.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_logo.png, Docs/incoming-art/ui-gpt/c_brush.png, Docs/incoming-art/vehicles-gpt/00_style_master.png
+Prompt:
+Use case: stylized-concept. Create a premium landscape 16:9 (exact widescreen composition) splash illustration for the original kids' mobile game Road Builder Racer, age six and up. The first second of gameplay, caught mid-action, not a loading screen or logo card. Clear Sky painted style matching reference 1, brightly lit, friendly, vivid, strong silhouette, big size contrasts, extreme road angles, speed and flying pieces, one clear focus. The only text is the exact supplied ROAD BUILDER RACER logo from reference 2, preserve its white letters, navy outlines, curved blue dashed road and leaves; integrate that road underline visually into the action and keep all letters unobscured. No buttons, no loading bar, no other text, no watermark. Reference 3 is the approved white/gold magic brush; reference 4 is the approved lime green rally car with helmeted driver. A magic road is visibly drawn by the brush tip at the fresh glowing endpoint ahead of the car.
+The car bursts out of the picture straight at the viewer, road unrolling under its wheels like a ribbon of paint, coins and paint drops fly. Low extreme three-quarter front perspective, joyful helmeted driver, huge expressive wheels, visible brush at the curling new endpoint of the road, with a glowing trail. Logo integrated along an overhead road crest, no obscured letters.
+
+r2_splash_D.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_logo.png, Docs/incoming-art/ui-gpt/c_brush.png, Docs/incoming-art/vehicles-gpt/00_style_master.png
+Prompt:
+Use case: stylized-concept. Create a premium landscape 16:9 (exact widescreen composition) splash illustration for the original kids' mobile game Road Builder Racer, age six and up. The first second of gameplay, caught mid-action, not a loading screen or logo card. Clear Sky painted style matching reference 1, brightly lit, friendly, vivid, strong silhouette, big size contrasts, extreme road angles, speed and flying pieces, one clear focus. The only text is the exact supplied ROAD BUILDER RACER logo from reference 2, preserve its white letters, navy outlines, curved blue dashed road and leaves; integrate that road underline visually into the action and keep all letters unobscured. No buttons, no loading bar, no other text, no watermark. Reference 3 is the approved white/gold magic brush; reference 4 is the approved lime green rally car with helmeted driver. A magic road is visibly drawn by the brush tip at the fresh glowing endpoint ahead of the car.
+Original idea: a huge canyon leap saved in the nick of time by a magic brush drawing a golden corkscrew road bridge in midair. Below is a sunlit canyon with tiny cliffs and a waterfall, emphasizing thrilling scale. The brush tip creates the next road section immediately in front of the lime rally car's front wheels; the road curves into a spectacular banked spiral, and the grinning driver tilts forward as sparks and painted road fragments arc along the route. Hero car large at center, oversized brush leading to the upper right, logo follows a crest through the sky while remaining readable. No danger to a child, playful adventure.
+
+r2_home.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png, Docs/incoming-art/ui-gpt/c_brush.png
+Prompt:
+Use case: ui-mockup. Make exactly one landscape 16:9 picture of a screen of the original mobile game Road Builder Racer, for children aged 6+, many cannot read. Reference 1 home_concept_C is the approved Clear Sky visual language: full-screen sunny hand-painted game world, bright colors, cream plates, round cream icon buttons, one coral main button if specified. Use reference 2 icon sheet for the soft painted icon style, not a sheet layout. Keep UI elements small but clear with ample painted world visible. Pictures instead of sentences; at most SIX words on screen besides numbers. No additional labels, no tabs, no text tables or lists, no dark panels, no watermark. Match requested controls exactly; do not invent additional buttons, status bars, titles, labels or controls. A clear primary action, visually recognizable pictures, familiar icons, warm contrast; no screen overlay covering the car. Use crisp legible text only when explicitly specified.
+Home screen. Show the blue-yellow race car and smiling helmeted driver from reference 1 on a level asphalt road built IN green grass, soft grassy margins, natural embedded edge, far right end melting into glowing light exactly at the white-gold magic brush tip ahead of the car (never abrupt cut-off block; no line under the car). Top left: coin counter with gold coin and number 36440. Directly below, one slim level bar: star badge marked "1", short yellow fill, star badge marked "2" with tiny gift. Left column only two round cream icon-only buttons: calendar and shop bag. Right upper corner one round cream gear button. Bottom exactly three buttons: round cream wrench, large coral button "RACE!" and round cream planet. No logo, no other text, no other controls. Keep all buttons small except RACE! and leave much landscape visible. Reference 3 is the approved brush.
+
+r2_worlds.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png
+Prompt:
+Use case: ui-mockup. Make exactly one landscape 16:9 picture of a screen of the original mobile game Road Builder Racer, for children aged 6+, many cannot read. Reference 1 home_concept_C is the approved Clear Sky visual language: full-screen sunny hand-painted game world, bright colors, cream plates, round cream icon buttons, one coral main button if specified. Use reference 2 icon sheet for the soft painted icon style, not a sheet layout. Keep UI elements small but clear with ample painted world visible. Pictures instead of sentences; at most SIX words on screen besides numbers. No additional labels, no tabs, no text tables or lists, no dark panels, no watermark. Match requested controls exactly; do not invent additional buttons, status bars, titles, labels or controls. A clear primary action, visually recognizable pictures, familiar icons, warm contrast; no screen overlay covering the car. Use crisp legible text only when explicitly specified.
+World selection screen. Show a live sunny countryside world behind with blue-yellow car on road integrated into grass. Left side exactly two round cream icon-only buttons vertically: green planet with tiny road, curved asphalt road. Along the bottom, one row of five small illustrated world cards; first grassy countryside owned with clear green tick, others autumn, winter/Christmas, canyon, Moon, each small padlock and gold coin price (500, 1200, 2500, 4000), no world names. Above cards near right one small unobtrusive group of three tiny familiar road-strength symbols (grip tire, speed lightning, durability shield) each with 3 spaced dots and some filled; no labels and no dark panel. No extra buttons, no coral action on this selection screen unless specified (none), no coin counter or title. Lots of live painted landscape visible.
+
+r2_calendar.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png
+Prompt:
+Use case: ui-mockup. Make exactly one landscape 16:9 picture of a screen of the original mobile game Road Builder Racer, for children aged 6+, many cannot read. Reference 1 home_concept_C is the approved Clear Sky visual language: full-screen sunny hand-painted game world, bright colors, cream plates, round cream icon buttons, one coral main button if specified. Use reference 2 icon sheet for the soft painted icon style, not a sheet layout. Keep UI elements small but clear with ample painted world visible. Pictures instead of sentences; at most SIX words on screen besides numbers. No additional labels, no tabs, no text tables or lists, no dark panels, no watermark. Match requested controls exactly; do not invent additional buttons, status bars, titles, labels or controls. A clear primary action, visually recognizable pictures, familiar icons, warm contrast; no screen overlay covering the car. Use crisp legible text only when explicitly specified.
+Daily login screen over live bright sunny painted world, visible around the edges. Center-left small warm cream wall-calendar board with exactly 7 columns and 4 rows, precisely 28 equal slots, no days-of-week text or lettering, no numbers in calendar cells. Past first six cells of row one: green ticks. Today's seventh cell: big glowing open red gift, still fully in its cell. Rows 2–4: only closed grey gifts, one per cell. Above calendar a single orange flame with number 6. To its right one small cream daily challenge card, with recognizable blue-yellow race car picture and sunny world thumbnail, gold coin reward +120, one round cream play triangle button. No headings, words, extra buttons or panels. This calendar is a visual board, not a spreadsheet; clear wide cell spacing. No coral button because the only specified action is round cream play.
+
+r2_reward.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png
+Prompt:
+Use case: ui-mockup. Make exactly one landscape 16:9 picture of a screen of the original mobile game Road Builder Racer, for children aged 6+, many cannot read. Reference 1 home_concept_C is the approved Clear Sky visual language: full-screen sunny hand-painted game world, bright colors, cream plates, round cream icon buttons, one coral main button if specified. Use reference 2 icon sheet for the soft painted icon style, not a sheet layout. Keep UI elements small but clear with ample painted world visible. Pictures instead of sentences; at most SIX words on screen besides numbers. No additional labels, no tabs, no text tables or lists, no dark panels, no watermark. Match requested controls exactly; do not invent additional buttons, status bars, titles, labels or controls. A clear primary action, visually recognizable pictures, familiar icons, warm contrast; no screen overlay covering the car. Use crisp legible text only when explicitly specified.
+Reward pop-up after run. Keep the bright grassy painted world and car visible behind and around a small central cream popup (no dark scrim). Hero is one big open red gift with gold ribbon and cheerful light rays. Three separate round reward bubbles below, equally spaced: pile of gold coins with exact "+40", blue gem with exact "+1", colorful car-shaped sticker without words. One coral primary button at bottom exact text "COLLECT". No title, no extra marks/buttons, no text other than COLLECT and the two numbers. Strong readable silhouettes and modest celebratory sparkle.
+
+r2_result.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png
+Prompt:
+Use case: ui-mockup. Make exactly one landscape 16:9 picture of a screen of the original mobile game Road Builder Racer, for children aged 6+, many cannot read. Reference 1 home_concept_C is the approved Clear Sky visual language: full-screen sunny hand-painted game world, bright colors, cream plates, round cream icon buttons, one coral main button if specified. Use reference 2 icon sheet for the soft painted icon style, not a sheet layout. Keep UI elements small but clear with ample painted world visible. Pictures instead of sentences; at most SIX words on screen besides numbers. No additional labels, no tabs, no text tables or lists, no dark panels, no watermark. Match requested controls exactly; do not invent additional buttons, status bars, titles, labels or controls. A clear primary action, visually recognizable pictures, familiar icons, warm contrast; no screen overlay covering the car. Use crisp legible text only when explicitly specified.
+End-of-run screen. No text boxes. Full painted sunny landscape, blue-yellow race car on its road with a chequered flag physically planted at the reached distance near the car. Big exact number "1234 m" above the car; a small simple horizontal route/progress line from start dot (left) to current point to personal best distance flag (right), with current point distinct from best. Three stars (three separate gold star symbols), small gold coin pile with exact "+320". Bottom one coral "PLAY AGAIN" button, small round cream home icon button beside it. No title, no extra labels or controls; keep car clear, landscape visible. Tiny progress graphic not a text box.
+
+r2_icons.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/home_concept_C.png, Docs/incoming-art/ui-gpt/c_icons.png
+Prompt:
+Use case: stylized-concept. Create exactly ONE square 1:1 PNG game icon sprite sheet for Road Builder Racer. Reference 1 home_concept_C shows the approved Clear Sky visual language; reference 2 c_icons.png is the direct style reference: matching soft painted finish, rounded friendly shapes, thin darker edge, light from above, same detail and size. Render exactly TWELVE icons in a precisely regular 4 COLUMN by 3 ROW grid (4 across, 3 down), 12 equal cells, each icon centered, same visual size, with wide entirely empty gutters. All 12 icons isolated, no overlapping, no cutoffs. Real transparent background: actual PNG alpha=0 everywhere outside the silhouettes, NO background color, glow behind other sprites, plates, rings behind icons, dividing lines, labels, numerals, text or watermark. Keep shapes compact to fit the equal cells. Row 1 from left to right: small round planet with green land, a cloud and a tiny road around it | piece of curved asphalt road with white dashes | open calendar with a flame | shopping bag with a paint brush. Row 2 from left to right: open red gift with golden light (rays contained in icon silhouette) | closed grey gift | orange flame | green round tick. Row 3 from left to right: chequered flag on a pole | golden star | empty pale star | paint bucket with a coral drip. No additional symbols or icons. Real transparency is mandatory.
+
+splash/bg.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the supplied approved Splash A for the original game Road Builder Racer. Keep the same hand-painted style, light, colours and drawing as that picture. Produce exactly one finished PNG layer for Unity 2D animation, no text or watermark. The same landscape and the same road at the same place and size, WITHOUT the logo, the car, the dragon, the brush, the broken road pieces, the sparks and the sun flare. The road is whole: it enters at the lower left edge and sweeps up to where the brush tip was; the glowing yellow edge stays. The sky loop road in the back stays. Opaque, 16:9, the largest native resolution you can make. Treat as a clean background plate, inpaint the areas where deleted objects were. Preserve original horizon, hills, river, foreground flowers and composition, including road perspective and placement. Do not move the camera, recompose, add new objects or paint a second foreground road; no dust clouds, particles, starbursts, or text. Preserve the reference's clear blue sky and regular daylight without the sun flare. 
+
+splash/car.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the supplied approved Splash A for the original game Road Builder Racer. Keep the same hand-painted style, light, colours and drawing as that picture. Produce exactly one finished PNG layer for Unity 2D animation, no text or watermark. Only the green car with its driver, same angle as in the picture, complete wheels, no shadow, no smoke, no road. REAL transparent background. Preserve exact 3/4 side-front viewpoint pointing up and right, lime rally hatchback, stripes, two headlamps, gold warm highlights, white wheels and grinning helmeted driver. Reconstruct any occluded tire portions, with fully visible wheels, body, spoiler and bumper, no tire contact shadow. One isolated complete sprite, maximally large with clear transparent margin. All space outside the car's silhouette must have alpha zero, no background haze or particles.
+
+splash/dragon.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the supplied approved Splash A for the original game Road Builder Racer. Keep the same hand-painted style, light, colours and drawing as that picture. Produce exactly one finished PNG layer for Unity 2D animation, no text or watermark. Only the orange Road-Eater dragon: head with open mouth, neck and as much body as there is, body ending in a clean cut at the left edge of the picture. No road pieces in the mouth, no smoke. REAL transparent background. Keep exact same direction and viewpoint, same friendly orange-red overlapping scales, ivory spikes, yellow eye, wide-open mouth and tongue. Complete head and teeth, body extends naturally left to the canvas edge, with one clean intentional left-edge crop. No road, sparks, debris, dust, shadows or any other objects, actual alpha zero outside the creature silhouette. Preserve the original proportions and pose.
+
+splash/chunks.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the supplied approved Splash A for the original game Road Builder Racer. Keep the same hand-painted style, light, colours and drawing as that picture. Produce exactly one finished PNG layer for Unity 2D animation, no text or watermark. Six broken pieces of asphalt road like in the picture (black top with a bit of white dash, ochre broken sides), different shapes, 3 x 2 equal cells with wide gaps. REAL transparent background. Exactly 3 columns and 2 rows, one separate complete chunk per cell, distinct irregular silhouettes and perspective orientations, no overlapping or clipped items. Dark asphalt face, cream white paint dashes on some pieces, jagged ochre rock underside, same warm light as reference. No smoke, rocks outside chunks, glow, particles, floor shadow, no grid lines, no text. Genuine alpha zero in the empty spaces.
+
+splash/smoke.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the supplied approved Splash A for the original game Road Builder Racer. Keep the same hand-painted style, light, colours and drawing as that picture. Produce exactly one finished PNG layer for Unity 2D animation, no text or watermark. Four soft cartoon dust clouds, cream white, 2 x 2 equal cells with wide gaps. REAL transparent background. Exactly 4 distinct isolated cloud puffs in regular 2 columns by 2 rows. Match the soft painted cream-colored dust billows in Splash A, warm sunlit tops and subtle beige lower shading. Distinct billowing cloud silhouettes, soft natural semitransparent feathered edges where appropriate, completely transparent empty gaps, no backgrounds, no floor shadows or other objects, no text, no gridlines.
+
+splash/dragon.png (final repaint; replaces initial attempt in this task)
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the approved Splash A reference. Extract ONLY the orange Road-Eater dragon facing right, preserving its original same angle, orange scales, ivory horns, large yellow eye, open mouth, tongue. No road pieces inside the mouth, no smoke, no debris. The body MUST be visibly clipped by the exact LEFT canvas boundary: a broad thick mid-body section extends out of the canvas at x=0 and continues beyond the left edge, not a full creature fitting inside the frame. Do not reveal the entire curled tail. Position the head on the right with room around the snout and open mouth. The left edge must intersect the thick body in a long continuous segment of solid opaque orange/cream pixels, not a narrow transparent margin, not merely a tail tip. Keep top, right and bottom margin. Only dragon, on genuine empty transparent alpha-zero background. No atmospheric haze or shadow. Landscape sprite PNG.
+
+splash/smoke.png (final repaint; replaces initial attempt in this task)
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_splash_A.png
+Prompt:
+Edit the approved Splash A reference, extract its cream-white cartoon dust effects into an isolated sprite sheet. Exactly FOUR compact soft cream white dust clouds, each a distinct shape, placed on an exact 2 columns × 2 rows grid of equal rectangular cells with VERY WIDE pure-transparent blank gutters, at least 80 pixels between neighboring cloud silhouettes. Each puff is a single compact lightweight cluster of rounded billows with soft shading inside and a short feathered antialiased edge. Match the dust near the car in the source, warm cream/light beige. Do not paint haze, mist, fog, smoke trails, faint particles, halos, scattered puffs, ambient light or tint outside these four compact silhouettes. Do not fill the space between clouds with any opacity whatsoever. Every pixel in the central horizontal and vertical gutters and outer margin must be fully transparent RGBA alpha=0. True transparent PNG. No backdrop, no text, no grid lines.
+
+gift/box.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. Red and gold gift box matching the big gift in reference 2, seen from front, slightly from above, with the same gently rounded square shape and perspective. OPEN and WITHOUT its lid: look a little into the box, warm golden light inside only. No rays, no sparks, no shadow, no ribbon bow. Two red front facets and gold ribbon stripes, rim is a clean rounded square seen as a shallow diamond with front central corner, matching the reward image. The box's upper rim is about 68% the width of a square canvas, centered. The glow is confined to the interior of the open box, no light outside silhouette. Only one box.
+
+gift/lid.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png, Docs/incoming-art/ui-gpt/gift/box.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. Only the red gift box lid and its big gold bow, no box body, no shadow, no rays or sparks. Reference 3 is the newly generated open box; match its exact angle, top rim shape, relative dimensions, ribbon placement, shading, red and gold colors and scale. Lid depicted in the CLOSED/level position, not the tilted flying pose from reference 2. It must fit on top of reference 3 when positioned on it, same square canvas and same normalized width as box's upper rim (slightly larger by only a tiny natural overhang), same shallow diamond front corner view. Bow on top. Entire lid with margin, one isolated sprite.
+
+gift/coins.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. A 3 columns × 2 rows equal-cell sprite sheet of the game's gold star coin from reference 2: round thick golden coin with embossed central five-point star and raised smooth circular rim. Precisely SIX turning positions, one per cell in row-major order: front face (0 degrees), slightly turned (+30 degrees), half turned (+60 degrees), edge-on (90 degrees, a narrow vertical golden rim), half turned the other way (-60 degrees), slightly turned the other way (-30 degrees). All six identical design, identical HEIGHT and same vertical alignment in their respective equal cells. Perspective width narrows smoothly with rotation; no different sizes, no stacked coins. The last two face the opposite direction from the first tilted positions. Wide empty transparent gutters, no cell lines, no extra coin, letters, labels, numbers or ground shadows.
+
+gift/burst.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. What stands behind the box: a joyful round cloud of confetti ribbons, small stars and short paper streamers flying outwards in coral, yellow, sky blue, leaf green and cream. Crisp painted cartoon shapes, curved streamers and paper rectangles, balanced circular radial scatter. An EMPTY transparent middle approximately 40% of canvas diameter, large enough to place the gift box there. The outer circle has ample transparent safety margin. NOT sun rays and NOT a glow; no luminous radial lines, no filled disc, no mist, no sparkles of light, no background haze, no actual gift box. Pieces are individual colorful paper shapes.
+
+gift/bubbles.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. Shiny cartoon soap bubbles for small tap effect. Exactly four cells arranged in 2 columns × 2 rows, with generous wide blank transparent gutters. Top left big round soap bubble; top right medium round bubble; bottom left small round bubble; bottom right one bubble just popping into several tiny individual curved droplets that stay within its cell. Each whole bubble has a very thin light iridescent rim in pale blue, pink and yellow, restrained white specular highlight near edge. The middle is actually SEE-THROUGH: broad completely transparent alpha zero center, with only extremely subtle translucent sheen near rim. Do not paint an opaque colored circular disk; actual alpha inside bubble must allow the game world to show through clearly. No background, no extra bubbles, no distracting glow, no ground shadows, no text, no grid lines.
+
+gift/paintshop.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Use case: stylized-concept. Original Road Builder Racer kids' game UI animation asset. Match the exact soft painted glossy cartoon style, warm light, colours, outlines and drawing of reference 1 r2_icons.png and reference 2 r2_reward.png. Create exactly one PNG asset, genuine transparent RGBA background, completely empty alpha=0 outside the sprite silhouettes (no background, colored haze or floor shadows), clear margins, no cutoffs, no text, no watermark. One game icon for the button that opens the car paint shop. A child must understand it without words: a small cute car seen from the side, its left half still grey, its right half freshly painted in bright rainbow stripes, with a paint roller resting on the roof. Fills the picture, readable at 100 px. Exact side-view, chunky approachable compact car silhouette with two visible wheels, strong simple split between unpainted grey left half and sunny colorful rainbow-striped right half. Paint roller large and immediately identifiable, resting horizontally on roof, simple enough to understand at tiny size. Real transparent background, no text, no plate, no other objects.
+
+gift/burst.png (final repaint; replaces initial attempt in this task)
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+Create a clean square transparent PNG for Road Builder Racer's gift animation. Match the crisp, richly colored, neatly outlined individual icons of r2_icons.png. A beautiful celebratory ring of separated solid flat cartoon paper-confetti pieces, stars and wavy short ribbon streamers in coral red, golden yellow, sky blue, leaf green and cream. Exactly one loose ring of confetti, no ring outline. Each piece is a separate isolated crisp small 2D shape, opaque inside. Big completely empty transparent central hole (about 45% of canvas width) and completely empty alpha-zero gaps between every paper shape; outer margin also alpha zero. The effect is made ONLY from separate small colored silhouettes and transparent holes, NOT any backing disk, rays, glow, mist, lighting effects, soft translucent aura, background, shadows or gradient behind them. The icon art style may be shaded within the paper silhouettes only. Transparency EXACTLY like the attached icon sheet: outside silhouettes the PNG must contain actual zero alpha. No gift box, no text, no cutoffs. Premium child-friendly paper confetti. 
+
+gift/bubbles.png (final repaint; replaces initial attempt in this task)
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+References: Docs/incoming-art/ui-gpt/r2_icons.png, Docs/incoming-art/ui-gpt/r2_reward.png
+Prompt:
+One square transparent PNG sprite sheet, 2 columns x 2 rows, exact equal cells, for children's game tap animation. Match the simple clean drawn icon style of attached r2_icons.png. EXACTLY three round soap bubble outlines plus one dispersed pop frame. Four objects must fit in separate equal cells. Each centered within its own quadrant with at least 70 px blank margin on all sides of each cell; big bubble diameter at most 65 percent of its cell width, medium 50 percent, small 35 percent. Top-left big circle, top-right medium circle, bottom-left small circle, bottom-right pop frame with five small colorful outlined droplet marks confined to that cell. Each intact bubble is a HOLLOW ring: thin crisp light rainbow-tinted contour, one restrained white highlight at upper left touching the rim, TRANSPARENT EMPTY INTERIOR like a clear glass hoop, no filled disk and no pale wash. All pixels in middle of each circle and all outside the thin ring must be alpha=0, no lens flare, haze, shadow, smudges, ambient colors, glows or translucent background behind sprites. Only a short smooth subtle blue/pink/yellow iridescent gradient within the narrow contour. Clear separation, no text, no grid, genuine transparent PNG. 
+
+taps/taps1.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_icons.png
+Prompt:
+Create a single portrait 1024 x 1536 PNG game sprite sheet for Road Builder Racer. Style, light, colours and drawing like the attached r2_icons.png (style reference only): rounded, glossy, cheerful painted cartoon objects. No black outlines, no text, no faces unless named, no shadow on the ground, no glow around things. REAL transparent background, alpha=0 everywhere outside the silhouettes. Exactly 3 columns × 6 rows of EQUAL CELLS, exactly 18 objects; no grid lines, no labels. Each cell is 341.33 pixels wide and 256 pixels tall. One object centered per cell, filling about two thirds of each cell, max size around 210 px wide × 175 px tall, leaving generous blank gaps. Cell centers approximately x=171,512,853 and y=128,384,640,896,1152,1408. Use the entire canvas from first to last row, with equal margins, evenly spaced rows, no touching cell borders or other objects, no cutoffs. Each icon clear at 60px. Do not copy any icon from the style reference except a requested subject. Exactly follow the row-major order below from left to right; the world names are design context only, never visible text.
+1. coast: pink spiral seashell | orange starfish | splash of three blue water drops
+2. rolling hills: white daisy flower | blue butterfly | fluffy dandelion seed
+3. summer fields: sunflower head | red ladybird | yellow butterfly
+4. farm: brown egg | orange carrot with green top | yellow corn cob
+5. spring blossom: single pink petal | pink cherry blossom | pale pink butterfly
+6. autumn: red maple leaf | orange oak leaf | brown acorn
+
+taps/taps2.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_icons.png
+Prompt:
+Create a single portrait 1024 x 1536 PNG game sprite sheet for Road Builder Racer. Style, light, colours and drawing like the attached r2_icons.png (style reference only): rounded, glossy, cheerful painted cartoon objects. No black outlines, no text, no faces unless named, no shadow on the ground, no glow around things. REAL transparent background, alpha=0 everywhere outside the silhouettes. Exactly 3 columns × 6 rows of EQUAL CELLS, exactly 18 objects; no grid lines, no labels. Each cell is 341.33 pixels wide and 256 pixels tall. One object centered per cell, filling about two thirds of each cell, max size around 210 px wide × 175 px tall, leaving generous blank gaps. Cell centers approximately x=171,512,853 and y=128,384,640,896,1152,1408. Use the entire canvas from first to last row, with equal margins, evenly spaced rows, no touching cell borders or other objects, no cutoffs. Each icon clear at 60px. Do not copy any icon from the style reference except a requested subject. Exactly follow the row-major order below from left to right; the world names are design context only, never visible text.
+1. winter: white and pale blue snowflake with six arms | a different, rounder snowflake | snowball
+2. arctic: pale blue ice crystal | small silver-blue fish | cluster of ice cubes
+3. christmas: red bauble with gold cap | red and white candy cane | gold star
+4. desert: round tumbleweed | pink cactus flower | small cute green cactus
+5. canyon: orange-red rock pebble | brown and white eagle feather | striped agate stone
+6. wild west: gold sheriff star | horseshoe | brown cowboy hat
+Critical correction: make all icons smaller, maximum height 150 px, maximum width 185 px, centered at the exact specified cell centers. Each horizontal row must be fully separated from the next by at least 60 pixels of transparent empty space. Especially the top row: centers y=128, snowflakes and snowball must end by y=205; row 2 must start no earlier than y=309. Do not use a background wash; every gutter must be completely alpha zero. Maintain all 18 requested subjects and exact ordering.
+
+taps/taps3.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_icons.png
+Prompt:
+Create a single portrait 1024 x 1536 PNG game sprite sheet for Road Builder Racer. Style, light, colours and drawing like the attached r2_icons.png (style reference only): rounded, glossy, cheerful painted cartoon objects. No black outlines, no text, no faces unless named, no shadow on the ground, no glow around things. REAL transparent background, alpha=0 everywhere outside the silhouettes. Exactly 3 columns × 6 rows of EQUAL CELLS, exactly 18 objects; no grid lines, no labels. Each cell is 341.33 pixels wide and 256 pixels tall. One object centered per cell, filling about two thirds of each cell, max size around 210 px wide × 175 px tall, leaving generous blank gaps. Cell centers approximately x=171,512,853 and y=128,384,640,896,1152,1408. Use the entire canvas from first to last row, with equal margins, evenly spaced rows, no touching cell borders or other objects, no cutoffs. Each icon clear at 60px. Do not copy any icon from the style reference except a requested subject. Exactly follow the row-major order below from left to right; the world names are design context only, never visible text.
+1. moon: yellow star | grey moon rock with craters | tiny red and white rocket
+2. mars: tiny silver flying saucer | red planet rock | tiny friendly green alien (with a cute face)
+3. volcano: glowing orange ember | drop of lava | small cartoon flame
+4. industrial: steel cog wheel | brass hex nut | yellow electric spark
+5. candy land: swirl lollipop | wrapped sweet | red gummy bear
+6. cloud kingdom: small puffy white cloud | short rainbow arch | white feather
+Critical layout: each object max 150px tall and 185px wide, centered in exact cell, truly transparent empty gaps.
+
+taps/taps4.png
+Tool: ChatGPT built-in image generation (image_gen)
+Date: 2026-12-26
+Reference: Docs/incoming-art/ui-gpt/r2_icons.png
+Prompt:
+Create a single portrait 1024 x 1536 PNG game sprite sheet for Road Builder Racer. Style, light, colours and drawing like the attached r2_icons.png (style reference only): rounded, glossy, cheerful painted cartoon objects. No black outlines, no text, no faces unless named, no shadow on the ground, no glow around things. REAL transparent background, alpha=0 everywhere outside the silhouettes. Exactly 3 columns × 6 rows of EQUAL CELLS, exactly 18 objects; no grid lines, no labels. Each cell is 341.33 pixels wide and 256 pixels tall. One object centered per cell, filling about two thirds of each cell, max size around 210 px wide × 175 px tall, leaving generous blank gaps. Cell centers approximately x=171,512,853 and y=128,384,640,896,1152,1408. Use the entire canvas from first to last row, with equal margins, evenly spaced rows, no touching cell borders or other objects, no cutoffs. Each icon clear at 60px. Do not copy any icon from the style reference except a requested subject. Exactly follow the row-major order below from left to right; the world names are design context only, never visible text.
+1. halloween: small purple bat (cute face) | orange pumpkin (smiling face) | small white ghost (cute face)
+2. cave: blue crystal | purple cut gem | small teal glowing mushroom
+3. night city: pink neon star | cyan neon heart | yellow neon music note
+4. synthwave: pink neon triangle | orange striped retro sun | purple music cassette
+5. jungle: big green monstera leaf | red and blue parrot feather | yellow banana
+6. underwater: orange and white little fish | yellow seahorse | purple coral twig
+This is an atlas for slicing into equal rectangles. Render tiny icons, 120px high maximum, surrounded by enormous blank transparent space, on six horizontal row centers exactly at 128, 384, 640, 896, 1152, 1408 px. Do not make the first row larger than the rest. Use no external glow whatsoever. Exact specified order and 18 subjects.

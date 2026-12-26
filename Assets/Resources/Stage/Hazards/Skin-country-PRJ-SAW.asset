@@ -15,7 +15,7 @@ MonoBehaviour:
   worldId: country
   archetypeId: PRJ-SAW
   displayName: Hay Roller
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 26df11363c1d34907ae83bdead2915c9, type: 3}
   tellSprite: {fileID: 0}
   tint: {r: 0.86, g: 0.75, b: 0.35, a: 1}
   tellTint: {r: 1, g: 0.2, b: 0.15, a: 0.85}

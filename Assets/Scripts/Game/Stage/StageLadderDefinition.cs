@@ -66,9 +66,11 @@ namespace RoadBuilderGame
 
         [Header("Endless ladder (StageLadderMode.Endless; blueprint A2 distance table)")]
         public float stageLengthM = 1000f;
+        [Tooltip("Gentle events inside the first stage, so a short run is never empty. A row with a fixed event always gets it; the others draw from openingPool, suited to the world.")] public OpeningRow[] openingRows = new OpeningRow[0];
+        public StageEventDefinition[] openingPool = new StageEventDefinition[0];
         [Tooltip("A boss stage every this many metres (5000: stages 5, 10, 15 ...); 0 = only the row table. The boss tier is picked by distance (Hunter 3000+, Interceptor 5000+, Commander 8000+, Overlord 10000+).")] public float bossEveryM = 5000f;
         [Tooltip("One extra early boss stage (3 = the Hunter at 3000 m); 0 = none.")] public int bossFirstStage = 3;
-        [Tooltip("Stages planned ahead (stage 0 is the training stage, no events).")] public int endlessStageCount = 40;
+        [Tooltip("Stages planned ahead (stage 0 holds only the gentle opening events).")] public int endlessStageCount = 40;
         [Tooltip("Rows for stages 1..10; any stage above uses the random row.")] public EndlessStageRow[] endlessStages = new EndlessStageRow[0];
         public EndlessStageRow endlessRandomRow;
         [Tooltip("Selection weights Easy, Medium, Hard, Extreme (40/35/20/5).")] public float[] tierWeights = { 40f, 35f, 20f, 5f };
@@ -87,6 +89,9 @@ namespace RoadBuilderGame
 
         [Header("Debug (debug builds only)")]
         public float[] debugJumpPointsM = { 0f, 220f, 480f, 640f, 710f, 1000f, 1350f, 1800f, 2000f };
+
+        [System.Serializable]
+        public struct OpeningRow { public StageEventDefinition fixedEvent; public float startM; public float lengthM; public float jitterM; }
 
         public StagePace Pace => new StagePace(paceStartSpeedMps, paceGainMpsPerM, paceCapSpeedMps);
 

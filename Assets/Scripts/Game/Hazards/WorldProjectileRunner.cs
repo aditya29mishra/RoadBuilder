@@ -98,6 +98,7 @@ namespace RoadBuilderGame
         {
             var art = HazardArtSet.Load(); _family = _d != null ? RoB0Data.FamilyForWorldProjectile(_d.id) : 0;
             Sprite rob = art == null ? null : _family == 1 ? art.rob0Rock : _family == 2 ? art.rob0Bolt : _family == 3 ? art.rob0Bubble : null;
+            if (_d != null && _d.sprite != null) rob = _d.sprite;                    // its own picture first; the family still picks the trail
             if (rob == null) _family = 0;
             for (int i = 0; i < PoolSize; i++)
             {

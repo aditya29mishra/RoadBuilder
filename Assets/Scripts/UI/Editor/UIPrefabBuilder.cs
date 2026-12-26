@@ -35,6 +35,7 @@ namespace RoadBuilderGame.UI.Editor
             finally { EditorSceneManager.ClosePreviewScene(_scene); }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+            MotionPrefabBuilder.Reapply();
             Debug.Log("[UIPrefabBuilder] HudScreen prefab rebuilt");
         }
 
@@ -54,6 +55,7 @@ namespace RoadBuilderGame.UI.Editor
             finally { EditorSceneManager.ClosePreviewScene(_scene); }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+            MotionPrefabBuilder.Reapply();
             Debug.Log("[UIPrefabBuilder] Portrait screens rebuilt");
         }
 
@@ -74,10 +76,11 @@ namespace RoadBuilderGame.UI.Editor
                 Save(BuildGarage(cardPrefab), "GarageScreen");
                 Save(BuildHud(), "HudScreen");
                 Save(BuildResult(), "ResultScreen");
-                Save(BuildSettings(), "SettingsScreen");
-                Save(BuildRewards(), "RewardsScreen");
+                Save(BuildSettings(), "SettingsScreen"); Save(BuildLegal(), "LegalScreen");
+                Save(BuildCalendar(), "CalendarScreen");
+                Save(BuildShop(), "ShopScreen");
+                Save(BuildRewardPopup(), "RewardPopup");
                 Save(BuildPause(), "PauseScreen");
-                Save(BuildProgressHub(), "ProgressHubScreen");
                 Save(BuildCollection(cardPrefab, tabPrefab), "CollectionScreen");
                 SaveRoot(BuildRoot());
             }
@@ -87,6 +90,7 @@ namespace RoadBuilderGame.UI.Editor
             }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+            MotionPrefabBuilder.Reapply();
             Debug.Log("[UIPrefabBuilder] Prefabs written to " + Dir);
         }
 
@@ -235,7 +239,7 @@ namespace RoadBuilderGame.UI.Editor
             var stack = safe.gameObject.AddComponent<ScreenStack>();
             var flow = safe.gameObject.AddComponent<UIFlow>();
 
-            string[] names = { "HomeScreen", "WorldsScreen", "GarageScreen", "HudScreen", "ResultScreen", "SettingsScreen", "CollectionScreen", "RewardsScreen", "PauseScreen", "ProgressHubScreen" };
+            string[] names = { "HomeScreen", "WorldsScreen", "GarageScreen", "HudScreen", "ResultScreen", "SettingsScreen", "LegalScreen", "CollectionScreen", "CalendarScreen", "ShopScreen", "RewardPopup", "PauseScreen" };
             var screens = new Object[names.Length];
             for (int i = 0; i < names.Length; i++)
                 screens[i] = AssetDatabase.LoadAssetAtPath<GameObject>(ScreensDir + "/" + names[i] + ".prefab").GetComponent<UIScreen>();

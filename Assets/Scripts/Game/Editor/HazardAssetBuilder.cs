@@ -96,8 +96,7 @@ namespace RoadBuilderGame.Editor
         /// <summary>RO-B0 rig art (ppu and pivots come from the import settings written by the art pipeline).</summary>
         private static void FillRob0(HazardArtSet art)
         {
-            art.rob0Idle = Rob0("rob0_body_idle"); art.rob0EyeOpen = Rob0("rob0_eye_open"); art.rob0EyeAngry = Rob0("rob0_eye_angry"); art.rob0Hurt = Rob0("rob0_eye_hurt_dizzy");
-            art.rob0Firing = Rob0("rob0_cannon_firing"); art.rob0Damaged = Rob0("rob0_body_damaged"); art.rob0Shield = Rob0("rob0_shield_bubble");
+            art.rob0Shield = Rob0("rob0_shield_bubble");      // the painted characters are assigned by PaintedArtBuilder
             art.rob0Rock = Rob0("rob0_projectile_rock"); art.rob0Bolt = Rob0("rob0_projectile_bolt"); art.rob0Bubble = Rob0("rob0_projectile_bubble");
             art.flashShader = Shader.Find("RoadBuilder/SpriteWhiteFlash");
         }

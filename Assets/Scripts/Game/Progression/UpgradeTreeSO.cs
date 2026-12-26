@@ -17,7 +17,7 @@ namespace RoadBuilderGame
     public class UpgradeTreeSO : ScriptableObject
     {
         public const int Levels = 5, Branches = 5;
-        [Tooltip("Coins to buy level 1..5 of any branch.")] public int[] costs = { 500, 900, 1500, 2500, 4000 };
+        [Tooltip("Coins to buy level 1..5 of any branch.")] public int[] costs = { 100, 200, 400, 750, 1300 };
         [Tooltip("Fraction of the base value added by level 1..5 (economy.md section 15: about 6 percent per level).")] public float[] pctPerLevel = { 0.06f, 0.06f, 0.06f, 0.06f, 0.06f };
         [Tooltip("Base value per branch: engine max speed m/s, suspension torque, ink tank, boost seconds, shield strength.")] public float[] baseValues = { 11.5f, 34f, 100f, 1.4f, 1f };
         public BranchBaseOverride[] overrides = new BranchBaseOverride[0];

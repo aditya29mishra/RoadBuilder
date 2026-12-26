@@ -12,8 +12,9 @@ namespace RoadBuilderGame
     public class PlayerProfile
     {
         public int version = CurrentVersion;
-        public const int CurrentVersion = 3;
-        public int coins = 150;
+        public const int CurrentVersion = 4;
+        public const int StartCoins = 50;
+        public int coins = StartCoins;
         public float bestDistance;
         public int engineLevel = 1;
         public int suspensionLevel = 1;
@@ -52,15 +53,16 @@ namespace RoadBuilderGame
         public System.Collections.Generic.List<SurfaceSeen> surfaceSeenCount = new System.Collections.Generic.List<SurfaceSeen>();   // how often each surface was met, for the 3-step hint rule
 
         // ---- Section D progression (version 2). All additive: old saves load with these at their defaults and are migrated in Sanitize.
-        public int scrap;
+        public int scrap;                                                            // retired in version 4: paid out as coins
+        private const int CoinsPerScrap = 10;
         public float lifetimeDistance;                                              // cumulative metres, gates new unlocks only
         public System.Collections.Generic.List<UpgradeEntry> upgrades = new System.Collections.Generic.List<UpgradeEntry>();            // per vehicle, levels owned 0..5 per branch
         public System.Collections.Generic.List<VehicleProgress> vehicleProgress = new System.Collections.Generic.List<VehicleProgress>();   // per vehicle mastery
-        public System.Collections.Generic.List<string> unlockedWorldIds = new System.Collections.Generic.List<string> { "world-rolling-hills" };
+        public System.Collections.Generic.List<string> unlockedWorldIds = new System.Collections.Generic.List<string> { WorldGateSO.StartWorld };
         public System.Collections.Generic.List<CounterEntry> counters = new System.Collections.Generic.List<CounterEntry>();            // gate and goal counters
         public string dailyDate = ""; public int dailyBest; public bool dailyClaimed;   // UTC yyyy-MM-dd of the daily challenge below
         public int masteryPoints, weeklyTokens;
-        public string adDate = ""; public int adDoubleUsed, adExtraDailyUsed;           // rewarded-ad offers used on adDate (UTC)
+        public string adDate = ""; public int adDoubleUsed, adExtraDailyUsed, adGiftUsed;           // rewarded-ad offers used on adDate (UTC)
         public System.Collections.Generic.List<string> firstHourClaimed = new System.Collections.Generic.List<string>();
 
         // ---- Section D gap work (version 3). All additive; old saves load with these at their defaults and are migrated in Sanitize.
@@ -160,6 +162,14 @@ namespace RoadBuilderGame
                 foreach (var sf in new[] { "surface-asphalt", "surface-dirt", "surface-neon-grid", selectedSurfaceId })
                     if (!string.IsNullOrEmpty(sf) && !unlockedSurfaceIds.Contains(sf)) unlockedSurfaceIds.Add(sf);
             }
+            if (version < 4)
+            {
+                // Migration 3 -> 4: scrap is gone, what was saved up becomes coins; everybody owns the new start world.
+                version = 4;
+                coins += Mathf.Max(0, scrap) * CoinsPerScrap; scrap = 0;
+                if (unlockedWorldIds == null) unlockedWorldIds = new System.Collections.Generic.List<string>();
+                if (!unlockedWorldIds.Contains(WorldGateSO.StartWorld)) unlockedWorldIds.Add(WorldGateSO.StartWorld);
+            }
             if (cosmeticsOwned == null) cosmeticsOwned = new System.Collections.Generic.List<string>();
             if (equips == null) equips = new System.Collections.Generic.List<EquipEntry>();
             if (scrapUpgrades == null) scrapUpgrades = new System.Collections.Generic.List<string>();
@@ -252,14 +262,31 @@ namespace RoadBuilderGame
                 string path = FilePath;
                 string tmp = path + ".tmp";
                 File.WriteAllText(tmp, JsonUtility.ToJson(profile));
-                if (File.Exists(path)) File.Copy(path, path + ".bak", true);
-                if (File.Exists(path)) File.Delete(path);
+                // Renames only: if the app is killed at any point here, either save.json or save.json.bak is a complete file.
+                if (File.Exists(path))
+                {
+                    if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
+                    File.Move(path, path + ".bak");
+                }
                 File.Move(tmp, path);
             }
             catch (Exception e)
             {
                 Debug.LogError("[SaveService] Could not save progress: " + e.Message);
             }
+        }
+
+        // Last published game settings (LiveConfig), so they also hold without internet. Not player progress.
+        private static string LivePath => System.IO.Path.Combine(Application.persistentDataPath, "live-config.json");
+        public static string ReadLiveConfig()
+        {
+            try { return File.Exists(LivePath) ? File.ReadAllText(LivePath) : null; }
+            catch (Exception e) { Debug.LogWarning("[SaveService] Ignoring unreadable game settings: " + e.Message); return null; }
+        }
+        public static void SaveLiveConfig(string json)
+        {
+            try { File.WriteAllText(LivePath, json); }
+            catch (Exception e) { Debug.LogWarning("[SaveService] Could not keep the game settings: " + e.Message); }
         }
 
         private static PlayerProfile TryRead(string path)
@@ -280,7 +307,7 @@ namespace RoadBuilderGame
         {
             return new PlayerProfile
             {
-                coins = PlayerPrefs.GetInt(LegacyCoins, 150),
+                coins = PlayerPrefs.GetInt(LegacyCoins, PlayerProfile.StartCoins),
                 bestDistance = PlayerPrefs.GetFloat(LegacyBest, 0f),
                 engineLevel = PlayerPrefs.GetInt(LegacyEngine, 1),
                 suspensionLevel = PlayerPrefs.GetInt(LegacySusp, 1),

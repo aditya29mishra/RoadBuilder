@@ -649,9 +649,6 @@ namespace RoadBuilderGame.Tests
         [Test]
         public void Economy_ApprovedValues_VehiclePricesNearMissAndBoostUpgrade()
         {
-            Assert.AreEqual(0, GameCatalog.VehicleCost(VehicleType.ClassicRed));
-            Assert.AreEqual(600, GameCatalog.VehicleCost(VehicleType.SportCyan));
-            Assert.AreEqual(2000, GameCatalog.VehicleCost(VehicleType.MonsterTruck));
             var t = ScriptableObject.CreateInstance<GameplayTuning>();
             Assert.AreEqual(8, t.nearMissCoins);
             Assert.AreEqual(0.08f, t.boostDurationPerLevel, 0.0001f);

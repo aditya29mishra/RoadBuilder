@@ -12,16 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d83ac4d6c60f40adacb3f09d607cf85, type: 3}
   m_Name: HazardArt
   m_EditorClassIdentifier: RB.Game::RoadBuilderGame.HazardArtSet
-  rob0Idle: {fileID: 21300000, guid: 34448fa340afd4b558722bb5aa7c0cdf, type: 3}
-  rob0EyeOpen: {fileID: 21300000, guid: 0e9939312bb4645b59545f0f169c8ddc, type: 3}
-  rob0EyeAngry: {fileID: 21300000, guid: b089f4c7aa76e4cc6988cc7d58f37b51, type: 3}
-  rob0Hurt: {fileID: 21300000, guid: bbbf85975a14d49c0b010be22a15f854, type: 3}
-  rob0Firing: {fileID: 21300000, guid: 97087ca1bfd854ff0a4c9eab95db5b80, type: 3}
-  rob0Damaged: {fileID: 21300000, guid: 502a4460082084c929503d462f35f417, type: 3}
+  robot:
+    idle: {fileID: 21300000, guid: fd2fc1b5d0c1941d8befbe184186a99f, type: 3}
+    eyeOpen: {fileID: 21300000, guid: 861f37d9070ac4091a5b3d67fa37921d, type: 3}
+    eyeAngry: {fileID: 21300000, guid: ef95ae7ced49c4211b59b812ba050ba6, type: 3}
+    hurt: {fileID: 21300000, guid: 498684f16e8444f04b64cc93769a49c6, type: 3}
+    firing: {fileID: 21300000, guid: 45de477c25b5b4a9498ba086754f6644, type: 3}
+    damaged: {fileID: 21300000, guid: cdad03df9d0eb4832b1e4cf83903cb9c, type: 3}
+    muzzle: {x: -2.23, y: -0.45}
+    firingMuzzle: {x: -1.83, y: -0.35}
+    jetL: {x: -0.55, y: -1.65}
+    jetR: {x: 0.27, y: -1.67}
+    shieldCentre: {x: 0, y: 0.1}
+    spark: {x: 0.65, y: -0.6}
+    top: 2.2
+  alien:
+    idle: {fileID: 21300000, guid: 21645b10ceeda4d468276e51b4711fe4, type: 3}
+    eyeOpen: {fileID: 21300000, guid: 80db0f31aef304110b2bacba05993c6a, type: 3}
+    eyeAngry: {fileID: 21300000, guid: 3143f202ba61c4f2792e6499cad0416e, type: 3}
+    hurt: {fileID: 21300000, guid: 5d508c3cd220f499a9bd53f81048d689, type: 3}
+    firing: {fileID: 21300000, guid: 637bbb10f95f440c39394131f69d25a5, type: 3}
+    damaged: {fileID: 21300000, guid: 0579a9d61a9844b19991c22b4ccefd47, type: 3}
+    muzzle: {x: -1.9181818, y: -0.25454545}
+    firingMuzzle: {x: -1.6818181, y: -0.3181818}
+    jetL: {x: -0.7090909, y: -1.4636364}
+    jetR: {x: 0.8909091, y: -1.4636364}
+    shieldCentre: {x: 0.045454547, y: 0.13636364}
+    spark: {x: 1.6818181, y: -0.3181818}
+    top: 1.95
+  alienWorlds:
+  - moon
+  - mars
   rob0Shield: {fileID: 21300000, guid: 4c8110b9112374da7bd59a4e42804949, type: 3}
-  rob0Rock: {fileID: 21300000, guid: 7c57118c9b6094d6e9d0e8408989d3ad, type: 3}
-  rob0Bolt: {fileID: 21300000, guid: 498e1e1ac24ae43a8a3bca217f8851f2, type: 3}
-  rob0Bubble: {fileID: 21300000, guid: 170476d0e338547c3985ec0664e811fa, type: 3}
+  rob0Rock: {fileID: 21300000, guid: 27f96dd0200c04c42b620e836fca840a, type: 3}
+  rob0Bolt: {fileID: 21300000, guid: e64ffbb1de71b43879e363aae49944c3, type: 3}
+  rob0Bubble: {fileID: 21300000, guid: 93894a0a3d620488a94ab5d80060017f, type: 3}
   flashShader: {fileID: 4800000, guid: 29534708820b64b0aa3201041d231f65, type: 3}
   tellRing: {fileID: 21300000, guid: 33665d39858cb4ae9aa5d82455caab93, type: 3}
   tellMarker: {fileID: 21300000, guid: 88cec6bc7700b4548bd62b1fd3669bf4, type: 3}
@@ -35,9 +60,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5c6836aaab2e47bfac1f7e33ccb2d91b, type: 3}
   - {fileID: 21300000, guid: 7674c269df9348b0ae36cc3f268ef72b, type: 3}
   - {fileID: 21300000, guid: a5b5f7f8b0fb447f8f3016c45a4a2d98, type: 3}
-  eaterUpperHead: {fileID: 21300000, guid: 643f029db3bb4adebe82a8d6f3b65be3, type: 3}
-  eaterLowerJaw: {fileID: 21300000, guid: 88ca14eddfce434ab7a41888eddb0e6a, type: 3}
-  eaterBodySegment: {fileID: 21300000, guid: 626ae38008d441b8a6715ffad20881f5, type: 3}
+  eaterUpperHead: {fileID: 21300000, guid: c5e8e7b18b30d42e0b4525b1d9d8cffb, type: 3}
+  eaterLowerJaw: {fileID: 21300000, guid: 88acb237885034d9f9c70f60a398e4bf, type: 3}
+  eaterBodySegment: {fileID: 21300000, guid: a24090a039a2c48e3996e1e5b0fccec4, type: 3}
+  eaterTail: {fileID: 21300000, guid: 365e93e3206f94f6d9b1369590fad842, type: 3}
   hueShader: {fileID: 4800000, guid: 53d16266992bb4edc821cc5e1661e6c9, type: 3}
   eaterFlames:
   - {fileID: 21300000, guid: 1acb736216fa4d07a1c0085b709b7edc, type: 3}

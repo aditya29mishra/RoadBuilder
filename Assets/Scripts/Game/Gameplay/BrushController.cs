@@ -53,7 +53,7 @@ namespace RoadBuilderGame
             bool held = false;
             bool up = false;
 
-            // 1. New Input System pointer
+            // Input System pointer: mouse, pen and touch
             var pointer = Pointer.current;
             if (pointer != null)
             {
@@ -61,27 +61,6 @@ namespace RoadBuilderGame
                 down = pointer.press.wasPressedThisFrame;
                 held = pointer.press.isPressed;
                 up = pointer.press.wasReleasedThisFrame;
-            }
-
-            // 2. Legacy / mouse fallback (editor clicks, mouse, touches)
-            if (!down && !held && !up)
-            {
-                if (Input.GetMouseButtonDown(0))
-                {
-                    down = true;
-                    held = true;
-                    screenPos = Input.mousePosition;
-                }
-                else if (Input.GetMouseButton(0))
-                {
-                    held = true;
-                    screenPos = Input.mousePosition;
-                }
-                else if (Input.GetMouseButtonUp(0))
-                {
-                    up = true;
-                    screenPos = Input.mousePosition;
-                }
             }
 
             if (!down && !held && !up) return;

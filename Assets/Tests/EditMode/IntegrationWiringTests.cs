@@ -152,17 +152,10 @@ namespace RoadBuilderGame.Tests
         }
 
         [Test]
-        public void HomeDaily_StartsTheDailyDirectlyUnlessAClaimWaits()
-        {
-            Assert.AreEqual(RoadBuilderGame.UI.HomeScreen.DailyAction.Start, RoadBuilderGame.UI.HomeScreen.DailyActionFor(false));
-            Assert.AreEqual(RoadBuilderGame.UI.HomeScreen.DailyAction.Claim, RoadBuilderGame.UI.HomeScreen.DailyActionFor(true));
-        }
-
-        [Test]
-        public void Coins_ValueTenWithSparseShapes_StillMeetsEarningsBands()
+        public void Coins_AreWorthOneAndManyOfThem_MeetEarningsBands()
         {
             var g = GameplayTuning.Load();
-            Assert.AreEqual(10, g.coinValue); Assert.Less(g.coinShapeKeepChance, 0.5f);
+            Assert.AreEqual(1, g.coinValue); Assert.AreEqual(1f, g.coinShapeKeepChance, "no coin shape is thrown away: a road full of coins feels alive");
             foreach (var b in ProgressionTuningSO.Load().runBands) Assert.That(EarningsModel.Expected(g, EarningsModel.Profile.Median, b.metres), Is.InRange(b.minCoins, b.maxCoins), b.metres + " m");
         }
 

@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace RoadBuilderGame.UI.Editor
 {
@@ -23,8 +24,14 @@ namespace RoadBuilderGame.UI.Editor
             if (stack == null) { Debug.LogError("[UISceneSync] No ScreenStack under UIRoot"); return; }
             var parent = stack.transform;
 
-            string[] names = { "HomeScreen", "GarageScreen", "WorldsScreen", "HudScreen", "ResultScreen", "SettingsScreen", "CollectionScreen", "RewardsScreen", "PauseScreen" };
+            string[] names = { "HomeScreen", "GarageScreen", "WorldsScreen", "HudScreen", "ResultScreen", "SettingsScreen", "LegalScreen", "CollectionScreen", "CalendarScreen", "ShopScreen", "RewardPopup", "PauseScreen" };
             int added = 0;
+            // Screens that no longer exist leave a broken instance behind.
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                var child = parent.GetChild(i).gameObject;
+                if (child.name.StartsWith("RewardsScreen") || child.name.StartsWith("ProgressHubScreen")) Object.DestroyImmediate(child);
+            }
             foreach (var n in names)
             {
                 string path = UIPrefabBuilder.ScreensDir + "/" + n + ".prefab";

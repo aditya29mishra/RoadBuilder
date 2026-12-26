@@ -1,0 +1,63 @@
+# Road Builder Racer — independent release review
+
+For the Sunday, December 27 APK, prioritize a larger car, a rewarding first 30 seconds, and a clean-save Play → Retry loop. This is a source and screenshot review. Timing and earnings are estimates, and the APK, device performance, and beginner behavior remain unverified.
+
+## A. Why the run feels dead, ranked
+
+1. **The car is too small to read.** The default play camera has a 7 m orthographic half-height, versus 3.3 m on landscape Home. At 16:9, the starter’s 2.21 m catalogue width occupies **8.9% of screen width**. An archived Desert run shows a similarly small car, about 9.5%, beside a larger speedometer. The transition to Play makes driver and suspension motion harder to see. (`RoadGameManager.cs:25–29,307–325`, `AssetCatalog.asset:28`, `Assets/Screenshots/smooth2_desert_sand_play.png`)
+2. **The opening crawls.** The neutral target starts at **4.2 m/s** and gains **0.02 m/s per metre**, hitting 11.5 m/s at 365 m. Even if actual speed matched the target instantly, the first 100 m would take about **19 seconds**, and 1,000 m about **106 seconds**. The boost meter starts empty. (`RoadGameManager.cs:22–24,605–608`, `RunDirector.cs:63`)
+3. **Coins rarely give the player a reason to bend the road.** Only **10%** of eligible formations survive the spawn roll. That works out to roughly one formation every **160–205 m**, before authored placements. The player spends long stretches drawing to stay alive with few visible targets to aim at. (`PickupSpawner.cs:74–93,159–187`, `GameplayTuning.asset:28–35`)
+4. **The first meaningful change arrives late.** The Countryside slice opens its first event at **190–220 m**, roughly **32–36 seconds** on the ideal speed curve. Road-Eater starts at 1,000 m and RO-B0 at 2,000 m. The meteor’s 150 m setting alone doesn’t describe the live stage-driven schedule. (`StageLadder.asset:18–53,62–66`, `MeteorSpawner.cs:93`, `RoadGameManager.cs:1695`)
+5. **Mistakes get stronger feedback than successful drawing.** Damage can shake the camera for **0.4 seconds**, while a paid landing requires **0.8 seconds airborne** and the Big Air cue requires **1.6 seconds**. Three hearts and safety respawns give useful recovery time, but an early mistake can still feel abrupt when the road tip and remaining reach are unclear. (`RoadGameManager.cs:50–51,752–785`, `RunDirector.cs:128–145`, `BrushController.cs:120–152`)
+
+## B. Ten changes, in order
+
+S/M/L are relative implementation and verification costs.
+
+| # | Change for the first playable pass | Cost | Main risk |
+|---|---|---|---|
+| 1 | Set landscape play half-height to **5.2 m** for a **12%** starter-car width. Put the car at **30%** screen X. In portrait, widen dynamically to preserve **1.2 seconds** of forward view at current speed. | M | Draw reach and hazard framing change with aspect ratio. |
+| 2 | Author a reachable **four-coin line at 18–24 m**, then a shallow four-coin arc at **45–55 m**. Keep both clear of the HUD and above the fallback road. | S | A route can look reachable while missing the pickup collider. |
+| 3 | Raise launch target to **5.5 m/s** and gain to **0.03 m/s per metre**. Keep the **11.5 m/s** cap. Start the first run with one free boost charge. | S | Faster travel increases ink demand and shortens reaction time. |
+| 4 | Show a bright road-tip marker and a **120 ms** stroke highlight on accepted input. Below **25% ink**, show reachable distance and place the existing rescue ink at half that reach. | M | Camera motion can make the preview drift from the actual stroke. |
+| 5 | Move the first gentle surface change to **90 m** with **2 seconds** of advance warning. Keep damage hazards out of the first **150 m**. Preserve the early Road-Eater silhouette as a warning for the later chase. | M | Shorter spacing can crowd the starter route. |
+| 6 | On ordinary landings, add **100 ms** of visual suspension compression and a small dust puff. Give heart loss a directional cue and **180 ms** of bounded shake. Preserve **1.5 s** recovery immunity. | M | Strong shake interferes with drawing. |
+| 7 | Replace the engine and core effects first. Crossfade idle/load loops over **150 ms**, use three coin-pitch steps per chain, and duck original music **4 dB for 250 ms** on major cues. Replace the Python music with one original, seamless loop. | M | Engine fatigue, clipping, and loop seams on phone speakers. |
+| 8 | Repaint coin, ink, magnet, heart, and shield first. Check silhouettes at **24 px**. Give Road-Eater, RO-B0, and the alien distinct silhouettes and anticipation poses before they enter the release rotation. | L | Large art imports and silhouettes that conceal hit areas. |
+| 9 | Give **+3 coins** an **180 ms** pickup animation and light the free-boost button at full charge. Surface only hearts, ink, distance, coins, and boost in the opening stretch. | S | Repeated animations can obscure the next stroke. |
+| 10 | Make Play and Retry one tap. Target **under 1 second** from Retry to controllable play. Show coins banked and the nearest affordable upgrade on results. | M | Repeated taps can start overlapping transitions. |
+
+## C. Economy
+
+**Current beginner baseline.** The spawner yields about **3.2–4.1 visible coins per 100 m** before authored formations and rescue pickups. Assume a beginner takes 35–60%, averages ×1, and earns 0–2 air coins per 100 m. At 10 coins per pickup plus 12 per 250 m chest, that gives roughly **11–26 at 100 m, 40–77 at 250 m, 79–154 at 500 m, and 158–308 at 1,000 m**. Actual short runs can pay zero. Later records can add **100**, flips **25** each, and paid boosts deduct **5** each. Event and profile rewards are extra. (`PickupSpawner.cs:74–93,159–187`, `RunDirector.cs:63–66,97–109,128–145,167–178`, `RoadGameManager.cs:1149–1160`)
+
+**Resolve the conflicting inputs.** `PROGRESSION.md:24` cites ~29 spawned coins/100 m. The live keep roll implies about one tenth of that order of magnitude, while `EarningsModel` separately scales its assumed four collected coins to **0.4/100 m** and assumes ×1.5 (`ProgressionExtras.cs:443–467`). Fresh profiles start at **150** and L1 costs **500**. Desert is **0** in the catalogue and **2,000 plus gates** in the actual purchase path. The **500-coin** “500 m” reward requires a hub claim and can qualify on lifetime metres. Its four-minute label is guidance. (`SaveService.cs:16`, `UpgradeTree.asset:15`, `AssetCatalog.asset:3538–3549`, `WorldGates.asset:36–40`, `ProgressionController.cs:260`, `ProgressionExtras.cs:337`)
+
+**Proposed first hour.** Start with **50 coins**. After the two authored lines, offer a four-coin line or arc every **45–60 m** at **3 coins each**, retain **12/250 m**, reduce record pay to **25**, and auto-bank **40** once at **250 lifetime metres** using the existing milestone claim. Target **40–75 per 250–350 m run** with early reward included where earned. Use one price source for display and purchase.
+
+| By minute | Cumulative funds available before spending, including starting coins | Purchase | Balance |
+|---|---:|---|---:|
+| 5 | 120 | First Ink or Suspension L1, **100** | 20 |
+| 15 | 300 | Another L1 for **100**, save the rest | 100 |
+| 30 | 600 | Sports Car **260**, 750 lifetime m | 140 |
+| 45 | 1,100 | Desert **450**, 1,500 lifetime m, no chase requirement | 190 |
+| 60 | 1,650 | Two L2 upgrades at **200** each | 340 |
+
+These are playtest checkpoints. Price L3–L5 at **400/750/1,300** initially. Hill Climb Racing demonstrates the coin → upgrade → farther-run loop. Jetpack Joyride demonstrates coins as a visible route through an auto-scrolling run. Use those loops to judge the pacing of Road Builder’s own prices. [Hill Climb Racing](https://play.google.com/store/apps/details?id=com.fingersoft.hillclimb) · [Jetpack Joyride](https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride)
+
+## D. Fix order
+
+1. **Make run close and reward delivery idempotent.** `RoadGameManager.cs:791–824` banks coins, writes progression, saves, then switches screens. Guard before side effects. Revive resets session coins but jumps back to an already recorded distance (`:565–575`), risking duplicate lifetime credit. Track credited distance and coins across revive. `WatchOffer` reads the mutable current result inside its callback (`:1090–1113`), and `AdOffers` reserves nothing in flight (`ProgressionServices.cs:275–295`). Before connecting an SDK, bind a single pending reward to a result ID and deliver it once on the main thread.
+2. **Unify purchases and saves.** Vehicle prices are copied into the catalogue at startup, then legacy and catalogue actions use different ownership paths (`RoadGameManager.cs:259,1197–1223,1286–1306`). Use one purchase flow and migrate existing ownership. Validate a replacement save before promotion. The current copy/delete/move sequence can roll back a purchase on interruption (`SaveService.cs:235–261`).
+3. **Replace runtime construction incrementally.** Wire serialized Camera, EventSystem, audio, road, and background references (`RoadGameManager.cs:157–216`). Give the run flow sole ownership of the active car instead of scanning on Retry (`:510`). Move pickups, Eater, and RO-B0 to prefab-backed pools (`PickupSpawner.cs:64–71`, `EaterRig.cs:46–66`, `BossController.cs:176`). Keep Manager → Flow → View → Animation → Event and route presentation callbacks away from progression writes. Run existing EditMode tests, then check same-frame death, repeated Retry, background/resume, and save reload on the APK.
+
+## E. Play Store and Sunday APK
+
+- **Sunday build.** Sideload a clean-save ARM64 APK with cheats and fake offers off. Check first draw, pause/Back, Retry, save reload, and ten minutes on a low-end phone. Target **60 fps** and **under 4 seconds** cold start. The handoff records no device verification. (`Docs/Handoff.md:14–29`, `GameplayTuning.cs:107`, `ProgressionServices.cs:249–255`)
+- **Production artifact.** Finalize the package ID, upload key and Play App Signing. Build a signed AAB. Verify **target API 36+** in the merged manifest because the project uses automatic SDK selection. Check native libraries and packaging for **16 KB** page support. Aim for **≤75 MB AAB** and record compressed device download separately. `Assets/Resources` is **45 MB on disk**. Use the build report to identify shipped assets before cutting anything. [Target API](https://support.google.com/googleplay/android-developer/answer/11926878) · [16 KB support](https://developer.android.com/guide/practices/page-sizes) · [Bundle size](https://support.google.com/googleplay/android-developer/answer/9859372) · [App setup and signing](https://support.google.com/googleplay/android-developer/answer/9859152)
+- **Families and disclosures.** Declare the actual child audience, complete content rating, ads and Data safety forms, and link the privacy policy in-app and on the listing. Audit SDKs and network traffic. Ship ad-free initially. Future rewarded ads shown to children or users of unknown age require eligible Families self-certified SDK versions, child-appropriate formats and no personalized ads. A mixed audience needs neutral age screening if differentiated ad treatment is used. [Families](https://support.google.com/googleplay/android-developer/answer/9893335) · [Certified SDKs](https://support.google.com/googleplay/android-developer/answer/12955712) · [App content](https://support.google.com/googleplay/android-developer/answer/9859455) · [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)
+- **Testing and vitals.** Prepare final screenshots, icon and feature graphic. Eligible new personal accounts need **12 opted-in testers for 14 continuous days** before applying for production access. Monitor user-perceived crashes below **1.09%** and ANRs below **0.47%** overall. [Closed testing](https://support.google.com/googleplay/android-developer/answer/14151465) · [Android vitals](https://developer.android.com/google/play/vitals)
+
+## F. Version 1 cuts
+
+Ship Countryside and Desert, the starter, Sports Car and Monster Truck, and three readable surfaces. Keep upgrades, personal bests, and a curated ladder with Road-Eater and one RO-B0 tier once device-tested. Hide weekly, daily challenge and leaderboard, album, scrap/workshop, gem shop, fake purchases, offers, and unfinished catalogue cards. Remove progression dependencies on hidden content so every visible purchase remains attainable.

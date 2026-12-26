@@ -8,6 +8,8 @@
         "RB.Game",
         "RB.Game.Editor",
         "RB.UI",
+        "RB.Ads",
+        "RB.Ads.Editor",
         "Unity.TextMeshPro",
         "UnityEngine.UI"
     ],

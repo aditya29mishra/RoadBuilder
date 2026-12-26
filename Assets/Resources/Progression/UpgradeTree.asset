@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f936034bfa1944a2db429053639b8783, type: 3}
   m_Name: UpgradeTree
   m_EditorClassIdentifier: RB.Game::RoadBuilderGame.UpgradeTreeSO
-  costs: f401000084030000dc050000c4090000a00f0000
+  costs: 64000000c800000090010000ee02000014050000
   pctPerLevel:
   - 0.06
   - 0.06

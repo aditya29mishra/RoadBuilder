@@ -1,0 +1,17 @@
+{
+    "name": "RB.Ads",
+    "rootNamespace": "RoadBuilderGame.Ads",
+    "references": [
+        "RB.Core",
+        "RB.Game"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

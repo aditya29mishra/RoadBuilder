@@ -1,0 +1,305 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef0539094333420a8f564438c0c37bd, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: RB.Core::RoadBuilderGame.SoundBankSO
+  entries:
+  - key: back
+    clips:
+    - {fileID: 8300000, guid: 42bb13f28cf0d4a31861e3f140806ebf, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: boing
+    clips:
+    - {fileID: 8300000, guid: b25c33784e124b5aada6435ae43b4b00, type: 3}
+    important: 0
+    pitchJitter: 0.07
+    minInterval: 0.12
+  - key: boost
+    clips:
+    - {fileID: 8300000, guid: b77340bf9754f463680c57796b2873ea, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: chest
+    clips:
+    - {fileID: 8300000, guid: a451cd09b2a1f49b4a156602aec1e5c3, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: claim
+    clips:
+    - {fileID: 8300000, guid: 5d89f4dc4c3ba41bb9a8c674997d0a81, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: click
+    clips:
+    - {fileID: 8300000, guid: 0f88d5e9d655c459eb44a93a39499462, type: 3}
+    important: 0
+    pitchJitter: 0.03
+    minInterval: 0.03
+  - key: coin
+    clips:
+    - {fileID: 8300000, guid: 18b548e7c66bb434fbfbf1fdb8c0e0d0, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.035
+  - key: combo_up
+    clips:
+    - {fileID: 8300000, guid: 30ba0d752a8ba452bb2fada8a625fd8a, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: count
+    clips:
+    - {fileID: 8300000, guid: 743b3e61343ab459099c6eba585e31cb, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: crash
+    clips:
+    - {fileID: 8300000, guid: f9b67a5b732f14f2fb5a175462f4f22c, type: 3}
+    important: 1
+    pitchJitter: 0.05
+    minInterval: 0.15
+  - key: draw
+    clips:
+    - {fileID: 8300000, guid: c6710cfcac34745b2ad59a1252c2f6d8, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0
+  - key: eater_bite
+    clips:
+    - {fileID: 8300000, guid: 71285d2233dc4324a007771ee7db5d20, type: 3}
+    important: 0
+    pitchJitter: 0.12
+    minInterval: 0.08
+  - key: eater_chomp
+    clips:
+    - {fileID: 8300000, guid: 2ac3e5f787c344658ec7ca39077b9814, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: eater_growl
+    clips:
+    - {fileID: 8300000, guid: 856e7036100f424ba810bc6f55f2087a, type: 3}
+    important: 0
+    pitchJitter: 0.08
+    minInterval: 0.5
+  - key: eater_gulp
+    clips:
+    - {fileID: 8300000, guid: 19b66c67e39444f58f412a62e1acb7eb, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: eater_roar
+    clips:
+    - {fileID: 8300000, guid: df886b9a7bca470b823ff392ab05fc56, type: 3}
+    important: 1
+    pitchJitter: 0.05
+    minInterval: 0.6
+  - key: eater_tired
+    clips:
+    - {fileID: 8300000, guid: a9964723a2be4b9db54ee22a692b6c13, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: explosion
+    clips:
+    - {fileID: 8300000, guid: d344cb3287b064d07959c642dc5597af, type: 3}
+    important: 0
+    pitchJitter: 0.06
+    minInterval: 0.12
+  - key: fireball
+    clips:
+    - {fileID: 8300000, guid: 2d709ad751bc4f779a156d0874f1ab8e, type: 3}
+    important: 0
+    pitchJitter: 0.07
+    minInterval: 0.2
+  - key: flip
+    clips:
+    - {fileID: 8300000, guid: b91115321afd043ed8c9c7430bf303ba, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: frenzy_off
+    clips:
+    - {fileID: 8300000, guid: bd26099a9339746beb5e85f6a596cb1a, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: frenzy_on
+    clips:
+    - {fileID: 8300000, guid: fe88986ce33e94b068cfe3ace781fa09, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: gameover
+    clips:
+    - {fileID: 8300000, guid: ba315f9994eba441595d30664cbaf377, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: gem
+    clips:
+    - {fileID: 8300000, guid: ba77ebf305fa8408a9168e0bd590d944, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: ghost
+    clips:
+    - {fileID: 8300000, guid: 477efaca8d0c9454b955801621fdbd51, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: go
+    clips:
+    - {fileID: 8300000, guid: 7c34757f63c644ec780ee9da21824793, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: heart
+    clips:
+    - {fileID: 8300000, guid: 8a03efc3df24048bb88affee6554704d, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: ink
+    clips:
+    - {fileID: 8300000, guid: 12a426d4e5c544073bafad77662f6d1e, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: jump_pad
+    clips:
+    - {fileID: 8300000, guid: cff9097dc65bd4d7ba67aa40bcd8808a, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: land
+    clips:
+    - {fileID: 8300000, guid: f99415933069f4aebbc38ca8ce3a0aa5, type: 3}
+    important: 0
+    pitchJitter: 0.08
+    minInterval: 0.12
+  - key: lowink
+    clips:
+    - {fileID: 8300000, guid: 23ad9177a77c646a6855af1390fca419, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: magnet
+    clips:
+    - {fileID: 8300000, guid: 29ee739c4a8de4707a90869df46d1452, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: meteor_warn
+    clips:
+    - {fileID: 8300000, guid: e7b6765abdcad4a54bc4c4c4286fcd29, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.4
+  - key: nearmiss
+    clips:
+    - {fileID: 8300000, guid: a044048412b4c498ab94a2e4e4d77dd0, type: 3}
+    important: 1
+    pitchJitter: 0.05
+    minInterval: 0.15
+  - key: newbest
+    clips:
+    - {fileID: 8300000, guid: 894682b0cf69f4cb384a09af3c3285ae, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: open
+    clips:
+    - {fileID: 8300000, guid: 4320cb95b321d4358965489f129e7bfd, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: pepper
+    clips:
+    - {fileID: 8300000, guid: 8d0da40b3ccf46b0b7ebfd9e066d59d1, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: ring
+    clips:
+    - {fileID: 8300000, guid: bbf9e178eb1f14df6ab2520de809a959, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: robot_charge
+    clips:
+    - {fileID: 8300000, guid: cf9d1f7786a44e7da956b4865d745b0c, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: robot_throw
+    clips:
+    - {fileID: 8300000, guid: 66c5378d6bc24b73be15a7bcdf7fc53d, type: 3}
+    important: 0
+    pitchJitter: 0.06
+    minInterval: 0.1
+  - key: secret
+    clips:
+    - {fileID: 8300000, guid: 19534176538549f4a7a09ae65900fe9d, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: shield
+    clips:
+    - {fileID: 8300000, guid: 9cd7564bcfb1b4e3c955023c6c772f8d, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: slowmo
+    clips:
+    - {fileID: 8300000, guid: 9128b40db92ff43ea8568b0d1e29c303, type: 3}
+    important: 0
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: thud
+    clips:
+    - {fileID: 8300000, guid: 3f5e96efcc674147bec53593836f75f4, type: 3}
+    important: 0
+    pitchJitter: 0.08
+    minInterval: 0.1
+  - key: upgrade
+    clips:
+    - {fileID: 8300000, guid: af7ad81040c504c29b02409fb4dc0839, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  - key: whoosh
+    clips:
+    - {fileID: 8300000, guid: 55401beb12b954ed6b3e86d8374d8e30, type: 3}
+    important: 0
+    pitchJitter: 0.08
+    minInterval: 0.1
+  - key: x2
+    clips:
+    - {fileID: 8300000, guid: 532a194773da54de49f75343400ad2dd, type: 3}
+    important: 1
+    pitchJitter: 0
+    minInterval: 0.03
+  engineIdle: {fileID: 8300000, guid: 8985e482695c44db8b3a6fb42662bad3, type: 3}
+  engineDrive: {fileID: 8300000, guid: 25ef702b966804ccda4b2607efcd0dde, type: 3}
+  musicVolume: 0.8
+  voiceVolume: 0.6
+  importantVolume: 0.6
+  sfxVolume: 0.4
+  duckLevel: 0.5
+  coinSteps: 00000000020000000400000007000000090000000c000000

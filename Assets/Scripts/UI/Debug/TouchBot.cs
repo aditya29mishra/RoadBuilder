@@ -29,7 +29,13 @@ namespace RoadBuilderGame.UI
             public float seconds = 40f;                                // longest time per run
             public int runs = 1, shots = 6;
             public float hills = 1f;                                   // 0 = flat road, 1 = rolling hills
+            public float low;                                          // metres the whole road lies lower than the start road (tests drawing over the ground)
+            public float ramps;                                        // draws like a child: flat, a sudden climb with this slope, a gap, flat again (tests jumps, flips and tipping over); 0 = off
+            public bool gaps = true;                                   // false = the climb comes straight down again and the road never stops
+            public bool balance = true;                                // false = the car without its anti-tip help, to compare
             public float stopDrawing;                                  // lift the finger for good after this many seconds (tests losing and Retry); 0 = never
+            public string hazard = "";                                 // after 5 s start "eater", "boss" (the world's own) or an event id such as EVT-METEOR
+            public bool film;                                          // film the splash, the wipes, start, results and retry instead of playing
             public bool god, ink, boost = true;                        // god and ink use the cheat panel's switches
             public string outDir = "Temp/bot";
         }
@@ -37,6 +43,7 @@ namespace RoadBuilderGame.UI
         public static bool Done { get; private set; }
         public static string Summary { get; private set; } = "";
 
+        private const float RampEvery = 24f, RampFrom = 10f, RampTo = 14f, RampGap = 2.5f;      // metres
         private const float LookAhead = 9f, FingerSpeed = 16f, MaxSlope = 0.5f, EdgeMargin = 0.06f;
         private const int DrawFinger = 1, TapFinger = 2;
 
@@ -57,7 +64,7 @@ namespace RoadBuilderGame.UI
             Done = false; Summary = "";
             var go = new GameObject("TouchBot"); DontDestroyOnLoad(go);
             var b = go.AddComponent<TouchBot>(); b._plan = plan ?? new Plan();
-            b.StartCoroutine(b.Routine());
+            b.StartCoroutine(b._plan.film ? b.FilmRoutine() : b.Routine());
             return b;
         }
 
@@ -124,8 +131,10 @@ namespace RoadBuilderGame.UI
                 {
                     Vector2 p = ScreenCentre(b); why = Cover(b, p);
                     Touch(TapFinger, TouchPhase.Began, p); yield return new WaitForSecondsRealtime(0.08f);
-                    Touch(TapFinger, TouchPhase.Ended, p); yield return new WaitForSecondsRealtime(0.5f);
-                    if (worked()) yield break;
+                    Touch(TapFinger, TouchPhase.Ended, p);
+                    // Play changes the screen behind the 0.22 s wipe (longer in a slow Editor), and a second tap meanwhile would hit the cover: give it time.
+                    for (float until = Time.realtimeSinceStartup + 1.2f; !worked() && Time.realtimeSinceStartup < until;) yield return null;
+                    if (worked()) { yield return new WaitForSecondsRealtime(0.3f); yield break; }
                 }
                 else yield return new WaitForSecondsRealtime(0.1f);
             }
@@ -178,14 +187,16 @@ namespace RoadBuilderGame.UI
 
         private IEnumerator Run(int run)
         {
-            float t0 = Time.realtimeSinceStartup, nextShot = _plan.shots == 1 ? _plan.seconds * 0.6f : 1.5f, shotGap = _plan.seconds / Mathf.Max(1, _plan.shots), top = 0f, air = 0f, longestAir = 0f, nextBoost = 3f; int boosts = 0, frames = 0, shots = 0;
+            float t0 = Time.realtimeSinceStartup, nextShot = _plan.shots == 1 ? _plan.seconds * 0.6f : 1.5f, shotGap = _plan.seconds / Mathf.Max(1, _plan.shots), top = 0f, air = 0f, longestAir = 0f, nextBoost = 3f; bool hazardStarted = false; int boosts = 0, frames = 0, shots = 0; float worst = 0f, worstAt = 0f, worstM = 0f;
+            RoadCar.BalanceOff = !_plan.balance;
             var ms = new List<float>(4096); float dist = 0f; int coins = 0, lives = _m.DebugLives; _strokes = _refused = 0; _hits = 0; _lastHit = ""; _pressed = false; _wait = 0.3f;
             while (_m.DebugState == ScreenState.Playing && Time.realtimeSinceStartup - t0 < _plan.seconds)
             {
                 float t = Time.realtimeSinceStartup - t0; var car = _m.DebugCar;
+                if (!hazardStarted && t > 5f && !string.IsNullOrEmpty(_plan.hazard)) { hazardStarted = true; StartHazard(_plan.hazard); }
                 if (car != null && car.Body != null)
                 {
-                    if (frames++ > 30) ms.Add(Time.unscaledDeltaTime * 1000f);
+                    if (frames++ > 30) { float f = Time.unscaledDeltaTime * 1000f; if (f > worst) { worst = f; worstAt = t; worstM = dist; } ms.Add(f); }
                     top = Mathf.Max(top, car.Body.linearVelocity.x); dist = GameServices.Model.Distance; coins = _m.sessionCoins; lives = _m.DebugLives;
                     air = car.IsGrounded ? 0f : air + Time.deltaTime; longestAir = Mathf.Max(longestAir, air);
                     if (_plan.stopDrawing > 0f && t > _plan.stopDrawing) Lift(); else Draw(car);
@@ -203,8 +214,16 @@ namespace RoadBuilderGame.UI
             if (over && _plan.shots > 0) { yield return new WaitForSecondsRealtime(0.8f); yield return new WaitForEndOfFrame(); Shoot(); }
             ms.Sort(); float sum = 0f; foreach (var v in ms) sum += v;
             float P(float q) => ms.Count == 0 ? 0f : ms[Mathf.Min(ms.Count - 1, (int)(ms.Count * q))];
-            _out.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "run {0}: {1} | {2:0} m in {3:0} s | top {4:0.0} m/s | coins {5} | lives {6} | hits {7}{8} | strokes {9} (refused {10}) | boosts {11} | longest air {12:0.0} s | frame ms avg {13:0.0} p99 {14:0.0} max {15:0}\n",
-                run, over ? "ended" : "time up", dist, Time.realtimeSinceStartup - t0, top, coins, over ? 0 : lives, _hits, _lastHit.Length > 0 ? " (last: " + _lastHit + ")" : "", _strokes, _refused, boosts, longestAir, ms.Count > 0 ? sum / ms.Count : 0f, P(0.99f), P(1f));
+            _out.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "run {0}: {1} | {2:0} m in {3:0} s | top {4:0.0} m/s | coins {5} ({16}) | lives {6} | hits {7}{8} | strokes {9} (refused {10}) | boosts {11} | longest air {12:0.0} s | frame ms avg {13:0.0} p99 {14:0.0} max {15:0} (at {17:0} s, {18:0} m)\n",
+                run, over ? "ended" : "time up", dist, Time.realtimeSinceStartup - t0, top, coins, over ? 0 : lives, _hits, _lastHit.Length > 0 ? " (last: " + _lastHit + ")" : "", _strokes, _refused, boosts, longestAir, ms.Count > 0 ? sum / ms.Count : 0f, P(0.99f), P(1f), _m.DebugCoinSplit, worstAt, worstM);
+        }
+
+        private void StartHazard(string id)
+        {
+            if (id == "eater") { _m.CheatEater(_m.CheatWorldId); return; }
+            if (id == "boss") { var tiers = BossTierSO.LoadAll(); if (tiers.Length > 0) _m.CheatBoss(tiers[0]); return; }
+            foreach (var d in Resources.LoadAll<StageEventDefinition>("Stage")) if (d.id == id) { _m.CheatStartEvent(d); return; }
+            Debug.LogError("[TouchBot] no hazard called " + id);
         }
 
         private IEnumerator QuickTap(Vector2 p)
@@ -227,7 +246,7 @@ namespace RoadBuilderGame.UI
                 float fx = road.FrontierMaxX;
                 if (_wait > 0f || _m.currentInk < 8f || fx + 0.4f > limit) return;                 // let ink refill; the end of the road must be on screen
                 if (!road.TryGetRoadYAtX(fx - 0.2f, out float fy)) fy = Mathf.Clamp(car.Body.position.y - 0.5f, -3f, 3f);
-                _tip = new Vector2(fx + 0.1f, fy); _pressed = true; _pressAge = 0f; _strokes++;
+                _tip = _plan.ramps > 0f && _plan.gaps ? new Vector2(fx + RampGap, -_plan.low) : new Vector2(fx + 0.1f, fy); _pressed = true; _pressAge = 0f; _strokes++;
                 Touch(DrawFinger, TouchPhase.Began, ToScreen(cam, brush, z)); return;
             }
             _pressAge += dt;
@@ -235,9 +254,16 @@ namespace RoadBuilderGame.UI
             float step = Mathf.Min(FingerSpeed * dt, Mathf.Max(0f, limit - _tip.x));
             if (step > 0f)
             {
-                float x = _tip.x + step, y = _plan.hills * (0.8f * Mathf.Sin(x * 0.18f) + 0.4f * Mathf.Sin(x * 0.07f));
+                float x = _tip.x + step, y = -_plan.low + _plan.hills * (0.8f * Mathf.Sin(x * 0.18f) + 0.4f * Mathf.Sin(x * 0.07f));
                 var ink = NearestInk(x, dt); if (ink != null) y = ink.transform.position.y - 0.4f;
-                _tip = new Vector2(x, Mathf.Clamp(y, _tip.y - MaxSlope * step, _tip.y + MaxSlope * step));
+                float steep = MaxSlope;
+                if (_plan.ramps > 0f)
+                {
+                    float at = Mathf.Repeat(x, RampEvery);
+                    if (_plan.gaps && at >= RampTo && _tip.y > -_plan.low + 0.5f) { Lift(); _wait = 0.05f; return; }
+                    y = -_plan.low + (at > RampFrom && at < RampTo ? (at - RampFrom) * _plan.ramps : !_plan.gaps && at >= RampTo ? Mathf.Max(0f, (RampTo * 2f - RampFrom - at) * _plan.ramps) : 0f); steep = Mathf.Max(MaxSlope, _plan.ramps);
+                }
+                _tip = new Vector2(x, Mathf.Clamp(y, _tip.y - steep * step, _tip.y + steep * step));
             }
             Touch(DrawFinger, TouchPhase.Moved, ToScreen(cam, brush, z));                             // the camera moves, so the finger does too
         }
@@ -264,13 +290,66 @@ namespace RoadBuilderGame.UI
             int w = 480, h = Mathf.Max(1, w * full.height / Mathf.Max(1, full.width));
             var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);      // the capture already holds display colours Graphics.Blit(full, rt);
             var t = Read(rt, w, h); RenderTexture.ReleaseTemporary(rt); Destroy(full);
-            if (IsBlack(t) && Camera.main != null)                                                     // the Editor window is hidden: use the game camera, without overlay UI
-            {
-                Destroy(t); _cameraShots = true; var cam = Camera.main; var old = cam.targetTexture;
-                var crt = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-                cam.targetTexture = crt; cam.Render(); cam.targetTexture = old; t = Read(crt, w, h); RenderTexture.ReleaseTemporary(crt);
-            }
+            if (IsBlack(t) && Camera.main != null) { Destroy(t); _cameraShots = true; t = CameraShot(w, h); }       // the Editor window is hidden
             _shots.Add(t);
+        }
+
+        /// <summary>The game camera with the overlay UI drawn on top: works while the Editor window is hidden. The canvases are lent to the camera for this one picture.</summary>
+        private static Texture2D CameraShot(int w, int h)
+        {
+            var cam = Camera.main; var old = cam.targetTexture; var lent = new List<Canvas>(); int top = SortingLayer.layers[SortingLayer.layers.Length - 1].id;
+            var full = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            cam.targetTexture = full;
+            foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                if (c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay && c.isActiveAndEnabled) { lent.Add(c); c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = 1f; c.sortingLayerID = top; c.sortingOrder += 20000; }
+            Canvas.ForceUpdateCanvases(); cam.Render(); cam.targetTexture = old;
+            foreach (var c in lent) { c.sortingOrder -= 20000; c.sortingLayerID = 0; c.worldCamera = null; c.renderMode = RenderMode.ScreenSpaceOverlay; }
+            var small = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); Graphics.Blit(full, small);
+            var t = Read(small, w, h); RenderTexture.ReleaseTemporary(small); RenderTexture.ReleaseTemporary(full); return t;
+        }
+
+        // ---------------------------------------------------------------- the film: splash, intro, wipes, start, results, retry
+        private IEnumerator Film(string name, float seconds, float gap = 0.12f)
+        {
+            float t0 = Time.realtimeSinceStartup, next = 0f; var times = new StringBuilder();
+            while (_shots.Count < 40)
+            {
+                float t = Time.realtimeSinceStartup - t0; if (t > seconds) break;
+                if (t >= next) { next = t + gap; yield return new WaitForEndOfFrame(); if (Camera.main != null) { _shots.Add(CameraShot(400, 400 * Screen.height / Mathf.Max(1, Screen.width))); times.Append(t.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)); var car = RoadGameManager.Instance != null ? RoadGameManager.Instance.DebugCar : null; if (car != null && car.Body != null) times.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "[{0:0.0},{1:0.00} v {2:0.0},{3:0.0} t {4:0.00}]", car.Body.position.x, car.Body.position.y, car.Body.linearVelocity.x, car.Body.linearVelocity.y, Time.time); times.Append(' '); } }
+                yield return null;
+            }
+            Directory.CreateDirectory(_plan.outDir); SaveSheet(Path.Combine(_plan.outDir, "film-" + name + ".jpg"), 5);
+            _out.Append("film ").Append(name).Append(": ").Append(times).Append('\n');
+            foreach (var s in _shots) Destroy(s); _shots.Clear();
+        }
+
+        private void SetBest(float metres) { typeof(RoadGameManager).GetField("_bestScore", BindingFlags.NonPublic | BindingFlags.Instance)?.SetValue(_m, metres); }
+
+        private IEnumerator FilmRoutine()
+        {
+            Application.logMessageReceived += OnLog;
+            yield return Film("1-splash-intro", 4.2f, 0.14f);
+            while (RoadGameManager.Instance == null || Find<HomeScreen>("playButton") == null) yield return null;
+            _m = RoadGameManager.Instance; _oldGod = _m.CheatGod; _oldInk = _m.CheatInfInk; Application.logMessageReceived -= OnLog; BeginInput(); yield return null;
+            StartCoroutine(Tap<HomeScreen>("garageButton", () => _m.DebugState == ScreenState.GarageMenu)); yield return Film("2-home-to-garage", 1.3f, 0.06f);
+            StartCoroutine(Tap<GarageScreen>("backButton", () => _m.DebugState == ScreenState.HomeDashboard)); yield return Film("3-garage-to-home", 1.3f, 0.06f);
+            yield return new WaitForSecondsRealtime(0.5f);
+            StartCoroutine(Tap<HomeScreen>("playButton", () => _m.DebugState == ScreenState.Playing)); yield return Film("4-start", 2.6f, 0.12f);
+            SetBest(0f); yield return UntilOver(); yield return Film("5-new-record", 2.4f, 0.12f);
+            StartCoroutine(Tap<ResultScreen>("retryButton", () => _m.DebugState == ScreenState.Playing)); yield return Film("6-retry", 1.3f, 0.08f);
+            SetBest(99999f); yield return UntilOver(); yield return Film("7-game-over", 2.0f, 0.12f);
+            Finish("");
+        }
+
+        private IEnumerator UntilOver() { for (float end = Time.realtimeSinceStartup + 60f; _m.DebugState == ScreenState.Playing && Time.realtimeSinceStartup < end;) yield return null; }
+
+        private void SaveSheet(string path, int cols)
+        {
+            if (_shots.Count == 0) return;
+            cols = Mathf.Min(cols, _shots.Count); int rows = (_shots.Count + cols - 1) / cols, w = _shots[0].width, h = _shots[0].height;
+            var sheet = new Texture2D(cols * w, rows * h, TextureFormat.RGB24, false); sheet.SetPixels32(new Color32[cols * w * rows * h]);
+            for (int i = 0; i < _shots.Count; i++) if (_shots[i].width == w && _shots[i].height == h) sheet.SetPixels32((i % cols) * w, (rows - 1 - i / cols) * h, w, h, _shots[i].GetPixels32());
+            File.WriteAllBytes(path, sheet.EncodeToJPG(85)); Destroy(sheet);
         }
 
         private static Texture2D Read(RenderTexture rt, int w, int h)
@@ -293,11 +372,8 @@ namespace RoadBuilderGame.UI
             Directory.CreateDirectory(_plan.outDir);
             if (_shots.Count > 0)
             {
-                int cols = Mathf.Min(_shots.Count > 12 ? 4 : 3, _shots.Count), rows = (_shots.Count + cols - 1) / cols, w = _shots[0].width, h = _shots[0].height;
-                var sheet = new Texture2D(cols * w, rows * h, TextureFormat.RGB24, false); sheet.SetPixels32(new Color32[cols * w * rows * h]);
-                for (int i = 0; i < _shots.Count; i++) if (_shots[i].width == w && _shots[i].height == h) sheet.SetPixels32((i % cols) * w, (rows - 1 - i / cols) * h, w, h, _shots[i].GetPixels32());
-                string path = Path.Combine(_plan.outDir, "shots.jpg"); File.WriteAllBytes(path, sheet.EncodeToJPG(85)); Destroy(sheet);
-                _out.Append("pictures: ").Append(path).Append(_cameraShots ? " (game window was hidden: camera only, no buttons)\n" : "\n");
+                string path = Path.Combine(_plan.outDir, "shots.jpg"); SaveSheet(path, _shots.Count > 12 ? 4 : 3);
+                _out.Append("pictures: ").Append(path).Append(_cameraShots ? " (game window was hidden: drawn by the camera)\n" : "\n");
             }
             Summary = _out.ToString(); Done = true; Destroy(gameObject);
         }

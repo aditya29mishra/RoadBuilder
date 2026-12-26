@@ -60,8 +60,7 @@ MonoBehaviour:
   signText: GIANT
   iconKey: icon.giant
   suitableWorlds:
-  - hills
-  - desert
+  - all
   hazardFamily: scale
   ladderTags:
   - physics

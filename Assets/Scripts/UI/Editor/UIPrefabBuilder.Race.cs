@@ -175,69 +175,64 @@ namespace RoadBuilderGame.UI.Editor
         private static GameObject BuildResult()
         {
             var root = ScreenRoot<ResultScreen>("ResultScreen", ShowStyle.Pop, out var full);
-            SkyVeil(root.transform, 0.45f); root.transform.Find("Veil").SetSiblingIndex(0);
+            SkyVeil(root.transform, 0.08f); root.transform.Find("Veil").SetSiblingIndex(0);
             var c = DesignFrameRect(full);
             var actions = Group(c, "Actions");
+            var s = root.GetComponent<ResultScreen>();
 
-            var cert = SkyShape(c, "ResultBoard", SpriteSlot.SkyPanel, C, C, new Vector2(-300, 104), new Vector2(980, 700));
-            var reason = SkyLabel(cert.transform, "Reason", "FELL INTO THE CHASM!", TextStyle.Heading, ColorToken.TextPrimary, 54, 28, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -52), new Vector2(860, 70));
-            var row = SkyShape(cert.transform, "DistanceRow", SpriteSlot.SkyRow, C, C, new Vector2(0, 34), new Vector2(880, 330)).transform;
-            SkyLabel(row, "DistanceCaption", "DISTANCE", TextStyle.Button, ColorToken.TextSecondary, 38, 24, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -26), new Vector2(500, 48));
-            var dist = SkyLabel(row, "Distance", "0 m", TextStyle.Title, ColorToken.Accent, 190, 80, TextAlignmentOptions.Center, C, C, new Vector2(0, -26), new Vector2(820, 220));
+            // No boards: stars, number, way and coins stand straight on the world (concept: Docs/incoming-art/ui-gpt/r2_result.png).
+            var show = Rect("Show", c); Place(show, C, C, Vector2.zero, new Vector2(1500, 700));
+            var stars = new Object[3];
+            for (int i = 0; i < 3; i++) stars[i] = SkyIcon(show, SpriteSlot.SkyIconStarOff, C, new Vector2((i - 1) * 176, i == 1 ? 350 : 326), i == 1 ? 184 : 152, "Star" + i);
+            var dist = SkyLabel(show, "Distance", "0 m", TextStyle.Title, ColorToken.SkySun, 200, 80, TextAlignmentOptions.Center, C, C, new Vector2(0, 156), new Vector2(1000, 220));
+            var world = WorldTextMaterial(dist); dist.fontSharedMaterial = world;
 
-            var badge = Rect("NewBestBadge", cert.transform);
-            Place(badge, TC, C, new Vector2(0, 6), new Vector2(360, 150));       // on the top edge of the board, clear of every text
-            badge.localEulerAngles = new Vector3(0, 0, -4f);
-            var badgePill = SkyShape(badge, "Pill", SpriteSlot.SkyPillYellow, C, C, new Vector2(20, 0), new Vector2(320, 84));
-            SkyText(badgePill.transform, "BadgeText", "NEW BEST!", TextStyle.Heading, 44, 24, new Vector4(92, 34, 50, 28));
-            SkyIcon(badge, SpriteSlot.SkyIconMedal, L, new Vector2(56, 0), 140, "Medal");
+            var way = SkyShape(show, "Way", SpriteSlot.SkyTrack, C, C, new Vector2(0, -56), new Vector2(1120, 44)).rectTransform;
+            var room = Rect("FillRoom", way); Stretch(room, 6, 6, 6, 6);
+            var fill = Img(room, "Fill", SpriteSlot.SkyBarYellow, ColorToken.Tint).rectTransform; Stretch(fill); fill.anchorMax = new Vector2(0.5f, 1f);
+            var flag = SkyIcon(way, SpriteSlot.SkyIconFlag, new Vector2(0.9f, 0.5f), new Vector2(0, 52), 112, "Flag").rectTransform;
+            var car = SkyIcon(way, SpriteSlot.None, new Vector2(0.5f, 0.5f), new Vector2(0, 50), 150, "Car");
 
-            var counter = SkyShape(cert.transform, "CoinCounter", SpriteSlot.SkyPill, C, C, new Vector2(-190, -238), new Vector2(360, 92));
-            SkyIcon(counter.transform, SpriteSlot.SkyIconCoin, L, new Vector2(54, 4), 124);
-            var won = SkyText(counter.transform, "CoinsText", "+0", TextStyle.Number, 62, 30, new Vector4(126, 28, 54, 20));
-            var total = SkyLabel(cert.transform, "Total", "TOTAL 0", TextStyle.Button, ColorToken.TextSecondary, 40, 24, TextAlignmentOptions.MidlineLeft, C, L, new Vector2(40, -236), new Vector2(380, 56));
+            var carGroup = car.gameObject.AddComponent<CanvasGroup>(); carGroup.ignoreParentGroups = true; carGroup.blocksRaycasts = false; carGroup.interactable = false;      // it comes out of the world, so it never fades in
 
-            // What the run earned on top: flips, air time, chests and gems.
-            var board = SkyShape(c, "BonusBoard", SpriteSlot.SkyPanel, C, TC, new Vector2(550, 454), new Vector2(620, 360));
-            SkyLabel(board.transform, "Title", "BONUSES", TextStyle.Heading, ColorToken.TextPrimary, 46, 28, TextAlignmentOptions.Center, TC, TC, new Vector2(0, -40), new Vector2(500, 60));
-            var bonus = SkyLabel(board.transform, "Lines", "", TextStyle.Button, ColorToken.TextSecondary, 32, 18, TextAlignmentOptions.Center, C, C, new Vector2(0, 0), new Vector2(540, 160));
-            bonus.textWrappingMode = TextWrappingModes.Normal;
-            var gemsWon = SkyLabel(board.transform, "Gems", "", TextStyle.Number, ColorToken.Ink, 42, 24, TextAlignmentOptions.Center, BC, BC, new Vector2(0, 40), new Vector2(540, 52));
-
-            var retry = SkyBtn(actions, "RetryButton", SpriteSlot.SkyButtonCoral, "PLAY AGAIN", 74, ColorToken.TextOnAccent, BC, BC, new Vector2(-118, 40), new Vector2(616, 176), 0f, 116f);
-            SkyIcon(retry.rt, SpriteSlot.SkyIconPlay, R, new Vector2(-104, 6), 92, "Arrow");
-            var menu = SkyBtn(actions, "MenuButton", SpriteSlot.SkyButtonCream, "MENU", 50, ColorToken.TextPrimary, BC, BC, new Vector2(-620, 52), new Vector2(340, 150), 92f);
-            SkyIcon(menu.rt, SpriteSlot.SkyIconHouse, L, new Vector2(88, 5), 90);
-
-            // Optional rewarded offers under the bonus board (each hidden unless allowed; clearly labelled optional, never shown mid-run).
-            Btn Offer(string name, string label, float y)
+            var haul = Rect("Haul", show); Place(haul, C, C, new Vector2(330, -186), new Vector2(900, 110)); Row(haul, 56, TextAnchor.MiddleCenter);
+            Pair(haul, "CoinGroup", SpriteSlot.SkyIconCoin, "Coins", 84, out var won); won.color = Color.white;
+            var gemsGroup = Pair(haul, "GemGroup", SpriteSlot.SkyIconGem, "Gems", 84, out var gemsWon);
+            foreach (var t in new[] { won, gemsWon })
             {
-                var b = SkyBtn(c, name, SpriteSlot.SkyButtonCream, label, 38, ColorToken.TextPrimary, C, C, new Vector2(550, y), new Vector2(560, 116), 70f);
-                b.label.textWrappingMode = TextWrappingModes.Normal; b.label.fontSizeMin = 16; b.label.lineSpacing = -10f;
-                SkyIcon(b.rt, SpriteSlot.SkyIconFilm, L, new Vector2(84, 5), 80);
+                var themed = t.GetComponent<ThemedText>(); themed.overrideColor = true; themed.colorToken = ColorToken.TextOnAccent; themed.Apply();
+                t.fontSharedMaterial = world;
+            }
+
+            var retry = SkyBtn(actions, "RetryButton", SpriteSlot.SkyButtonCoral, "PLAY AGAIN", 72, ColorToken.TextOnAccent, BC, BC, new Vector2(0, 40), new Vector2(600, 172));
+            var menu = SkyRoundIcon(actions, "MenuButton", SpriteSlot.SkyIconHouse, BC, new Vector2(-416, 126), 152, 100);
+
+            // Optional rewarded offers (each hidden unless allowed): a film picture and what it gives.
+            Btn Offer(string name, Vector2 at)
+            {
+                var b = SkyRoundIcon(actions, name, SpriteSlot.SkyIconFilm, BC, at, 152, 96);
+                var ad = SkyShape(b.rt, "AdTag", SpriteSlot.SkyPill, C, C, new Vector2(-48, 62), new Vector2(82, 42)).rectTransform;
+                SkyLabel(ad, "Label", "AD", TextStyle.Button, ColorToken.SkyInk, 24, 14, TextAlignmentOptions.Center, C, C, Vector2.zero, new Vector2(60, 32));
                 b.button.gameObject.SetActive(false);
                 return b;
             }
-            var offerDouble = Offer("DoubleCoinsButton", "2X COINS (2 LEFT)\n<size=62%>OPTIONAL AD</size>", -124f);
-            var offerRevive = Offer("ReviveButton", "REVIVE\n<size=62%>OPTIONAL AD</size>", 12f);
-            var offerExtra = Offer("ExtraDailyButton", "EXTRA DAILY\n<size=62%>OPTIONAL AD</size>", -260f);
+            var offerDouble = Offer("DoubleCoinsButton", new Vector2(416, 126));
+            var twice = SkyShape(offerDouble.rt, "Tag", SpriteSlot.SkyPillYellow, C, C, new Vector2(0, -72), new Vector2(130, 48)).rectTransform;
+            SkyIcon(twice, SpriteSlot.SkyIconCoin, L, new Vector2(36, 1), 44, "Coin");
+            SkyLabel(twice, "Label", "x2", TextStyle.Number, ColorToken.SkyInk, 32, 18, TextAlignmentOptions.Center, L, L, new Vector2(60, 1), new Vector2(66, 40));
+            var offerRevive = Offer("ReviveButton", new Vector2(596, 126));
+            SkyIcon(offerRevive.rt, SpriteSlot.SkyHeartOn, C, new Vector2(52, -54), 72, "Heart");
 
-            // Portrait: one centred column; anchors are shares of the screen height, buttons last at thumb height.
-            Port(cert.rectTransform, new Vector2(0.5f, 0.80f), C, Vector2.zero, 1.75f);
-            Port(board.rectTransform, new Vector2(0.5f, 0.595f), TC, Vector2.zero, 1.7f);
-            Port(offerDouble.rt, new Vector2(0.5f, 0.375f), C, Vector2.zero, 1.6f);
-            Port(offerRevive.rt, new Vector2(0.5f, 0.315f), C, Vector2.zero, 1.6f);
-            Port(offerExtra.rt, new Vector2(0.5f, 0.255f), C, Vector2.zero, 1.6f);
-            Port(retry.rt, new Vector2(0.5f, 0.165f), C, Vector2.zero, 1.8f);
-            Port(menu.rt, new Vector2(0.5f, 0.065f), C, Vector2.zero, 1.6f);
+            Port(show, new Vector2(0.5f, 0.66f), C, Vector2.zero, 1.5f);
+            Port(retry.rt, BC, BC, new Vector2(0, 420), 2f);
+            Port(menu.rt, BC, C, new Vector2(-420, 230), 1.7f);
+            Port(offerDouble.rt, BC, C, new Vector2(0, 230), 1.7f);
+            Port(offerRevive.rt, BC, C, new Vector2(420, 230), 1.7f);
             PortraitDone(c);
 
-            var s = root.GetComponent<ResultScreen>();
-            Ref(s, "doubleButton", offerDouble.button); Ref(s, "reviveButton", offerRevive.button); Ref(s, "extraDailyButton", offerExtra.button);
-            Ref(s, "doubleLabel", offerDouble.label); Ref(s, "extraDailyLabel", offerExtra.label);
-            Ref(s, "reasonText", reason); Ref(s, "distanceText", dist); Ref(s, "newBestBadge", badge.gameObject);
-            Ref(s, "coinsWonText", won); Ref(s, "totalText", total); Ref(s, "bonusText", bonus); Ref(s, "gemsText", gemsWon);
-            Ref(s, "retryButton", retry.button); Ref(s, "menuButton", menu.button);
+            Ref(s, "distanceText", dist); Ref(s, "coinsWonText", won); Ref(s, "gemsText", gemsWon); Ref(s, "gemsGroup", gemsGroup); Refs(s, "stars", stars);
+            Ref(s, "wayFill", fill); Ref(s, "wayCar", car.rectTransform); Ref(s, "wayCarImage", car); Ref(s, "wayFlag", flag);
+            Ref(s, "retryButton", retry.button); Ref(s, "menuButton", menu.button); Ref(s, "doubleButton", offerDouble.button); Ref(s, "reviveButton", offerRevive.button);
             return root;
         }
     }

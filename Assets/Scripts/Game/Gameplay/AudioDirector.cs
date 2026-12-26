@@ -34,7 +34,7 @@ namespace RoadBuilderGame
             }
             if (state != ScreenState.Playing) s.SetMusicIntensity(0f);
             if (state == ScreenState.HomeDashboard) s.Say("welcome", false, 60f);
-            if (state == ScreenState.Rewards) s.Say("daily", false, 60f);
+            if (state == ScreenState.Calendar) s.Say("daily", false, 60f);
         }
 
         /// <summary>The player picked another world on the world screen: preview its track.</summary>
@@ -47,15 +47,23 @@ namespace RoadBuilderGame
         {
             _lowInkSaid = false;
             var s = S; if (s == null) return;
-            s.PlaySfx("go", 0.8f);
+            s.PlaySfx("go");
             s.Say("start", true);
+        }
+
+        /// <summary>The car touched down after a jump: a soft thump for a small one, a spring and a thump for a big one.</summary>
+        public void Land(float impact01)
+        {
+            var s = S; if (s == null) return;
+            s.PlaySfx("land", Mathf.Lerp(0.35f, 1f, impact01), 0.08f);
+            if (impact01 > 0.6f) s.PlaySfx("boing", 1f, 0.1f);
         }
 
         public void Crash(bool shielded)
         {
             var s = S; if (s == null) return;
-            if (shielded) { s.PlaySfx("shield", 0.9f); return; }
-            s.PlaySfx("crash", 0.9f);
+            if (shielded) { s.PlaySfx("shield"); return; }
+            s.PlaySfx("crash");
             s.Say("crash", false, 6f);
         }
 
@@ -64,21 +72,21 @@ namespace RoadBuilderGame
             var s = S; if (s == null) return;
             s.SetEngineRunning(false, 0f);
             s.SetMusicIntensity(0f);
-            s.PlaySfx("gameover", 0.9f);
+            s.PlaySfx("gameover");
             s.Say(newBest ? "newbest" : "gameover", true);
         }
 
-        public void MeteorWarning() { var s = S; if (s == null) return; s.PlaySfx("meteor_warn", 0.8f); s.Say("meteor", false, 20f); }
+        public void MeteorWarning() { var s = S; if (s == null) return; s.PlaySfx("meteor_warn"); s.Say("meteor", false, 20f); }
         /// <summary>A stage-event cue by registry id (Docs/design/voice-lines.md 3.3). Placeholder sounds until real audio exists; unknown ids are silent.</summary>
         public void StageCue(string cueId)
         {
             var s = S; if (s == null) return;
-            StageCues.Placeholder(cueId, out string sfx, out string voice, out float vol);
-            if (sfx != null) s.PlaySfx(sfx, vol);
+            StageCues.Placeholder(cueId, out string sfx, out string voice);
+            if (sfx != null) s.PlaySfx(sfx);
             if (voice != null) s.Say(voice, false, 20f);
         }
 
-        public void MeteorImpact() { var s = S; if (s != null) s.PlaySfx("explosion", 0.9f); }
+        public void MeteorImpact() { var s = S; if (s != null) s.PlaySfx("explosion"); }
 
         /// <summary>Call every frame while racing with the ink tank as a fraction (0 to 1).</summary>
         public void InkLevel(float ink01)
@@ -87,7 +95,7 @@ namespace RoadBuilderGame
             if (ink01 < 0.2f && !_lowInkSaid)
             {
                 _lowInkSaid = true;
-                s.PlaySfx("lowink", 0.8f);
+                s.PlaySfx("lowink");
                 s.Say(ink01 <= 0.02f ? "noink" : "lowink", false, 14f);
             }
             else if (ink01 > 0.35f) _lowInkSaid = false;
@@ -98,22 +106,22 @@ namespace RoadBuilderGame
             var s = S; if (s == null) return;
             switch (cue)
             {
-                case RunDirector.Cue.Boost: s.PlaySfx("boost", 0.9f); s.Say("boost", false, 12f); break;
-                case RunDirector.Cue.Shield: s.PlaySfx("shield", 0.8f); s.Say("shield"); break;
-                case RunDirector.Cue.Magnet: s.PlaySfx("magnet", 0.8f); s.Say("magnet"); break;
-                case RunDirector.Cue.Double: s.PlaySfx("x2", 0.8f); s.Say("double"); break;
-                case RunDirector.Cue.SlowMo: s.PlaySfx("slowmo", 0.8f); s.Say("slowmo"); break;
-                case RunDirector.Cue.Ghost: s.PlaySfx("ghost", 0.8f); s.Say("ghost"); break;
-                case RunDirector.Cue.Gem: s.PlaySfx("gem", 0.8f); break;
-                case RunDirector.Cue.Ring: s.PlaySfx("ring", 0.8f, 0.05f); break;
-                case RunDirector.Cue.Flip: s.PlaySfx("flip", 0.8f); s.Say("flip", false, 15f); break;
+                case RunDirector.Cue.Boost: s.PlaySfx("boost"); s.Say("boost", false, 12f); break;
+                case RunDirector.Cue.Shield: s.PlaySfx("shield"); s.Say("shield"); break;
+                case RunDirector.Cue.Magnet: s.PlaySfx("magnet"); s.Say("magnet"); break;
+                case RunDirector.Cue.Double: s.PlaySfx("x2"); s.Say("double"); break;
+                case RunDirector.Cue.SlowMo: s.PlaySfx("slowmo"); s.Say("slowmo"); break;
+                case RunDirector.Cue.Ghost: s.PlaySfx("ghost"); s.Say("ghost"); break;
+                case RunDirector.Cue.Gem: s.PlaySfx("gem"); break;
+                case RunDirector.Cue.Ring: s.PlaySfx("ring", 1f, 0.05f); break;
+                case RunDirector.Cue.Flip: s.PlaySfx("flip"); s.Say("flip", false, 15f); break;
                 case RunDirector.Cue.BigAir: s.Say("bigair", false, 20f); break;
-                case RunDirector.Cue.Combo: s.PlaySfx("combo_up", 0.7f); s.Say("combo", false, 25f); break;
-                case RunDirector.Cue.Chest: s.PlaySfx("chest", 0.9f); s.Say("chest", false, 10f); break;
-                case RunDirector.Cue.NewBest: s.PlaySfx("newbest", 0.9f); s.Say("newbest", true); break;
-                case RunDirector.Cue.NearMiss: s.PlaySfx("nearmiss", 0.9f); s.Say("nearmiss", false, 10f); break;
-                case RunDirector.Cue.FrenzyOn: s.PlaySfx("frenzy_on", 1f); s.Say("frenzy", true); s.SetMusicIntensity(1f); break;
-                case RunDirector.Cue.FrenzyOff: s.PlaySfx("frenzy_off", 0.8f); s.SetMusicIntensity(0f); break;
+                case RunDirector.Cue.Combo: s.PlaySfx("combo_up"); s.Say("combo", false, 25f); break;
+                case RunDirector.Cue.Chest: s.PlaySfx("chest"); s.Say("chest", false, 10f); break;
+                case RunDirector.Cue.NewBest: s.PlaySfx("newbest"); s.Say("newbest", true); break;
+                case RunDirector.Cue.NearMiss: s.PlaySfx("nearmiss"); s.Say("nearmiss", false, 10f); break;
+                case RunDirector.Cue.FrenzyOn: s.PlaySfx("frenzy_on"); s.Say("frenzy", true); s.SetMusicIntensity(1f); break;
+                case RunDirector.Cue.FrenzyOff: s.PlaySfx("frenzy_off"); s.SetMusicIntensity(0f); break;
             }
         }
     }

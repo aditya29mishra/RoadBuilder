@@ -15,10 +15,13 @@ namespace RoadBuilderGame
 
         /// <summary>The ground this road is built on (null or inactive = none).</summary>
         public RoadGround Ground;
-        private const float VergeTile = 8f, VergeUp = 0.13f, VergeDown = 0.37f;      // the verge strip: 8 m long, laid over the lower edge of the lane
+        private const float VergeTile = 8f, VergeUp = 0.16f, VergeDown = 0.34f, BackUp = 0.12f;      // the verge strip: 8 m long, laid over the lower edge of the lane
         private const int VergeOrder = SortingOrder + 1;
         private Mesh _vergeMesh;
-        private MeshRenderer _vergeRenderer;
+        private MeshRenderer _vergeRenderer, _backRenderer;
+        private Mesh _backMesh;
+        private static readonly List<Vector3> BVerts = new List<Vector3>();
+        private static readonly List<Vector2> BUvs = new List<Vector2>();
         private static readonly List<Vector3> VVerts = new List<Vector3>();
         private static readonly List<Color> VCols = new List<Color>();
         private static readonly List<Vector2> VUvs = new List<Vector2>();
@@ -40,7 +43,7 @@ namespace RoadBuilderGame
         private float _uScale;        // u units per world metre along the road
         private float _vCapMid;       // a point in the middle of the slab body, used for the flat end caps
 
-        private void OnDestroy() { if (_mesh != null) Destroy(_mesh); if (_vergeMesh != null) Destroy(_vergeMesh); }      // the mesh is created in code, so it is ours to free
+        private void OnDestroy() { if (_mesh != null) Destroy(_mesh); if (_vergeMesh != null) Destroy(_vergeMesh); if (_backMesh != null) Destroy(_backMesh); }      // the mesh is created in code, so it is ours to free
 
         private readonly List<Color> _baseColors = new List<Color>();
 
@@ -184,8 +187,10 @@ namespace RoadBuilderGame
 
                 if (deck)
                 {
-                    Vector2 vs = p + norm * g.HalfThick, vl = vs - norm * laneBelow;
-                    Add(v0, tint, u, vTop); Add(vs, tint, u, vSurface); Add(vl, tint, u, vLane); Add(vl, tint, u, vLane);
+                    // Toward a free end the lane thins to a rounded tip; the art keeps its size (it is cut, not squeezed).
+                    float f = TipFactor(g, i, freeStart, freeEnd);
+                    Vector2 vs = p + norm * g.HalfThick, vl = vs - norm * (laneBelow * f); float vCut = Mathf.Lerp(vSurface, vLane, f);
+                    Add(vs + norm * (lipW * f), tint, u, Mathf.Lerp(vSurface, vTop, f)); Add(vs, tint, u, vSurface); Add(vl, tint, u, vCut); Add(vl, tint, u, vCut);
                 }
                 else if (smooth)
                 {
@@ -251,9 +256,9 @@ namespace RoadBuilderGame
                 for (int i = 0; deck && i < g.Count; i++)
                 {
                     // The deck hangs straight down from the lane; where the road comes down it stands in the ground, which hides its lower part. Toward a free end it tapers.
-                    Vector2 vl = g.Spine[i] + g.Normals[i] * (g.HalfThick - laneBelow);
+                    Vector2 vl = g.Spine[i] + g.Normals[i] * (g.HalfThick - laneBelow * TipFactor(g, i, freeStart, freeEnd));
                     float ff = FrayFactor(g, i, freeStart, freeEnd), u = g.Spine[i].x * _uScale - _uBase;
-                    float show = Ground != null ? Ground.VisibleDeck(vl.y + transform.position.y, skirtDepth) : skirtDepth;
+                    float show = Ground != null ? Ground.VisibleDeck(g.Spine[i].y + g.Normals[i].y * (g.HalfThick - laneBelow) + transform.position.y, skirtDepth) : skirtDepth;      // measured at the full lane: a thin tip shows no wall
                     for (int k = 0; k < 4; k++) { float t = k / 3f * (ff * show + 0.02f) - 0.02f; Add(vl - new Vector2(0f, t), tint, u, vLane * (1f - t / skirtDepth)); }      // starts 2 cm behind the lane, so no seam opens
                 }
                 for (int i = 0; !deck && i < g.Count; i++)
@@ -302,40 +307,61 @@ namespace RoadBuilderGame
                 _meshRenderer.sharedMaterial = skin.GetMaterial();
             }
             _mesh.RecalculateBounds();
-            BuildVerge(g, deck ? laneBelow : 0f, skirtDepth, deck);
+            BuildVerge(g, deck ? laneBelow : 0f, skirtDepth, deck, freeStart, freeEnd);
         }
 
         // The world's own ground laid over the foot of the road wherever it touches the ground, so it looks built into it.
-        private void BuildVerge(RoadGeometry g, float laneBelow, float deckHeight, bool deck)
+        private void BuildVerge(RoadGeometry g, float laneBelow, float deckHeight, bool deck, bool freeStart, bool freeEnd)
         {
             bool on = deck && Ground != null && Ground.Active;
             if (on)
             {
-                VVerts.Clear(); VCols.Clear(); VUvs.Clear(); VTris.Clear();
+                VVerts.Clear(); BVerts.Clear(); BUvs.Clear(); VCols.Clear(); VUvs.Clear(); VTris.Clear();
                 float oy = transform.position.y, baseU = Mathf.Floor(g.Spine[0].x / VergeTile); bool any = false;
                 for (int i = 0; i < g.Count; i++)
                 {
-                    Vector2 vl = g.Spine[i] + g.Normals[i] * (g.HalfThick - laneBelow);
-                    float a = Ground.Cover(vl.y + oy, deckHeight), u = g.Spine[i].x / VergeTile - baseU; any |= a > 0.01f; vl.y -= Ground.VisibleDeck(vl.y + oy, deckHeight);
+                    Vector2 vs = g.Spine[i] + g.Normals[i] * g.HalfThick, vl = vs - g.Normals[i] * (laneBelow * TipFactor(g, i, freeStart, freeEnd));
+                    float foot = vs.y - g.Normals[i].y * laneBelow + oy;
+                    float a = Ground.Cover(foot, deckHeight), u = g.Spine[i].x / VergeTile - baseU; any |= a > 0.01f; vl.y -= Ground.VisibleDeck(foot, deckHeight);
                     var c = new Color(1f, 1f, 1f, a);
                     VVerts.Add(new Vector3(vl.x, vl.y + VergeUp, 0f)); VCols.Add(c); VUvs.Add(new Vector2(u, 1f));
                     VVerts.Add(new Vector3(vl.x, vl.y - VergeDown, 0f)); VCols.Add(c); VUvs.Add(new Vector2(u, 0f));
+                    // The same growth behind the far edge, shifted along so the two edges do not match.
+                    BVerts.Add(new Vector3(vs.x, vs.y + BackUp, 0f)); BUvs.Add(new Vector2(u + 0.37f, 1f));
+                    BVerts.Add(new Vector3(vs.x, vs.y + BackUp - VergeUp - VergeDown, 0f)); BUvs.Add(new Vector2(u + 0.37f, 0f));
                     if (i == 0) continue;
                     int b = i * 2;
                     VTris.Add(b - 2); VTris.Add(b); VTris.Add(b - 1); VTris.Add(b - 1); VTris.Add(b); VTris.Add(b + 1);
                 }
                 on = any;
             }
-            if (!on) { if (_vergeRenderer != null) _vergeRenderer.enabled = false; return; }
+            if (!on) { if (_vergeRenderer != null) { _vergeRenderer.enabled = false; _backRenderer.enabled = false; } return; }
             if (_vergeRenderer == null)
             {
-                var go = new GameObject("Verge"); go.transform.SetParent(transform, false);
+                _vergeRenderer = RuntimeParts.Mesh("Verge", transform);
                 _vergeMesh = new Mesh { name = "RoadVergeMesh" }; _vergeMesh.MarkDynamic();
-                go.AddComponent<MeshFilter>().sharedMesh = _vergeMesh;
-                _vergeRenderer = go.AddComponent<MeshRenderer>(); _vergeRenderer.sortingOrder = VergeOrder;
+                _vergeRenderer.GetComponent<MeshFilter>().sharedMesh = _vergeMesh;
+                _vergeRenderer.sortingOrder = VergeOrder;
+                _backRenderer = RuntimeParts.Mesh("VergeBack", transform);
+                _backMesh = new Mesh { name = "RoadVergeBackMesh" }; _backMesh.MarkDynamic();
+                _backRenderer.GetComponent<MeshFilter>().sharedMesh = _backMesh;
+                _backRenderer.sortingOrder = SortingOrder - 1;
             }
             _vergeRenderer.enabled = true; _vergeRenderer.sharedMaterial = Ground.Verge;
             _vergeMesh.Clear(); _vergeMesh.SetVertices(VVerts); _vergeMesh.SetColors(VCols); _vergeMesh.SetUVs(0, VUvs); _vergeMesh.SetTriangles(VTris, 0); _vergeMesh.RecalculateBounds();
+            _backRenderer.enabled = true; _backRenderer.sharedMaterial = Ground.Verge;
+            _backMesh.Clear(); _backMesh.SetVertices(BVerts); _backMesh.SetColors(VCols); _backMesh.SetUVs(0, BUvs); _backMesh.SetTriangles(VTris, 0); _backMesh.RecalculateBounds();
+        }
+
+        // Share of the lane height that is left at a column: 1 inside the road, a rounded tip toward a free end (a quarter ellipse, so no corner anywhere).
+        private float TipFactor(RoadGeometry g, int i, bool freeStart, bool freeEnd)
+        {
+            float d = float.MaxValue, length = Ground != null ? Ground.TipLength : RoadGround.PlayTip;
+            if (freeStart) d = Mathf.Min(d, g.Arc[i]);
+            if (freeEnd) d = Mathf.Min(d, g.Arc[g.Count - 1] - g.Arc[i]);
+            if (d >= length) return 1f;
+            float t = 1f - d / length;
+            return Mathf.Max(0.03f, Mathf.Sqrt(1f - t * t));
         }
 
         // 1 inside the chunk; toward a free end the slab thins to ~15 % with a deterministic ragged jitter (no allocation, no randomness at run time).

@@ -1,0 +1,6 @@
+AI-generated: every picture in this folder (landscape, car, dragon, six road pieces, four dust clouds).
+ChatGPT built-in image generation, run on the user's ChatGPT account on 2026-12-26 from our own prompts (Docs/ui-art-brief/PROMPT_SPLASH_LAYERS.md).
+Originals: Docs/incoming-art/ui-gpt/splash/ and r2_splash_A.png. Cut, cleaned and scaled by tools/ui/splash_art.py.
+Rights: the user, as operator, under OpenAI's terms of use (output belongs to the user as far as the law allows).
+User-approved exception to the no-generative-AI rule (the user asked for the splash to be made with ChatGPT on 2026-12-26).
+The user should confirm the commercial terms before release. NOT yet reviewed by the asset-inspector.

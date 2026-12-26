@@ -13,7 +13,7 @@ namespace RoadBuilderGame.Tests
         [Test] public void Upgrade_Costs_AndMax()
         {
             var t = Tree();
-            Assert.AreEqual(new[] { 500, 900, 1500, 2500, 4000 }, new[] { t.Cost(0), t.Cost(1), t.Cost(2), t.Cost(3), t.Cost(4) });
+            Assert.AreEqual(new[] { 100, 200, 400, 750, 1300 }, new[] { t.Cost(0), t.Cost(1), t.Cost(2), t.Cost(3), t.Cost(4) });
             Assert.AreEqual(-1, t.Cost(5));
         }
 
@@ -34,8 +34,8 @@ namespace RoadBuilderGame.Tests
             var p = new PlayerProfile { coins = 100000 }; var t = Tree();
             for (int i = 0; i < 5; i++) Assert.IsTrue(UpgradeService.TryBuy(p, "v", UpgradeBranch.Boost, t));
             Assert.IsFalse(UpgradeService.TryBuy(p, "v", UpgradeBranch.Boost, t));
-            Assert.AreEqual(100000 - 9400, p.coins);
-            var poor = new PlayerProfile { coins = 499 };
+            Assert.AreEqual(100000 - 2750, p.coins);
+            var poor = new PlayerProfile { coins = 99 };
             Assert.IsFalse(UpgradeService.TryBuy(poor, "v", UpgradeBranch.Engine, t));
         }
 
@@ -55,21 +55,14 @@ namespace RoadBuilderGame.Tests
             Assert.AreEqual(new[] { 2, 0, 4, 1, 0 }, q.UpgradesFor("vehicle-car").levels);
         }
 
-        [Test] public void Gates_NewContentOnly()
+        [Test] public void Gates_CoinsAreTheOnlyKey()
         {
             var w = ScriptableObject.CreateInstance<WorldGateSO>(); var v = ScriptableObject.CreateInstance<VehicleGateSO>();
-            var p = new PlayerProfile { coins = 100000, lifetimeDistance = 999f };
-            Assert.IsFalse(GateService.World(p, w, "world-desert").CanBuy);
-            p.lifetimeDistance = 1000f;
-            Assert.IsFalse(GateService.World(p, w, "world-desert").CanBuy, "extra gate still open");
-            p.AddCounter(GateService.ExtraCounterId(ExtraGate.FirstMonster), 1);
-            Assert.IsTrue(GateService.TryUnlockWorld(p, w, "world-desert"));
-            Assert.AreEqual(98000, p.coins);
-            Assert.IsTrue(GateService.TryUnlockWorld(p, w, "world-desert"), "already owned is free");
-            Assert.AreEqual(98000, p.coins);
-            Assert.IsFalse(GateService.TryUnlockVehicle(p, v, "vehicle-tank"));
-            p.lifetimeDistance = 8000f;
-            Assert.IsTrue(GateService.TryUnlockVehicle(p, v, "vehicle-tank"));
+            var p = new PlayerProfile { coins = 399 };
+            Assert.IsFalse(GateService.TryUnlockWorld(p, w, "world-christmas"));
+            p.coins = 1000;
+            Assert.IsTrue(GateService.TryUnlockWorld(p, w, "world-christmas")); Assert.AreEqual(600, p.coins);
+            Assert.IsTrue(GateService.TryUnlockWorld(p, w, "world-christmas"), "already owned is free"); Assert.AreEqual(600, p.coins);
             var owned = new PlayerProfile(); owned.unlockedVehicleIds.Add("vehicle-moon-rover");
             Assert.IsTrue(GateService.Vehicle(owned, v, "vehicle-moon-rover").CanBuy, "owned stays unlocked at 0 m");
         }

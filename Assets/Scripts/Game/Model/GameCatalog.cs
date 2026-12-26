@@ -19,14 +19,7 @@ namespace RoadBuilderGame
             }
         }
 
-        public static int VehicleCost(VehicleType t)
-        {
-            if (t == VehicleType.SportCyan) return 600;
-            if (t == VehicleType.MonsterTruck) return 2000;
-            return 0;
-        }
-
-        /// <summary>Coins for the next level when currentLevel (0..5) are owned; costs come from the UpgradeTreeSO (500/900/1500/2500/4000).</summary>
+        /// <summary>Coins for the next level when currentLevel (0..5) are owned; costs come from the UpgradeTreeSO (100/200/400/750/1300).</summary>
         public static int UpgradeCost(int currentLevel) { return UpgradeTreeSO.Load().Cost(currentLevel); }
 
         public static int UpgradeCost(int currentLevel, string vehicleKey) { return UpgradeTreeSO.Load().Cost(currentLevel, vehicleKey); }

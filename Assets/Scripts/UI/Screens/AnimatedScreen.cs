@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 
 namespace RoadBuilderGame.UI
@@ -25,6 +26,7 @@ namespace RoadBuilderGame.UI
 
         public override void PlayIn(Action done)
         {
+            if (ScreenNav.Covered) { SnapIn(done); return; }
             CaptureRest();
             UIAnim.Show(Group, Target, _restPos, showStyle, done);
         }
@@ -32,8 +34,28 @@ namespace RoadBuilderGame.UI
         public override void PlayOut(Action done)
         {
             CaptureRest();
+            if (ScreenNav.Covered)
+            {
+                // Behind the wipe the screen just goes; a fade would still be visible when the wipe opens.
+                StopTransition();
+                Group.alpha = 0f;
+                base.PlayOut(done);
+                return;
+            }
             UIAnim.Hide(Group, done);
         }
+
+        /// <summary>Fully shown at once, at its place.</summary>
+        protected void SnapIn(Action done)
+        {
+            CaptureRest();
+            StopTransition();
+            Target.anchoredPosition = _restPos;
+            Target.localScale = Vector3.one;
+            base.PlayIn(done);
+        }
+
+        private void StopTransition() { Group.DOKill(); Target.DOKill(); }
 
         protected virtual void OnDisable()
         {

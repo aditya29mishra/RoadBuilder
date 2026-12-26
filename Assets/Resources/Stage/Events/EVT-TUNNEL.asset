@@ -66,8 +66,7 @@ MonoBehaviour:
   signText: FAST
   iconKey: icon.tunnel
   suitableWorlds:
-  - synthwave
-  - hills
+  - all
   hazardFamily: speed
   ladderTags:
   - movement

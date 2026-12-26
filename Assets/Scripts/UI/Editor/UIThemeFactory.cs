@@ -105,6 +105,14 @@ namespace RoadBuilderGame.UI.Editor
                 (SpriteSlot.SkyIconSound, "Icon_Sound", 0f), (SpriteSlot.SkyIconAgain, "Icon_Again", 0f), (SpriteSlot.SkyIconHouse, "Icon_House", 0f),
                 (SpriteSlot.SkyIconPause, "Icon_Pause", 0f), (SpriteSlot.SkyIconBack, "Icon_Back", 0f), (SpriteSlot.SkyIconScrap, "Icon_Scrap", 0f),
                 (SpriteSlot.SkyIconFilm, "Icon_Film", 0f),
+                (SpriteSlot.SkyRoundCoral, "Round_Coral", 0f), (SpriteSlot.SkyIconPlanet, "Icon_Planet", 0f), (SpriteSlot.SkyIconRoad, "Icon_Road", 0f),
+                (SpriteSlot.SkyIconStreak, "Icon_Streak", 0f), (SpriteSlot.SkyIconShop, "Icon_Shop", 0f), (SpriteSlot.SkyIconGiftOpen, "Icon_GiftOpen", 0f),
+                (SpriteSlot.SkyIconGiftClosed, "Icon_GiftClosed", 0f), (SpriteSlot.SkyIconFlame, "Icon_Flame", 0f), (SpriteSlot.SkyIconTick, "Icon_Tick", 0f),
+                (SpriteSlot.SkyIconFlag, "Icon_Flag", 0f), (SpriteSlot.SkyIconStar, "Icon_Star", 0f), (SpriteSlot.SkyIconStarOff, "Icon_StarOff", 0f),
+                (SpriteSlot.SkyIconPaint, "Icon_Paint", 0f),
+                (SpriteSlot.SkyGiftBox, "Gift_Box", 0f), (SpriteSlot.SkyGiftLid, "Gift_Lid", 0f), (SpriteSlot.SkyGiftBurst, "Gift_Burst", 0f),
+                (SpriteSlot.SkyCoinTurn0, "Coin_Turn0", 0f), (SpriteSlot.SkyCoinTurn1, "Coin_Turn1", 0f), (SpriteSlot.SkyCoinTurn2, "Coin_Turn2", 0f),
+                (SpriteSlot.SkyCoinTurn3, "Coin_Turn3", 0f), (SpriteSlot.SkyCoinTurn4, "Coin_Turn4", 0f), (SpriteSlot.SkyCoinTurn5, "Coin_Turn5", 0f),
             };
             foreach (var p in plates) theme.SetSprite(p.slot, ImportArt(dir + p.file + ".png", false, p.border));
             theme.SetSprite(SpriteSlot.SkyLogo, ImportArt(dir + "Logo.png", false));

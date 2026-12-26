@@ -57,6 +57,7 @@ namespace RoadBuilderGame
                     if (d != null && d.weight > 0f && d.role != StageEventRole.Reward && !d.IsModifier && (d.requires == null || d.requires.Length == 0)) pool.Add(d);
 
             float len = L.stageLengthM;
+            FillOpening(L, plan, fromM, ctx);
             int firstStage = Mathf.Max(1, Mathf.CeilToInt((fromM + (fromM > 0f ? 100f : 0f)) / len));
             string lastPrimary = null;
             StageEventDefinition bossDef = null;
@@ -160,6 +161,46 @@ namespace RoadBuilderGame
                 famHistory.Add(fams.ToArray());
                 hardRun = hard ? hardRun + 1 : 0;
             }
+        }
+
+        /// <summary>The gentle events of the first kilometre. They use their own seeds (slots below 0), so the stages after them stay exactly as they were.</summary>
+        private static void FillOpening(StageLadderDefinition L, StagePlan plan, float fromM, StageWorldContext ctx)
+        {
+            if (L.openingRows == null) return;
+            string last = null;
+            for (int i = 0; i < L.openingRows.Length; i++)
+            {
+                var row = L.openingRows[i];
+                var rng = new Pcg32(StageSeed.SlotSeed(plan.Record.runSeed, 1000 + i, plan.Record.modeId));
+                float start = row.startM + 10f * rng.NextInt(Mathf.Max(0, (int)(row.jitterM / 10f)) + 1);
+                float pick = rng.NextFloat01(); uint variant = rng.NextUInt(), terrain = rng.NextUInt();
+                if (start < fromM + (fromM > 0f ? 100f : 0f)) continue;                    // a revived or jumped run is already past it
+                int choices = row.fixedEvent != null ? 1 : CountOpening(L.openingPool, ctx, last);
+                for (int t = 0, first = Mathf.Min(choices - 1, (int)(pick * choices)); t < choices; t++)      // a rejected event makes room for the next one: no empty slot
+                {
+                    var def = row.fixedEvent != null ? row.fixedEvent : OpeningAt(L.openingPool, ctx, last, (first + t) % choices);
+                    float length = row.lengthM > 0f ? row.lengthM : def.lengthM;
+                    string why = StageLadderPlanner.Evaluate(plan, L, def, start, length, true);
+                    if (why != null) { plan.Log.Add(new StageLogEntry("event_rejected", 0, def.id, why)); continue; }
+                    plan.Events.Add(StageLadderPlanner.MakeState(L, def, i, start, length, StageLadderPlanner.VariantOf(variant, def), terrain));
+                    last = def.id; break;
+                }
+            }
+        }
+
+        private static bool CanOpen(StageEventDefinition d, StageWorldContext ctx, string notId) => d != null && d.id != notId && ctx.Suits(d);
+
+        private static int CountOpening(StageEventDefinition[] pool, StageWorldContext ctx, string notId)
+        {
+            int n = 0;
+            if (pool != null) for (int i = 0; i < pool.Length; i++) if (CanOpen(pool[i], ctx, notId)) n++;
+            return n;
+        }
+
+        private static StageEventDefinition OpeningAt(StageEventDefinition[] pool, StageWorldContext ctx, string notId, int index)
+        {
+            for (int i = 0; i < pool.Length; i++) if (CanOpen(pool[i], ctx, notId) && index-- == 0) return pool[i];
+            return null;
         }
 
         /// <summary>Tier roll, then a weighted pick inside the tier. Filters relax in a fixed order (tag, tier range, family window) so a stage is never empty without a reason.</summary>

@@ -21,9 +21,9 @@ namespace RoadBuilderGame
     /// </summary>
     public sealed class EaterRig
     {
-        // Art space (80 px per metre, facing left, origin = the point between the front teeth of the open mouth): measured from the separate upper head and lower jaw pictures.
-        private static readonly Vector2 Hinge = new Vector2(3.44f, 0f), UpperOnHinge = new Vector2(-0.76f, 1.06f), JawOnHinge = new Vector2(-1.49f, -0.54f), Throat = new Vector2(2.1f, 0f), Neck = new Vector2(4.2f, 0.45f);
-        private const float Size = 0.82f, JawShut = -21f, JawWide = 9f, UpperWide = -13f;
+        // Art space (metres, facing left, origin = the point between the front teeth of the open mouth). Upper head and lower jaw both have their pivot ON the hinge (import settings), so they only turn.
+        private static readonly Vector2 Hinge = new Vector2(3.75f, 0f), Throat = new Vector2(2.3f, -0.1f), Neck = new Vector2(4.35f, 0.55f);
+        private const float Size = 0.82f, JawShut = -12f, JawWide = 17f, UpperWide = -13f;
         private const int SegCount = 6, ChunkCount = 36, OrderSeg = 3, OrderJaw = 3, OrderHead = 4, OrderChunk = 7;
         private const float SegStep = 1.35f, SegSize = 0.8f, SegTaper = 0.09f, WaveAmp = 0.3f, WaveSpeed = 6f, WaveLag = 0.95f, SegShade = 0.3f;
 
@@ -43,16 +43,16 @@ namespace RoadBuilderGame
         public EaterRig(HazardArtSet art)
         {
             _art = art;
-            _root = new GameObject("RoadEater").transform; _root.localScale = new Vector3(-Size, Size, 1f);
+            _root = RuntimeParts.Group("RoadEater"); _root.localScale = new Vector3(-Size, Size, 1f);
             _jawPivot = Node("JawPivot"); _upperPivot = Node("HeadPivot");
             bool parts = art != null && art.eaterUpperHead != null && art.eaterLowerJaw != null;
             Sprite head = parts ? art.eaterUpperHead : art != null && art.eaterHeads != null && art.eaterHeads.Length > 0 ? art.eaterHeads[0] : SpriteFactory.Circle;
-            _jaw = SpriteFactory.CreateSprite("LowerJaw", _jawPivot, parts ? art.eaterLowerJaw : null, Color.white, OrderJaw); _jaw.transform.localPosition = JawOnHinge;
-            _upper = SpriteFactory.CreateSprite("UpperHead", _upperPivot, head, Color.white, OrderHead); _upper.transform.localPosition = UpperOnHinge;
+            _jaw = SpriteFactory.CreateSprite("LowerJaw", _jawPivot, parts ? art.eaterLowerJaw : null, Color.white, OrderJaw);
+            _upper = SpriteFactory.CreateSprite("UpperHead", _upperPivot, head, Color.white, OrderHead);
             _default = _upper.sharedMaterial;
-            for (int i = 0; i < SegCount; i++) _seg[i] = SpriteFactory.CreateSprite("Body" + i, null, art != null ? art.eaterBodySegment : null, Color.white, OrderSeg - 1 - i);
+            for (int i = 0; i < SegCount; i++) _seg[i] = SpriteFactory.CreateSprite("Body" + i, null, art == null ? null : i == SegCount - 1 && art.eaterTail != null ? art.eaterTail : art.eaterBodySegment, Color.white, OrderSeg - 1 - i);
             for (int i = 0; i < SegCount; i++) { _seg[i].flipX = true; _seg[i].name = "RoadEaterBody" + i; }
-            var holder = new GameObject("RoadEaterChunks").transform; _chunkRoot = holder;
+            var holder = RuntimeParts.Group("RoadEaterChunks"); _chunkRoot = holder;
             for (int i = 0; i < ChunkCount; i++)
             {
                 var sr = SpriteFactory.CreateSprite("C" + i, holder, ChunkSprite(), Color.white, OrderChunk); sr.enabled = false; _chunk[i] = new Chunk { Sr = sr, T = sr.transform };
@@ -63,7 +63,7 @@ namespace RoadBuilderGame
 
         private SpriteRenderer _barBack, _barFill; private float _barShown = 1f, _barPunch; private const float BarWidth = 2.6f, BarHeight = 0.3f; private const int OrderBar = 24;
         private readonly Transform _chunkRoot;
-        private Transform Node(string n) { var t = new GameObject(n).transform; t.SetParent(_root, false); t.localPosition = Hinge; return t; }
+        private Transform Node(string n) { var t = RuntimeParts.Group(n, _root); t.localPosition = Hinge; return t; }
 
         private static Sprite _rubble;
         /// <summary>A small broken piece of road: an uneven five-sided stone with a lit top edge, tinted with the road's own colour.</summary>

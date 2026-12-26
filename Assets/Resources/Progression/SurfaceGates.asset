@@ -27,145 +27,223 @@ MonoBehaviour:
     extraCount: 0
   - surfaceId: surface-neon-grid
     category: 0
-    unlockMetres: 2500
+    unlockMetres: 0
     coins: 600
     extra: 0
     extraCount: 0
   - surfaceId: surface-gravel
     category: 0
-    unlockMetres: 1000
+    unlockMetres: 0
     coins: 300
     extra: 0
     extraCount: 0
   - surfaceId: surface-cobblestone
     category: 0
-    unlockMetres: 1200
+    unlockMetres: 0
     coins: 350
     extra: 0
     extraCount: 0
   - surfaceId: surface-grass-trail
     category: 0
-    unlockMetres: 1400
+    unlockMetres: 0
     coins: 400
     extra: 0
     extraCount: 0
   - surfaceId: surface-sand
     category: 0
-    unlockMetres: 1600
+    unlockMetres: 0
     coins: 450
     extra: 0
     extraCount: 0
   - surfaceId: surface-beach
     category: 0
-    unlockMetres: 1800
+    unlockMetres: 0
     coins: 500
     extra: 0
     extraCount: 0
   - surfaceId: surface-wooden-bridge
     category: 0
-    unlockMetres: 2000
+    unlockMetres: 0
     coins: 500
     extra: 0
     extraCount: 0
   - surfaceId: surface-rail-track
     category: 0
-    unlockMetres: 2200
+    unlockMetres: 0
     coins: 550
     extra: 0
     extraCount: 0
   - surfaceId: surface-snow
     category: 0
-    unlockMetres: 2500
+    unlockMetres: 0
     coins: 600
     extra: 0
     extraCount: 0
   - surfaceId: surface-mud
     category: 1
-    unlockMetres: 3000
+    unlockMetres: 0
     coins: 900
-    extra: 11
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-salt-flat
     category: 1
-    unlockMetres: 3500
+    unlockMetres: 0
     coins: 1000
-    extra: 11
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-river
     category: 1
-    unlockMetres: 4000
+    unlockMetres: 0
     coins: 1200
-    extra: 11
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-moon-dust
     category: 1
-    unlockMetres: 4500
+    unlockMetres: 0
     coins: 1400
-    extra: 11
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-rope-bridge
     category: 1
-    unlockMetres: 5000
+    unlockMetres: 0
     coins: 1500
-    extra: 11
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-ice
     category: 2
-    unlockMetres: 6000
+    unlockMetres: 0
     coins: 2200
-    extra: 2
-    extraCount: 5
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-glass
     category: 2
-    unlockMetres: 7000
+    unlockMetres: 0
     coins: 2800
-    extra: 2
-    extraCount: 5
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-coral
     category: 2
-    unlockMetres: 8000
+    unlockMetres: 0
     coins: 3200
-    extra: 2
-    extraCount: 5
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-magma-bridge
     category: 2
-    unlockMetres: 10000
+    unlockMetres: 0
     coins: 3800
-    extra: 2
-    extraCount: 5
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-ice-bridge
     category: 3
-    unlockMetres: 12000
+    unlockMetres: 0
     coins: 5500
-    extra: 10
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-sea-water
     category: 3
-    unlockMetres: 15000
+    unlockMetres: 0
     coins: 7000
-    extra: 10
-    extraCount: 1
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-lava-crust
     category: 3
-    unlockMetres: 18000
+    unlockMetres: 0
     coins: 8500
-    extra: 10
-    extraCount: 1
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-conveyor
+    category: 0
+    unlockMetres: 0
+    coins: 600
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-spring-road
+    category: 2
+    unlockMetres: 0
+    coins: 2400
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-honey
+    category: 2
+    unlockMetres: 0
+    coins: 3000
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-sticky-candy
+    category: 2
+    unlockMetres: 0
+    coins: 3300
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-metal-plates
+    category: 2
+    unlockMetres: 0
+    coins: 3500
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-ice-crystals
+    category: 2
+    unlockMetres: 0
+    coins: 3700
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-lava-river
+    category: 3
+    unlockMetres: 0
+    coins: 6000
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-oil
+    category: 3
+    unlockMetres: 0
+    coins: 6200
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-acid
+    category: 3
+    unlockMetres: 0
+    coins: 7500
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-magnetic-rail
+    category: 3
+    unlockMetres: 0
+    coins: 8000
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-electric-rail
+    category: 3
+    unlockMetres: 0
+    coins: 8500
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-haunted-shadow
+    category: 4
+    unlockMetres: 0
+    coins: 11000
+    extra: 0
+    extraCount: 0
+  - surfaceId: surface-fragile-paper
+    category: 4
+    unlockMetres: 0
+    coins: 13000
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-cloud
     category: 4
-    unlockMetres: 20000
+    unlockMetres: 0
     coins: 10000
-    extra: 12
-    extraCount: 2
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-candy
     category: 4
-    unlockMetres: 25000
+    unlockMetres: 0
     coins: 12500
-    extra: 12
-    extraCount: 3
+    extra: 0
+    extraCount: 0
   - surfaceId: surface-floating-islands
     category: 4
-    unlockMetres: 30000
+    unlockMetres: 0
     coins: 15000
-    extra: 12
-    extraCount: 4
+    extra: 0
+    extraCount: 0

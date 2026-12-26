@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcdb8ef9503c0454c8a77b48d1ec30d8, type: 3}
   m_Name: GameplayTuning
   m_EditorClassIdentifier: RB.Game::RoadBuilderGame.GameplayTuning
+  vehicleScale: 1.3
   boostCoinCost: 5
   boostDuration: 1.4
   boostDurationPerLevel: 0.08
@@ -19,7 +20,7 @@ MonoBehaviour:
   boostCooldown: 0.8
   meterPerAirSecond: 0.25
   meterPerFlip: 0.35
-  meterPerComboCoin: 0.04
+  meterPerComboCoin: 0.015
   inkRegenPerSec: 1
   inkPickup: 45
   inkRescueBelow: 0.45
@@ -29,11 +30,11 @@ MonoBehaviour:
   powerUpChance: 10
   gemChance: 3
   inkChance: 14
-  coinValue: 10
-  coinShapeKeepChance: 0.1
+  coinValue: 1
+  coinShapeKeepChance: 1
   comboWindow: 2.2
-  comboPerStep: 5
-  maxMultiplier: 5
+  comboPerStep: 25
+  maxMultiplier: 2
   magnetTime: 10
   magnetRadius: 5
   doubleTime: 12
@@ -41,25 +42,25 @@ MonoBehaviour:
   slowMoScale: 0.65
   ghostTime: 8
   airMinSeconds: 0.8
-  airCoinsPerSecond: 6
+  airCoinsPerSecond: 4
   airMaxPaidSeconds: 4
-  flipCoins: 25
+  flipCoins: 10
   flipDegrees: 300
   milestoneEvery: 250
   milestoneCoins: 12
   milestoneIndexCap: 1
   milestoneGemChance: 0.25
-  recordBonus: 100
+  recordBonus: 25
   frenzyDuration: 7
-  frenzyPerCoin: 0.012
+  frenzyPerCoin: 0.004
   frenzyPerFlip: 0.12
   frenzyPerAirSecond: 0.04
   frenzyPerNearMiss: 0.15
   frenzyPerRing: 0.2
   frenzySpeedBonus: 3
-  frenzyCoinMultiplier: 2
+  frenzyCoinMultiplier: 1
   ringBoostSeconds: 0.9
-  ringCoins: 5
+  ringCoins: 4
   ringChancePerArc: 0.6
   meteorStartDistance: 150
   meteorIntervalMin: 6

@@ -9,7 +9,8 @@ namespace RoadBuilderGame
         GarageMenu,
         Playing,
         GameOver,
-        Rewards
+        Calendar,
+        Shop
     }
 
     /// <summary>Outcome of the last run, shown on the result screen.</summary>
@@ -24,12 +25,22 @@ namespace RoadBuilderGame
         public int bonusCoins;
         /// <summary>One line per bonus earned in the run (flips, air time, chests...), for the result screen.</summary>
         public string bonusLines;
+        /// <summary>The best distance before this run: where the flag stands on the result screen.</summary>
+        public float bestBefore;
+        /// <summary>1 to 3: one for driving, two from half of the best distance, three for a new best or a finished track.</summary>
+        public int stars;
+
+        public static int StarsFor(float distance, float bestBefore, bool finished)
+        {
+            if (finished || distance > bestBefore) return 3;
+            return distance >= bestBefore * 0.5f ? 2 : 1;
+        }
     }
 
-    /// <summary>One daily mission as the rewards screen shows it.</summary>
+    /// <summary>One mission of the day as the calendar shows it: a picture for the kind, a bar and the reward.</summary>
     public sealed class MissionView
     {
-        public string text;
+        public MissionKind kind;
         public int progress, target, rewardCoins, rewardGems;
         public bool claimed;
         public bool Complete => progress >= target;
@@ -116,26 +127,39 @@ namespace RoadBuilderGame
 
         // Rewards and progress
         public int Gems, BoostLevel;
-        public int Scrap;                     // earned from boss rewards and duplicates
         public int ShieldLevel;               // fifth upgrade branch for the selected vehicle
         public int[] UpgradeCosts = new int[5];   // coins for the next level of each branch for the selected vehicle; -1 = maxed
         /// <summary>Text for what still blocks a world or vehicle (catalogue id to requirement). Absent or empty = nothing blocks it.</summary>
         public readonly System.Collections.Generic.Dictionary<string, string> LockText = new System.Collections.Generic.Dictionary<string, string>();
         public string LockLine(string id) { return id != null && LockText.TryGetValue(id, out var t) ? t : string.Empty; }
+        /// <summary>Coin price per catalogue id (0 = free).</summary>
+        public readonly System.Collections.Generic.Dictionary<string, int> Prices = new System.Collections.Generic.Dictionary<string, int>();
+        public int PriceOf(string id) { return id != null && Prices.TryGetValue(id, out int p) ? p : 0; }
+        public bool IsLocked(CatalogEntry e) { return e != null && (e.kind == CatalogKind.Vehicle ? !IsVehicleUnlocked(e) : LockLine(e.id).Length > 0); }
         /// <summary>One line per catalogue vehicle: tier, strength and weakness (blueprint D2). Filled by the game for the garage.</summary>
         public readonly System.Collections.Generic.Dictionary<string, string> VehicleLines = new System.Collections.Generic.Dictionary<string, string>();
         public string VehicleLine(string id) { return id != null && VehicleLines.TryGetValue(id, out var t) ? t : string.Empty; }
-        /// <summary>How many progression rewards are waiting to be claimed (the dot on the Home progress button).</summary>
-        public int HubWaiting;
+        /// <summary>What finished runs have earned and nobody has taken yet; Home hands it over in one popup.</summary>
+        public RewardBundle Rewards;
+        // The level bar on Home: lifetime metres from the start of this level to the start of the next, and the gift that waits there.
+        public int Level = 1, LevelFrom, LevelTo = 1, LevelMetres, LevelGiftCoins, LevelGiftGems;
+        public float Level01 => LevelTo > LevelFrom ? UnityEngine.Mathf.Clamp01((LevelMetres - LevelFrom) / (float)(LevelTo - LevelFrom)) : 0f;
+        // Calendar and shop
+        public readonly System.Collections.Generic.List<CalendarDay> Calendar = new System.Collections.Generic.List<CalendarDay>();
+        public readonly System.Collections.Generic.List<ShopItem> Shop = new System.Collections.Generic.List<ShopItem>();
+        public int Streak, WeeklyStamps, WeeklyStampsNeeded = 5;
         // Daily challenge (the home entry)
         public bool DailyChallengeOn;
-        public string DailyChallengeInfo = "";
+        public string DailyChallengeWorldId = "", DailyChallengeVehicleId = "";
         public int DailyChallengeBest, DailyChallengeCoins;
         public bool DailyChallengeClaimable, DailyChallengeClaimed;
         // Optional rewarded offers on the result screen (never mid-run); *Left is what the daily or run limit still allows
         public bool OfferDouble, OfferRevive, OfferExtraDaily;
         public int OfferDoubleLeft, OfferExtraDailyLeft;
-        public bool RewardsAvailable;         // something to claim
+        // The gift that was just handed over: whether a film may double its coins, whether that film runs now, and the coins it brought (0 = none)
+        public bool OfferGift, GiftAdBusy;
+        public int GiftExtra;
+        public bool CalendarWaiting;          // a day gift or a finished mission waits
         public bool DailyAvailable;
         public int DailyDay = 1, DailyCoins, DailyGems;
         public MissionView[] Missions = new MissionView[0];
@@ -171,6 +195,17 @@ namespace RoadBuilderGame
         public void RaiseChanged() { Changed?.Invoke(); }
         public void RaiseHud() { HudChanged?.Invoke(); }
 
+        /// <summary>A held start of this many seconds began (READY). Raised after the screen changed to Playing; not raised for a retry or a revive.</summary>
+        public event Action<float> RunReady;
+        /// <summary>The car was released (GO). Raised once in every run that gets that far.</summary>
+        public event Action RunGo;
+        public void RaiseRunReady(float seconds) { RunReady?.Invoke(seconds); }
+        public void RaiseRunGo() { RunGo?.Invoke(); }
+
+        /// <summary>True from launch until the first Home entrance has been shown, skipped or left. The UI ends it through <see cref="IGameActions.HomeIntroSeen"/>.</summary>
+        public bool FirstHome { get; private set; } = true;
+        public void EndFirstHome() { FirstHome = false; }
+
         public bool IsUnlocked(VehicleType v)
         {
             if (v == VehicleType.ClassicRed) return true;
@@ -201,24 +236,33 @@ namespace RoadBuilderGame
         void QuitRun();
         /// <summary>Saves and closes the app (Android Back twice on Home).</summary>
         void QuitApp();
-        void OpenRewards();
-        void ClaimDaily();
+        /// <summary>The first Home entrance ended or was skipped: the showcase car is put at its place at once. Safe to call at any time.</summary>
+        void HomeIntroSeen();
+        /// <summary>The first Home can be seen now (the splash card started to open): the car drives in.</summary>
+        void HomeVisible();
+        void OpenCalendar();
+        void OpenShop();
+        /// <summary>Hands over everything in <see cref="GameModel.Rewards"/> and returns what was paid.</summary>
+        RewardBundle TakeRewards();
+        /// <summary>Opens a day of the calendar that has been reached. False = nothing happened.</summary>
+        bool OpenCalendarDay(int day);
+        /// <summary>Buys a gem shop item, or puts an owned one on or off.</summary>
+        bool UseShopItem(string id);
         void ClaimMission(int index);
         void UpgradeStat(int statIndex);
-        void SelectOrUnlockVehicle();
         void SetSoundEnabled(bool enabled);
         void SetAdaptiveChallenge(bool enabled);
         void SelectCatalogItem(CatalogKind kind, string id);
         /// <summary>Starts today's daily challenge run (fixed seed, vehicle and world).</summary>
         void StartDaily();
-        void ClaimDailyChallenge();
-        /// <summary>An optional rewarded offer on the result screen. Does nothing while a run is active or past its limit.</summary>
+        /// <summary>An optional rewarded offer on the result screen or under a gift. Does nothing while a run is active or past its limit.</summary>
         void WatchOffer(AdPlacement placement);
-        /// <summary>The rows of a progression hub page (mastery, journey, daily, weekly, album, shop, unlocks, workshop).</summary>
-        HubView BuildHub(HubPage page);
-        /// <summary>Carries out a hub row action and returns a short message ("" = nothing happened). Not available during a run.</summary>
-        string HubAction(string action);
+        /// <summary>After a run: takes the played car out of the world and says where it stood on the screen, so the result can carry it on. False = no car to take.</summary>
+        bool PickUpCar(out CarOnScreen at);
     }
+
+    /// <summary>Where a car stands on the screen: its middle and width in shares of the screen, and its tilt in degrees.</summary>
+    public struct CarOnScreen { public UnityEngine.Vector2 middle; public float width01, angle; }
 
     /// <summary>Where the UI finds the model and actions. Set up by the game when it starts.</summary>
     public static class GameServices

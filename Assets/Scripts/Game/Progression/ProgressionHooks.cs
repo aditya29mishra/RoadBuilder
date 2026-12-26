@@ -13,7 +13,7 @@ namespace RoadBuilderGame
         LowGravityStage,
         LavaStageSurvived,
         RhythmChallenge,
-        /// <summary>RO-B0 defeated: pays scrap (first or repeat) and raises the boss counters. Raised once per defeat by the manager's boss payout; section B does not need to raise it again.</summary>
+        /// <summary>RO-B0 defeated: raises the boss counters. Raised once per defeat by the manager's boss payout; section B does not need to raise it again.</summary>
         BossDefeated,
     }
 
@@ -56,12 +56,6 @@ namespace RoadBuilderGame
         {
             if (p == null || n <= 0) return;
             var g = GateFor(e);
-            if (e == ProgressionEvent.BossDefeated)
-            {
-                var t = ProgressionTuningSO.Load();
-                bool first = p.Counter(GateService.ExtraCounterId(ExtraGate.BossDefeated)) == 0 && p.bossDefeats <= 1;   // the hazard payout already counted this defeat
-                MasteryService.AddScrap(p, first ? t.scrapPerBossFirst : t.scrapPerBossRepeat);
-            }
             if (g != ExtraGate.None) p.AddCounter(GateService.ExtraCounterId(g), n);
             string goal = GoalFor(e);
             if (e != ProgressionEvent.CleanJump && goal.Length > 0 && !string.IsNullOrEmpty(ActiveVehicle)) MasteryService.AddGoal(p, ActiveVehicle, goal, n);   // clean landings are credited at run end
@@ -79,11 +73,11 @@ namespace RoadBuilderGame
         }
 
         /// <summary>Run end: clean jumps, a survival run when the run reached the survival distance or finished, and the vehicle goal counters.</summary>
-        public static void RecordRunEnd(PlayerProfile p, ProgressionTuningSO t, string vehicleKey, float distance, bool finished, int cleanJumps, int nearMisses)
+        public static void RecordRunEnd(PlayerProfile p, ProgressionTuningSO t, string vehicleKey, float distance, bool finished, int cleanJumps, int nearMisses, float creditedDistance = 0f)
         {
             if (p == null) return;
             Record(p, ProgressionEvent.CleanJump, cleanJumps);
-            if (finished || (t != null && distance >= t.survivalRunMetres)) Record(p, ProgressionEvent.SurvivalRun);
+            if ((finished && creditedDistance <= 0f) || (t != null && distance >= t.survivalRunMetres && creditedDistance < t.survivalRunMetres)) Record(p, ProgressionEvent.SurvivalRun);
             if (!string.IsNullOrEmpty(vehicleKey))
             {
                 MasteryService.AddGoal(p, vehicleKey, "clean-landings", cleanJumps);

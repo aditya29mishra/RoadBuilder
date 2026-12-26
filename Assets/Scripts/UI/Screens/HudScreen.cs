@@ -36,6 +36,20 @@ namespace RoadBuilderGame.UI
         [Header("Pause")]
         [SerializeField] private Button pauseButton;
 
+        [Header("Motion (wired by MotionPrefabBuilder)")]
+        [Tooltip("READY and GO!, straight on the world.")]
+        [SerializeField] private TMP_Text startWord;
+        [Tooltip("Pictures that slide in from the nearest edge. Never a button itself: its hit area must not move.")]
+        [SerializeField] private RectTransform[] slideIns;
+        [Tooltip("The plate of the boost button when it is separate from the button.")]
+        [SerializeField] private Image boostFace;
+
+        private Vector2[] _slideRest = System.Array.Empty<Vector2>();
+        private float[] _slideFrom = System.Array.Empty<float>();
+        private bool _sliding, _starting, _readyShown;
+        private float _slide, _startUntil;
+        private Tween _slideTween, _wordTween;
+
         private const float LowInk = 0.2f;
 
         private int _distance = -1, _speed = -1, _coins = -1, _lives = -1, _inkPercent = -1;
@@ -71,25 +85,106 @@ namespace RoadBuilderGame.UI
             _distance = _speed = _coins = _lives = _inkPercent = -1;
             _boostPercent = -1; _boostCost = -2; _multiplier = _combo = _gems = -1; _boostReadyKnown = false; _power = null;
             _toastId = GameServices.Model.ToastId;
-            _bannerId = GameServices.Model.StageBannerId; _flashId = GameServices.Model.StageFlashId;
+            _flashId = GameServices.Model.StageFlashId;
             _signShown = false; _signActive = false; _signMetres = -1; _signName = null;
             if (stageBanner != null) stageBanner.alpha = 0f;
             if (stageBannerIcon != null) stageBannerIcon.gameObject.SetActive(false);
             _bannerShown = false;
             if (stageSign != null) stageSign.gameObject.SetActive(false);
-            foreach (var t in new[] { stageBanner, toastText, comboText, powerText }) OutlineOverWorld(t);
+            foreach (var t in new[] { stageBanner, toastText, comboText, powerText, startWord }) OutlineOverWorld(t);
             SetupFlashOverlay();
             SetFlashAlpha(0f);
             if (toastText != null) toastText.alpha = 0f;
             if (_lowPulse) { UIAnim.StopPulse(inkBar); _lowPulse = false; }
             GameServices.Model.HudChanged += Refresh;
             GameServices.Model.PausedChanged += OnPausedChanged;
+            // From here to the end of GO! the middle of the screen belongs to the start words; a banner raised meanwhile waits (see RefreshStage).
+            _starting = startWord != null; _readyShown = false; _startUntil = Time.unscaledTime + UIMotionSO.Load().readyGrace;
+            if (startWord != null) startWord.alpha = 0f;
+            StartSlide();
             Refresh();
+        }
+
+        // ---------------------------------------------------------------- race start
+        private void StartSlide()
+        {
+            EndSlide();
+            int count = slideIns != null ? slideIns.Length : 0;
+            if (count == 0) return;
+            var motion = UIMotionSO.Load();
+            if (_slideRest.Length != count) { _slideRest = new Vector2[count]; _slideFrom = new float[count]; }
+            for (int i = 0; i < count; i++)
+            {
+                _slideRest[i] = slideIns[i].anchoredPosition;
+                _slideFrom[i] = transform.InverseTransformPoint(slideIns[i].position).y > 0f ? motion.hudSlideDistance : -motion.hudSlideDistance;
+            }
+            _sliding = true;
+            SetSlide(0f);
+            // The frame that builds the run is a long one: a short delay keeps it from eating the slide.
+            _slideTween = DOTween.To(() => _slide, SetSlide, 1f, motion.hudSlideTime).SetEase(Ease.OutCubic).SetDelay(0.05f).Own(gameObject).OnComplete(EndSlide);
+        }
+
+        private void SetSlide(float share)
+        {
+            _slide = share;
+            for (int i = 0; i < slideIns.Length; i++) slideIns[i].anchoredPosition = _slideRest[i] + new Vector2(0f, _slideFrom[i] * (1f - share));
+        }
+
+        private void EndSlide()
+        {
+            _slideTween?.Kill(); _slideTween = null;
+            if (_sliding) SetSlide(1f);
+            _sliding = false;
+        }
+
+        /// <summary>The car is held for this many seconds: READY stays until GO!.</summary>
+        public void ShowReady(float seconds)
+        {
+            if (startWord == null) return;
+            var motion = UIMotionSO.Load();
+            _readyShown = _starting = true; _startUntil = Time.unscaledTime + seconds + motion.readyGrace;
+            Word("READY", 0.5f);
+            _wordTween = DOTween.Sequence()
+                .Append(startWord.transform.DOScale(1f, motion.readyPopTime).SetEase(Ease.OutBack))
+                .AppendInterval(seconds + motion.readyGrace)
+                .Append(startWord.DOFade(0f, motion.goFade))
+                .Own(gameObject).OnComplete(EndStart);
+        }
+
+        /// <summary>The car is let go. The sound belongs to the game layer.</summary>
+        public void ShowGo()
+        {
+            if (startWord == null) return;
+            var motion = UIMotionSO.Load();
+            float hold = _readyShown ? motion.goHold : motion.goHoldRetry;
+            _starting = true; _startUntil = Time.unscaledTime + motion.goPopTime + hold + motion.goFade + 0.2f;
+            Word("GO!", motion.goScaleFrom);
+            _wordTween = DOTween.Sequence()
+                .Append(startWord.transform.DOScale(1f, motion.goPopTime).SetEase(Ease.OutCubic))
+                .AppendInterval(hold)
+                .Append(startWord.DOFade(0f, motion.goFade))
+                .Own(gameObject).OnComplete(EndStart);
+        }
+
+        private void Word(string word, float scale)
+        {
+            _wordTween?.Kill();
+            startWord.SetText(word);
+            startWord.alpha = 1f;
+            startWord.transform.localScale = Vector3.one * scale;
+        }
+
+        private void EndStart()
+        {
+            _wordTween?.Kill(); _wordTween = null;
+            _starting = false;
+            if (startWord != null) { startWord.alpha = 0f; startWord.transform.localScale = Vector3.one; }
         }
 
         public override void OnHide()
         {
-            KillToast(); KillStageTweens();
+            KillToast(); KillStageTweens(); EndSlide(); EndStart();
+            _bannerId = GameServices.Model.StageBannerId;        // only a banner raised after this one is news for the next run
             GameServices.Model.HudChanged -= Refresh;
             GameServices.Model.PausedChanged -= OnPausedChanged;
             if (_lowPulse) { UIAnim.StopPulse(inkBar); _lowPulse = false; }
@@ -98,7 +193,7 @@ namespace RoadBuilderGame.UI
         protected override void OnDisable()
         {
             base.OnDisable();
-            KillToast(); KillStageTweens();
+            KillToast(); KillStageTweens(); EndSlide(); EndStart();
             GameServices.Model.HudChanged -= Refresh;
             GameServices.Model.PausedChanged -= OnPausedChanged;
         }
@@ -109,8 +204,13 @@ namespace RoadBuilderGame.UI
         {
             bool paused = GameServices.Model.Paused;
             if (paused) _pauseStartedAt = Time.unscaledTime;
-            else if (_bannerShown) _bannerHideAt += Time.unscaledTime - _pauseStartedAt;
-            SetTweenPaused(_bannerTween, paused); SetTweenPaused(_flashTween, paused); SetTweenPaused(_toastTween, paused);
+            else
+            {
+                float away = Time.unscaledTime - _pauseStartedAt;
+                if (_bannerShown) _bannerHideAt += away;
+                _startUntil += away;
+            }
+            SetTweenPaused(_wordTween, paused); SetTweenPaused(_bannerTween, paused); SetTweenPaused(_flashTween, paused); SetTweenPaused(_toastTween, paused);
         }
 
         private static void SetTweenPaused(Tween t, bool paused)
@@ -218,7 +318,8 @@ namespace RoadBuilderGame.UI
         private void RefreshStage(GameModel m, UITheme theme)
         {
             if (_bannerShown && !m.Paused && Time.unscaledTime >= _bannerHideAt) HideBanner();       // expired by time: never leave text or icon stuck on screen
-            if (stageBanner != null && m.StageBannerId != _bannerId)
+            if (_starting && !m.Paused && Time.unscaledTime >= _startUntil) EndStart();
+            if (stageBanner != null && m.StageBannerId != _bannerId && !_starting)
             {
                 _bannerId = m.StageBannerId;
                 if (_bannerTween != null && _bannerTween.IsActive()) _bannerTween.Kill();
@@ -323,14 +424,15 @@ namespace RoadBuilderGame.UI
             {
                 _boostReadyKnown = true; _boostReady = m.BoostReady;
                 foreach (var t in _boostLabels) t.color = theme.GetColor(_boostReady ? ColorToken.TextOnAccent : ColorToken.TextPrimary);
-                if (boostButton.image != null) boostButton.image.sprite = theme.GetSprite(_boostReady ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
+                var plate = boostFace != null ? boostFace : boostButton.image;
+                if (plate != null) plate.sprite = theme.GetSprite(_boostReady ? SpriteSlot.SkyButtonCoral : SpriteSlot.SkyButtonOff);
             }
 
             if (comboText != null && (m.Multiplier != _multiplier || m.Combo != _combo))
             {
                 bool grew = m.Multiplier > _multiplier && _multiplier >= 0;
                 _multiplier = m.Multiplier; _combo = m.Combo;
-                if (m.Combo >= 2) comboText.SetText("x{0}  COMBO {1}", m.Multiplier, m.Combo); else comboText.SetText(string.Empty);
+                if (m.Combo >= 10 || m.Multiplier > 1) comboText.SetText("x{0}  COMBO {1}", m.Multiplier, m.Combo); else comboText.SetText(string.Empty);
                 if (grew) UIAnim.Punch(comboText.transform, 0.3f);
             }
             if (powerText != null && m.PowerText != _power) { _power = m.PowerText; powerText.SetText(_power); }
