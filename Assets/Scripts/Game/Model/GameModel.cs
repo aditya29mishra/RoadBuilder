@@ -69,7 +69,7 @@ namespace RoadBuilderGame
         // Catalogue picks (manifest ids). Saved with the profile; applying them to the track is a later step.
         public string SelectedVehicleId = "";
         public readonly System.Collections.Generic.HashSet<string> UnlockedVehicleIds = new System.Collections.Generic.HashSet<string>();
-        public bool IsVehicleUnlocked(CatalogEntry e) => e != null && (e.cost <= 0 || UnlockedVehicleIds.Contains(e.id));
+        public bool IsVehicleUnlocked(CatalogEntry e) => e != null && (e.cost <= 0 && !IsSoon(e) || UnlockedVehicleIds.Contains(e.id));
         public string SelectedSurfaceId = "";
         public string SelectedWorldId = "";
 
@@ -135,6 +135,11 @@ namespace RoadBuilderGame
         /// <summary>Coin price per catalogue id (0 = free).</summary>
         public readonly System.Collections.Generic.Dictionary<string, int> Prices = new System.Collections.Generic.Dictionary<string, int>();
         public int PriceOf(string id) { return id != null && Prices.TryGetValue(id, out int p) ? p : 0; }
+        /// <summary>Cars and worlds the player does not own and cannot buy right now. Absent = on sale or owned.</summary>
+        public readonly System.Collections.Generic.Dictionary<string, Launch> Launches = new System.Collections.Generic.Dictionary<string, Launch>();
+        public bool IsHidden(CatalogEntry e) { return e != null && Launches.TryGetValue(e.id, out var l) && l == Launch.Hidden; }
+        /// <summary>Not on sale yet: shown as "coming soon", or not at all when <see cref="IsHidden"/>.</summary>
+        public bool IsSoon(CatalogEntry e) { return e != null && Launches.ContainsKey(e.id); }
         public bool IsLocked(CatalogEntry e) { return e != null && (e.kind == CatalogKind.Vehicle ? !IsVehicleUnlocked(e) : LockLine(e.id).Length > 0); }
         /// <summary>One line per catalogue vehicle: tier, strength and weakness (blueprint D2). Filled by the game for the garage.</summary>
         public readonly System.Collections.Generic.Dictionary<string, string> VehicleLines = new System.Collections.Generic.Dictionary<string, string>();

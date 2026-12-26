@@ -201,10 +201,11 @@ namespace RoadBuilderGame
             _surf.FragileBroken = () => { if (!_runEnding) ProgressionEvents.Record(_profile, ProgressionEvent.FragileBroken); };
             if (_tuning.cheatsEnabled && Debug.isDebugBuild) gameObject.AddComponent<CheatPanel>().Init(this);   // cheat/dev panel: must be off (cheatsEnabled false) in a release build, see PLAY_STORE_READINESS.md
 
+            _prog = ProgressionTuningSO.Load();                                       // first: it brings the published settings, prices included
             VehicleEconomy.SyncCatalog(AssetCatalog.Load(), VehicleGateSO.Load());   // blueprint D2 prices into the catalogue (idempotent)
             LoadPlayerData();
             _meta = new MetaProgress(_profile, _tuning);
-            _tree = UpgradeTreeSO.Load(); _prog = ProgressionTuningSO.Load(); _worldGates = WorldGateSO.Load(); _vehicleGates = VehicleGateSO.Load();
+            _tree = UpgradeTreeSO.Load(); _worldGates = WorldGateSO.Load(); _vehicleGates = VehicleGateSO.Load();
             _surfaceGates = SurfaceGateSO.Load(); _vehicleProfiles = VehicleProfileSO.Load();
             Cosmetics.Reconcile(_profile, _prog);
             _hub = new ProgressionController(_profile);
@@ -1006,7 +1007,7 @@ namespace RoadBuilderGame
         private void SyncProgressionModel(GameModel m)
         {
             if (_profile == null) return;
-            m.LockText.Clear(); m.Prices.Clear();
+            m.LockText.Clear(); m.Prices.Clear(); m.Launches.Clear(); var now0 = System.DateTime.UtcNow;
             var cat = AssetCatalog.Load();
             if (cat != null)
                 foreach (var e in cat.entries)
@@ -1018,6 +1019,7 @@ namespace RoadBuilderGame
                     else if (e.kind == CatalogKind.Surface) t = GateText.Surface(_profile, _surfaceGates, e.id);
                     if (e.kind == CatalogKind.Vehicle) m.VehicleLines[e.id] = VehicleEconomy.ProfileLine(_vehicleProfiles, _vehicleGates, e.id);
                     if (t.Length > 0) m.LockText[e.id] = t;
+                    var launch = LaunchOf(e, now0); if (launch != Launch.On) m.Launches[e.id] = launch;
                     if (e.kind == CatalogKind.World && _worldGates.TryGet(e.id, out var wg)) m.Prices[e.id] = wg.coins;
                     else if (e.kind == CatalogKind.Surface && _surfaceGates.TryGet(e.id, out var sg)) m.Prices[e.id] = sg.coins;
                     else if (e.kind == CatalogKind.Vehicle) m.Prices[e.id] = e.cost;
@@ -1086,7 +1088,11 @@ namespace RoadBuilderGame
             LiveConfig.Changed -= OnLiveConfig;
         }
 
-        private void OnLiveConfig() { if (_state != ScreenState.Playing) SyncModel(); }   // new gifts or ad limits were published
+        private void OnLiveConfig()      // new gifts, ad limits or prices were published
+        {
+            VehicleEconomy.SyncCatalog(AssetCatalog.Load(), _vehicleGates);
+            if (_state != ScreenState.Playing) SyncModel();
+        }
         private void OnAdReady() { if (_state != ScreenState.Playing) SyncModel(); }      // an offer that was hidden can show now
 
         // ==================================================================== ACTIONS (IGameActions)
@@ -1112,6 +1118,14 @@ namespace RoadBuilderGame
             ForcedEvents.Current = new FixedForcedEventList(_daily.eventIds);   // section A's ladder reads this for the three daily events
             SwitchScreen(ScreenState.Playing);
         }
+
+        /// <summary>On sale, coming soon or hidden. What the player owns is always on.</summary>
+        private Launch LaunchOf(CatalogEntry e, System.DateTime utc)
+        {
+            if (e.kind == CatalogKind.Surface || Owns(e)) return Launch.On;
+            return LiveCatalog.State(e.id, utc);
+        }
+        private bool Owns(CatalogEntry e) => e.kind == CatalogKind.Vehicle ? _unlockedVehicleIds.Contains(e.id) : _profile.unlockedWorldIds != null && _profile.unlockedWorldIds.Contains(e.id);
 
         private void EndDaily()
         {
@@ -1334,12 +1348,15 @@ namespace RoadBuilderGame
                 return;
             }
 
+            if (entry != null && LaunchOf(entry, System.DateTime.UtcNow) != Launch.On) { DenySelect(entry.displayName + " is coming soon."); return; }
+
             if (kind == CatalogKind.World && entry != null && GateText.WorldLocked(_profile, _worldGates, id))
             {
                 _profile.coins = totalCoins;
                 if (!GateService.TryUnlockWorld(_profile, _worldGates, id)) { DenySelect(Req(entry, GateText.World(_profile, _worldGates, id))); return; }
                 totalCoins = _profile.coins;
             }
+            else if (kind == CatalogKind.World && entry != null && !Owns(entry)) _profile.unlockedWorldIds.Add(id);      // free today: it stays theirs when the price comes back
             bool worldsOwn = kind == CatalogKind.Surface && id == WorldRoads.DefaultFor(_selWorldId, SelectedTheme);
             if (kind == CatalogKind.Surface && !worldsOwn && entry != null && GateText.SurfaceLocked(_profile, _surfaceGates, id))
             {
@@ -1364,6 +1381,7 @@ namespace RoadBuilderGame
                     totalCoins -= entry.cost;
                     _unlockedVehicleIds.Add(id);
                 }
+                else if (entry != null && id != LiveCatalog.StartVehicle) _unlockedVehicleIds.Add(id);      // free today: it stays theirs when the price comes back
                 _selVehicleId = id;
                 if (SoundManager.Instance) SoundManager.Instance.PlayUpgrade();
                 SavePlayerData();

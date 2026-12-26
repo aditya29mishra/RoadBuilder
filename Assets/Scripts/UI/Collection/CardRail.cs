@@ -29,18 +29,19 @@ namespace RoadBuilderGame.UI
 
             var catalog = AssetCatalog.Load();
             if (catalog == null) return;
-            var items = catalog.Query(kind);
+            var m = GameServices.Model;
+            var items = catalog.Query(kind); items.RemoveAll(m.IsHidden);
             var ordered = new List<CatalogEntry>();
-            foreach (var e in items) if (e.playable) ordered.Add(e);
+            foreach (var e in items) if (e.playable && !m.IsSoon(e)) ordered.Add(e);
             // What the player owns comes first, then the next thing to save up for.
-            var m = GameServices.Model; var place = new Dictionary<CatalogEntry, int>();
+            var place = new Dictionary<CatalogEntry, int>();
             for (int i = 0; i < ordered.Count; i++) place[ordered[i]] = i;
             ordered.Sort((a, b) =>
             {
                 int pa = m.IsLocked(a) ? m.PriceOf(a.id) + 1 : 0, pb = m.IsLocked(b) ? m.PriceOf(b.id) + 1 : 0;
                 return pa != pb ? pa.CompareTo(pb) : place[a].CompareTo(place[b]);
             });
-            foreach (var e in items) if (!e.playable) ordered.Add(e);
+            foreach (var e in items) if (!e.playable || m.IsSoon(e)) ordered.Add(e);
 
             foreach (var e in ordered)
             {

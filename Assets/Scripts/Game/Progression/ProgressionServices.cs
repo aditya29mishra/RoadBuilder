@@ -164,8 +164,8 @@ namespace RoadBuilderGame
             uint seed = SeedFor(utc);
             var rng = new Pcg32(seed);
             var d = new DailyChallengeDef { seed = seed, date = DateKey(utc) };
-            d.vehicleId = Pick(t.dailyVehicleIds, ref rng);
-            d.worldId = Pick(t.dailyWorldIds, ref rng);
+            d.vehicleId = Pick(LiveCatalog.OnSale(t.dailyVehicleIds, utc), ref rng);
+            d.worldId = Pick(LiveCatalog.OnSale(t.dailyWorldIds, utc), ref rng);
             d.rewardCoins = rng.NextRange(t.dailyCoinsMin, t.dailyCoinsMax);   // drawn before the events so the matrix filter never changes the reward
             int n = Mathf.Min(t.dailyEventCount, t.dailyEventIds.Length);
             var pool = new List<string>(t.dailyEventIds);

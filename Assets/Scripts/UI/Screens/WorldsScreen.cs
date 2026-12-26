@@ -72,7 +72,7 @@ namespace RoadBuilderGame.UI
 
         private void OnTapped(CatalogEntry e)
         {
-            if (!e.playable) { rail.ShakeLocked(e.id); return; }
+            if (!e.playable || GameServices.Model.IsSoon(e)) { rail.ShakeLocked(e.id); return; }
             if (GameServices.Model.IsLocked(e))
             {
                 _wanted = e;

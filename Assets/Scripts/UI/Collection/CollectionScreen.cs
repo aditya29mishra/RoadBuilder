@@ -108,6 +108,7 @@ namespace RoadBuilderGame.UI
             var grid = gridRoot.GetComponent<GridLayoutGroup>();
             if (grid != null) grid.cellSize = CollectionCard.SizeFor(_kind) + new Vector2(20f, 32f);
             var items = _catalog != null ? _catalog.Query(_kind, _activeGroup) : new List<CatalogEntry>();
+            items.RemoveAll(GameServices.Model.IsHidden);
             string selectedId = GameServices.Model.SelectedId(_kind);
 
             foreach (var e in items)
@@ -174,7 +175,7 @@ namespace RoadBuilderGame.UI
             var model = GameServices.Model;
             var theme = UIThemeManager.Current;
             bool selected = model.SelectedId(_kind) == _current.id;
-            bool playable = _current.playable || _kind == CatalogKind.World;
+            bool playable = (_current.playable || _kind == CatalogKind.World) && !model.IsSoon(_current);
 
             string label; ColorToken colour = ColorToken.Primary; bool enabled = true; string foot;
             if (!playable)

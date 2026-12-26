@@ -8,7 +8,7 @@ namespace RoadBuilderGame
 
     public enum SurfaceCategory { Basic, Unstable, Advanced, Special, Exotic }
 
-    [Serializable] public struct WorldGate { public string worldId; public int unlockMetres; public int coins; public ExtraGate extra; public int extraCount; }
-    [Serializable] public struct VehicleGate { public string vehicleId; public int tier; public int unlockMetres; public int coins; }
+    [Serializable] public struct WorldGate { public string worldId; public int unlockMetres; public int coins; public ExtraGate extra; public int extraCount; [Tooltip("Ships switched off: nobody sees it until it is turned on in the admin page.")] public bool hidden; }
+    [Serializable] public struct VehicleGate { public string vehicleId; public int tier; public int unlockMetres; public int coins; [Tooltip("Ships switched off: nobody sees it until it is turned on in the admin page.")] public bool hidden; }
     [Serializable] public struct SurfaceGate { public string surfaceId; public SurfaceCategory category; public int unlockMetres; public int coins; public ExtraGate extra; public int extraCount; }
 }

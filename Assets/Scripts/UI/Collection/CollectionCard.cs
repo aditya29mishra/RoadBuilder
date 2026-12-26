@@ -131,10 +131,10 @@ namespace RoadBuilderGame.UI
             var entry = Entry;
             if (entry == null) return;
             var theme = UIThemeManager.Current;
-            bool usable = entry.playable || entry.kind == CatalogKind.World;
+            var m = GameServices.Model;
+            bool usable = (entry.playable || entry.kind == CatalogKind.World) && !m.IsSoon(entry);
             preview.color = usable ? Color.white : new Color(1f, 1f, 1f, 0.4f);
 
-            var m = GameServices.Model;
             bool locked = usable && m.IsLocked(entry);
             lockTag.gameObject.SetActive(locked);
             tick.gameObject.SetActive(usable && Equipped);

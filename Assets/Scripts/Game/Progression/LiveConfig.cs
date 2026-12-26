@@ -5,7 +5,7 @@ using UnityEngine.Networking;
 namespace RoadBuilderGame
 {
     /// <summary>
-    /// Settings published from the admin page (Website/public/admin): daily gifts, ad limits, daily challenge coins.
+    /// Settings published from the admin page (Website/public/admin): daily gifts, ad limits, daily challenge coins, prices and release dates of cars and worlds.
     /// The game downloads one public document, keeps the last good copy and works without internet. Every value is checked here again:
     /// a wrong value is skipped and the built-in one stays. No player information is sent.
     /// </summary>
@@ -14,13 +14,21 @@ namespace RoadBuilderGame
         public const string Url = "https://firestore.googleapis.com/v1/projects/road-builder-racer/databases/(default)/documents/config/live";
         // The same limits as in Website/public/admin/settings.js.
         public const int MaxCoins = 1000, MaxGems = 5, MaxAds = 10;
-        private const double RefreshHours = 1;
+        // How old the settings may get before the game asks again (each question counts toward Firebase's free daily limit). Test builds ask at every start.
+#if TEST_BUILD || UNITY_EDITOR
+        private const double RefreshHours = 0;
+#else
+        private const double RefreshHours = 3;
+#endif
 
         // -1 = not in the download, so the built-in value stays.
-        [Serializable] public class Settings { public Ads ads = new Ads(); public Daily dailyChallenge = new Daily(); public Gift[] calendar = Array.Empty<Gift>(); }
+        [Serializable] public class Settings { public Ads ads = new Ads(); public Daily dailyChallenge = new Daily(); public Gift[] calendar = Array.Empty<Gift>(); public Item[] catalog = Array.Empty<Item>(); }
         [Serializable] public class Ads { public bool enabled = true; public int doubleCoinsPerDay = -1, revivePerRun = -1, doubleGiftPerDay = -1, extraDailyPerDay = -1; }
         [Serializable] public class Daily { public int coinsMin = -1, coinsMax = -1; }
         [Serializable] public class Gift { public int day = -1, coins = -1, gems = -1; public string item = ""; }
+
+        /// <summary>One car or world: price, "on" / "soon" / "hidden", and the day (yyyy-MM-dd, UTC) it opens by itself. Only what differs from the built-in values is published.</summary>
+        [Serializable] public class Item { public string id = ""; public int coins = -1; public string state = "", from = ""; }
 
         // The shape of a Firestore answer.
         [Serializable] private class Doc { public Fields fields; }
@@ -31,15 +39,15 @@ namespace RoadBuilderGame
         public static event Action Changed;
 
         private static bool _loading;
-        private static DateTime _lastLoad;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { Changed = null; _loading = false; _lastLoad = default; Application.focusChanged -= OnFocus; }
+        private static void ResetStatics() { Changed = null; _loading = false; Application.focusChanged -= OnFocus; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void Begin() { Application.focusChanged += OnFocus; Refresh(); }
+        private static void Begin() { Application.focusChanged += OnFocus; RefreshIfOld(); }
 
-        private static void OnFocus(bool focused) { if (focused && (DateTime.UtcNow - _lastLoad).TotalHours >= RefreshHours) Refresh(); }
+        private static void OnFocus(bool focused) { if (focused) RefreshIfOld(); }
+        private static void RefreshIfOld() { double age = SaveService.LiveConfigAgeHours(); if (age < 0 || age >= RefreshHours) Refresh(); }     // below 0: the phone's clock was changed
 
         public static void Refresh()
         {
@@ -49,10 +57,10 @@ namespace RoadBuilderGame
             web.SendWebRequest().completed += _ =>
             {
                 _loading = false;
-                bool ok = web.result == UnityWebRequest.Result.Success; string text = ok ? web.downloadHandler.text : null;
+                bool ok = web.result == UnityWebRequest.Result.Success, empty = web.responseCode == 404; string text = ok ? web.downloadHandler.text : null;
                 web.Dispose();
+                if (ok || empty) SaveService.MarkLiveConfigChecked();
                 if (!ok) return;                        // offline or nothing published: keep what we have
-                _lastLoad = DateTime.UtcNow;
                 Use(ReadAnswer(text));
             };
         }
@@ -90,6 +98,7 @@ namespace RoadBuilderGame
             var c = s.dailyChallenge;
             if (c != null && In(c.coinsMin, MaxCoins) && In(c.coinsMax, MaxCoins) && c.coinsMin <= c.coinsMax) { t.dailyCoinsMin = c.coinsMin; t.dailyCoinsMax = c.coinsMax; }
 
+            LiveCatalog.Set(s.catalog);
             if (s.calendar != null && t.album != null)
                 foreach (var g in s.calendar)
                 {

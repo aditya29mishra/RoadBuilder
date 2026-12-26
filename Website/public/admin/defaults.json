@@ -192,6 +192,314 @@
                 "gems": 0,
                 "item": "paint-gold"
             }
+        ],
+        "catalog": [
+            {
+                "id": "vehicle-car",
+                "coins": 0,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-sports-car",
+                "coins": 600,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-monster-truck",
+                "coins": 2000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-scooter",
+                "coins": 800,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-golf-cart",
+                "coins": 1000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-sled",
+                "coins": 1100,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-shopping-cart",
+                "coins": 1200,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-toboggan",
+                "coins": 1300,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-bicycle",
+                "coins": 1500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-snowboard",
+                "coins": 1800,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-handcar",
+                "coins": 2200,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-taxi",
+                "coins": 2800,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-tuk-tuk",
+                "coins": 3000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-motorcycle",
+                "coins": 3400,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-dune-buggy",
+                "coins": 4000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-police-car",
+                "coins": 5000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-quad-atv",
+                "coins": 5500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-tractor",
+                "coins": 6000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-pickup",
+                "coins": 6500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-camper",
+                "coins": 7000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-snowmobile",
+                "coins": 7500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-race-car",
+                "coins": 8000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-bus",
+                "coins": 10000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-fire-truck",
+                "coins": 11000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-semi-truck",
+                "coins": 14000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-tank",
+                "coins": 28000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "vehicle-moon-rover",
+                "coins": 50000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-autumn-leaves",
+                "coins": 0,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-christmas",
+                "coins": 400,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-summer",
+                "coins": 800,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-winter",
+                "coins": 1200,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-spring-blossom",
+                "coins": 1600,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-rolling-hills",
+                "coins": 2000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-farm",
+                "coins": 2500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-coast",
+                "coins": 3000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-desert",
+                "coins": 3500,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-canyon",
+                "coins": 4000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-wild-west",
+                "coins": 5000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-arctic",
+                "coins": 6000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-night-city",
+                "coins": 7000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-jungle",
+                "coins": 8000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-moon",
+                "coins": 9000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-cave",
+                "coins": 10000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-synthwave",
+                "coins": 11000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-volcano",
+                "coins": 12000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-mars",
+                "coins": 13000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-underwater",
+                "coins": 14000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-industrial",
+                "coins": 15000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-candy-land",
+                "coins": 16000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-cloud-kingdom",
+                "coins": 17000,
+                "state": "on",
+                "from": ""
+            },
+            {
+                "id": "world-haunted-halloween",
+                "coins": 18000,
+                "state": "on",
+                "from": ""
+            }
         ]
     },
     "items": [
@@ -284,6 +592,314 @@
             "label": "Road trip trim",
             "kind": "trim",
             "color": "#FFCC4C"
+        }
+    ],
+    "entries": [
+        {
+            "id": "vehicle-car",
+            "label": "Car",
+            "kind": "car",
+            "starter": true
+        },
+        {
+            "id": "vehicle-sports-car",
+            "label": "Sports Car",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-monster-truck",
+            "label": "Monster Truck",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-scooter",
+            "label": "Scooter",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-golf-cart",
+            "label": "Golf Cart",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-sled",
+            "label": "Sled",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-shopping-cart",
+            "label": "Shopping Cart",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-toboggan",
+            "label": "Toboggan",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-bicycle",
+            "label": "Bicycle",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-snowboard",
+            "label": "Snowboard",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-handcar",
+            "label": "Handcar",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-taxi",
+            "label": "Taxi",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-tuk-tuk",
+            "label": "Tuk Tuk",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-motorcycle",
+            "label": "Motorcycle",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-dune-buggy",
+            "label": "Dune Buggy",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-police-car",
+            "label": "Police Car",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-quad-atv",
+            "label": "Quad Atv",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-tractor",
+            "label": "Tractor",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-pickup",
+            "label": "Pickup",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-camper",
+            "label": "Camper",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-snowmobile",
+            "label": "Snowmobile",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-race-car",
+            "label": "Race Car",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-bus",
+            "label": "Bus",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-fire-truck",
+            "label": "Fire Truck",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-semi-truck",
+            "label": "Semi Truck",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-tank",
+            "label": "Tank",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "vehicle-moon-rover",
+            "label": "Moon Rover",
+            "kind": "car",
+            "starter": false
+        },
+        {
+            "id": "world-autumn-leaves",
+            "label": "Autumn Leaves",
+            "kind": "world",
+            "starter": true
+        },
+        {
+            "id": "world-christmas",
+            "label": "Christmas",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-summer",
+            "label": "Summer",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-winter",
+            "label": "Winter",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-spring-blossom",
+            "label": "Spring Blossom",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-rolling-hills",
+            "label": "Rolling Hills",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-farm",
+            "label": "Farm",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-coast",
+            "label": "Coast",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-desert",
+            "label": "Desert",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-canyon",
+            "label": "Canyon",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-wild-west",
+            "label": "Wild West",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-arctic",
+            "label": "Arctic",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-night-city",
+            "label": "Night City",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-jungle",
+            "label": "Jungle",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-moon",
+            "label": "Moon",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-cave",
+            "label": "Cave",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-synthwave",
+            "label": "Synthwave",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-volcano",
+            "label": "Volcano",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-mars",
+            "label": "Mars",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-underwater",
+            "label": "Underwater",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-industrial",
+            "label": "Industrial",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-candy-land",
+            "label": "Candy Land",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-cloud-kingdom",
+            "label": "Cloud Kingdom",
+            "kind": "world",
+            "starter": false
+        },
+        {
+            "id": "world-haunted-halloween",
+            "label": "Haunted Halloween",
+            "kind": "world",
+            "starter": false
         }
     ]
 }

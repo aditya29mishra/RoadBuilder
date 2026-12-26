@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, getDocs, collection, query, orderBy, limit, writeBatch, serverTimestamp, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-import { clean, problems, differences } from '/admin/settings.js';
+import { clean, pack, problems, differences, MAX, STATES } from '/admin/settings.js';
 
 const $ = id => document.getElementById(id);
 const ADS = [
@@ -10,7 +10,7 @@ const ADS = [
   ['doubleGiftPerDay', 'Double a gift', 'times a day'],
   ['extraDailyPerDay', 'One more daily challenge reward', 'times a day'],
 ];
-let db, auth, base, items, live, version = 0, draft, day = 1, busy = false;
+let db, auth, base, items, names, live, version = 0, draft, day = 1, busy = false;
 
 function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const when = t => t?.toDate ? t.toDate().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
@@ -27,7 +27,7 @@ async function start() {
   auth = getAuth(app); db = getFirestore(app);
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); connectFirestoreEmulator(db, '127.0.0.1', 8085); }
   const d = await (await fetch('/admin/defaults.json')).json();
-  base = d.settings; items = d.items;
+  base = d.settings; items = d.items; names = d.entries;
   onAuthStateChanged(auth, user => enter(user).catch(e => gate('Could not load the settings. ' + plain(e), { signIn: !user, other: !!user })));
 }
 
@@ -69,7 +69,7 @@ function words(g) {
   return n.join(' + ') || 'Empty';
 }
 
-function draw() { drawDays(); drawDay(); drawAds(); $('cMin').value = draft.dailyChallenge.coinsMin; $('cMax').value = draft.dailyChallenge.coinsMax; state(); }
+function draw() { drawDays(); drawDay(); drawAds(); drawCatalog(); $('cMin').value = draft.dailyChallenge.coinsMin; $('cMax').value = draft.dailyChallenge.coinsMax; state(); }
 function drawDays() {
   $('days').replaceChildren(...draft.calendar.map((g, i) => {
     const b = el('button', { type: 'button' }, el('small', { textContent: 'Day ' + g.day }), picture(g), el('span', { textContent: words(g) }));
@@ -91,8 +91,24 @@ function drawAds() {
     return el('label', {}, el('span', {}, el('b', { textContent: name }), el('span', { textContent: unit })), input);
   }));
 }
+function drawCatalog() {
+  for (const [list, kind] of [['cars', 'car'], ['worlds', 'world']]) $(list).replaceChildren(...draft.catalog.flatMap((c, i) => {
+    const name = names[i]; if (name.kind !== kind) return [];
+    if (name.starter) return [el('li', {}, el('b', { textContent: name.label }), el('span', { className: 'note', textContent: 'Free for everyone from the start' }))];
+    const price = el('input', { type: 'number', min: 0, max: MAX.price, value: c.coins, inputMode: 'numeric' }), status = el('select', {}, ...Object.entries(STATES).map(([v, t]) => el('option', { value: v, textContent: t }))), from = el('input', { type: 'date', value: c.from });
+    price.setAttribute('aria-label', `${name.label}: price in coins`); status.setAttribute('aria-label', `${name.label}: status`); from.setAttribute('aria-label', `${name.label}: opens on`);
+    status.value = c.state;
+    const row = el('li', {}, el('b', { textContent: name.label }), price, status, from);
+    const mark = () => { from.hidden = c.state === 'on'; row.classList.toggle('changed', JSON.stringify(c) !== JSON.stringify(live.catalog[i])); state(); };
+    price.oninput = () => { c.coins = price.value === '' ? NaN : +price.value; mark(); };
+    status.onchange = () => { c.state = status.value; if (c.state === 'on') c.from = from.value = ''; mark(); };
+    from.oninput = () => { c.from = from.validity.badInput ? '?' : from.value; mark(); };
+    from.hidden = c.state === 'on'; row.classList.toggle('changed', JSON.stringify(c) !== JSON.stringify(live.catalog[i]));
+    return [row];
+  }));
+}
 function state() {
-  const wrong = problems(draft, items), n = differences(live, draft, items).length;
+  const wrong = problems(draft, items, names), n = differences(live, draft, items, names).length;
   $('dirty').textContent = wrong[0] ?? (n ? `${n} unpublished change${n > 1 ? 's' : ''}` : '');
   $('publish').disabled = busy || !!wrong.length || (!n && version > 0); $('undo').disabled = !n && !wrong.length;
 }
@@ -107,7 +123,7 @@ function plain(e) {
 async function publish() {
   busy = true; $('confirmGo').disabled = true; $('publishError').textContent = '';
   try {
-    const data = { payload: JSON.stringify(draft), version: version + 1, savedAt: serverTimestamp(), note: $('note').value.trim() };
+    const data = { payload: JSON.stringify(pack(draft, base)), version: version + 1, savedAt: serverTimestamp(), note: $('note').value.trim() };
     const b = writeBatch(db); b.set(doc(db, 'config', 'live'), data); b.set(doc(db, 'config_history', String(version + 1)), data);
     await b.commit(); $('note').value = ''; $('confirm').close(); await load();
   } catch (e) { $('publishError').textContent = plain(e); }
@@ -119,7 +135,7 @@ $('signIn').onclick = signIn; $('otherAccount').onclick = signIn; $('signOut').o
 $('undo').onclick = () => { draft = copy(live); draw(); };
 $('defaults').onclick = () => { draft = copy(base); draw(); scrollTo({ top: 0 }); };
 $('publish').onclick = () => {
-  const list = differences(live, draft, items);
+  const list = differences(live, draft, items, names);
   $('changes').replaceChildren(...(list.length ? list : ['The built-in settings, unchanged']).map(t => el('li', { textContent: t }))); $('publishError').textContent = ''; $('confirm').showModal();
 };
 $('cancel').onclick = () => $('confirm').close(); $('confirmGo').onclick = publish;
@@ -128,7 +144,7 @@ $('adsOn').onchange = () => { draft.ads.enabled = $('adsOn').checked; drawAds();
 $('item').onchange = () => { draft.calendar[day - 1].item = $('item').value; drawDays(); drawDay(); state(); };
 num('coins', v => draft.calendar[day - 1].coins = v); num('gems', v => draft.calendar[day - 1].gems = v);
 num('cMin', v => draft.dailyChallenge.coinsMin = v); num('cMax', v => draft.dailyChallenge.coinsMax = v);
-addEventListener('beforeunload', e => { if (draft && live && differences(live, draft, items).length) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (draft && live && differences(live, draft, items, names).length) e.preventDefault(); });
 
 start().then(() => {
   const kinds = { colour: 'Paints', sticker: 'Stickers', trim: 'Trims' };

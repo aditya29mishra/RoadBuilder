@@ -110,7 +110,7 @@ namespace RoadBuilderGame.UI
                 carNameText.SetText(_focus.displayName.ToUpperInvariant());
                 bool equipped = m.SelectedVehicleId == _focus.id;
                 bool enabled = true; string label;
-                if (!_focus.playable) { label = "COMING SOON"; enabled = false; }
+                if (!_focus.playable || m.IsSoon(_focus)) { label = "COMING SOON"; enabled = false; }
                 else if (equipped) { label = "EQUIPPED"; enabled = false; }
                 else if (!m.IsVehicleUnlocked(_focus)) { label = _focus.cost.ToString(); enabled = m.Coins >= _focus.cost; pricing = true; }
                 else label = "EQUIP";

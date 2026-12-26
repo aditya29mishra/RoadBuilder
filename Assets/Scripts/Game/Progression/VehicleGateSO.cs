@@ -14,7 +14,7 @@ namespace RoadBuilderGame
         public VehicleGate[] gates = Defaults();
         private static VehicleGateSO _cached;
         public static VehicleGateSO Load() { if (_cached == null) { _cached = Resources.Load<VehicleGateSO>("Progression/VehicleGates"); if (_cached == null) _cached = CreateInstance<VehicleGateSO>(); } return _cached; }
-        public bool TryGet(string id, out VehicleGate g) { if (gates != null) for (int i = 0; i < gates.Length; i++) if (gates[i].vehicleId == id) { g = gates[i]; return true; } g = default; return false; }
+        public bool TryGet(string id, out VehicleGate g) { if (gates != null) for (int i = 0; i < gates.Length; i++) if (gates[i].vehicleId == id) { g = gates[i]; g.coins = LiveCatalog.Price(id, g.coins); return true; } g = default; return false; }
 
         // id, tier (blueprint T1..T7), coins. The only condition is the price.
         public static VehicleGate[] Defaults()

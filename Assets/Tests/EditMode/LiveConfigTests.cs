@@ -11,7 +11,7 @@ namespace RoadBuilderGame.Tests
     {
         private ProgressionTuningSO _t;
         [SetUp] public void Make() { _t = Object.Instantiate(ProgressionTuningSO.Load()); }
-        [TearDown] public void Drop() { Object.DestroyImmediate(_t); }
+        [TearDown] public void Drop() { Object.DestroyImmediate(_t); LiveCatalog.Clear(); }
 
         private static string Json(System.Action<LiveConfig.Settings> edit, ProgressionTuningSO t) { var s = LiveConfig.From(t); edit(s); return JsonUtility.ToJson(s); }
 
@@ -54,6 +54,51 @@ namespace RoadBuilderGame.Tests
             const string answer = "{\"name\":\"projects/x/databases/(default)/documents/config/live\",\"fields\":{\"version\":{\"integerValue\":\"3\"},\"payload\":{\"stringValue\":\"{\\\"ads\\\":{\\\"enabled\\\":false}}\"}},\"updateTime\":\"2026-12-26T00:00:00Z\"}";
             Assert.AreEqual("{\"ads\":{\"enabled\":false}}", LiveConfig.ReadAnswer(answer));
             Assert.IsNull(LiveConfig.ReadAnswer("<html>")); Assert.IsTrue(string.IsNullOrEmpty(LiveConfig.ReadAnswer("{\"error\":{\"code\":404}}")));
+        }
+
+        private static readonly System.DateTime Nov = new System.DateTime(2026, 11, 30, 23, 59, 0, System.DateTimeKind.Utc), Dec = new System.DateTime(2026, 12, 1, 0, 0, 0, System.DateTimeKind.Utc);
+        private void Publish(string id, int coins, string state, string from = "") { LiveConfig.Apply(Json(s => s.catalog = new[] { new LiveConfig.Item { id = id, coins = coins, state = state, from = from } }, _t), _t); }
+
+        [Test]
+        public void PublishedPrices_AreShownAndCharged()
+        {
+            Publish("vehicle-taxi", 1234, "on"); Assert.IsTrue(VehicleGateSO.Load().TryGet("vehicle-taxi", out var car)); Assert.AreEqual(1234, car.coins);
+            Publish("world-moon", 77, "on"); var p = new PlayerProfile { coins = 100 };
+            Assert.IsTrue(GateService.TryUnlockWorld(p, WorldGateSO.Load(), "world-moon")); Assert.AreEqual(23, p.coins);
+            VehicleGateSO.Load().TryGet("vehicle-taxi", out car); Assert.AreEqual(2800, car.coins, "a new version replaces the old one completely");
+        }
+
+        [TestCase("soon", Launch.Soon)] [TestCase("hidden", Launch.Hidden)]
+        public void ReleaseDate_OpensByItself(string state, Launch before)
+        {
+            Publish("world-christmas", 400, state, "2026-12-01");
+            Assert.AreEqual(before, LiveCatalog.State("world-christmas", Nov)); Assert.AreEqual(Launch.On, LiveCatalog.State("world-christmas", Dec));
+            Publish("world-christmas", 400, state); Assert.AreEqual(before, LiveCatalog.State("world-christmas", Dec), "without a date it stays closed");
+        }
+
+        [Test]
+        public void WrongOrStarterEntries_AreIgnored()
+        {
+            Publish("vehicle-car", 500, "hidden"); Assert.AreEqual(Launch.On, LiveCatalog.State("vehicle-car", Dec)); Assert.AreEqual(0, LiveCatalog.Price("vehicle-car", 0));
+            Publish(WorldGateSO.StartWorld, 500, "hidden"); Assert.AreEqual(Launch.On, LiveCatalog.State(WorldGateSO.StartWorld, Dec));
+            Publish("vehicle-taxi", LiveCatalog.MaxPrice + 1, "hidden"); Assert.AreEqual(Launch.On, LiveCatalog.State("vehicle-taxi", Dec));
+            Publish("vehicle-taxi", 5, "gone"); Assert.AreEqual(9, LiveCatalog.Price("vehicle-taxi", 9));
+            Publish("vehicle-taxi", 5, "soon", "1 December"); Assert.AreEqual(9, LiveCatalog.Price("vehicle-taxi", 9));
+        }
+
+        [Test]
+        public void DailyChallenge_SkipsWhatIsNotOnSale()
+        {
+            LiveConfig.Apply(Json(s => s.catalog = System.Array.ConvertAll(new[] { "vehicle-sports-car", "vehicle-monster-truck", "world-christmas" }, i => new LiveConfig.Item { id = i, coins = 1, state = "hidden" }), _t), _t);
+            for (int d = 0; d < 40; d++) { var c = DailyChallenge.Build(Dec.AddDays(d), _t); Assert.AreEqual("vehicle-car", c.vehicleId); Assert.AreNotEqual("world-christmas", c.worldId); }
+        }
+
+        [Test]
+        public void SoonAndHidden_InTheModel()
+        {
+            var m = new GameModel(); var e = new CatalogEntry { id = "vehicle-new", kind = CatalogKind.Vehicle, cost = 0 };
+            m.Launches[e.id] = Launch.Soon; Assert.IsTrue(m.IsSoon(e)); Assert.IsFalse(m.IsHidden(e)); Assert.IsFalse(m.IsVehicleUnlocked(e), "a free car that is not out yet cannot be driven");
+            m.Launches[e.id] = Launch.Hidden; Assert.IsTrue(m.IsHidden(e));
         }
 
         [Test]

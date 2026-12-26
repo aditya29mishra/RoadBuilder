@@ -283,6 +283,17 @@ namespace RoadBuilderGame
             try { return File.Exists(LivePath) ? File.ReadAllText(LivePath) : null; }
             catch (Exception e) { Debug.LogWarning("[SaveService] Ignoring unreadable game settings: " + e.Message); return null; }
         }
+        /// <summary>Hours since the published settings were last asked for; a very large number when never.</summary>
+        public static double LiveConfigAgeHours()
+        {
+            try { return File.Exists(LivePath) ? (DateTime.UtcNow - File.GetLastWriteTimeUtc(LivePath)).TotalHours : double.MaxValue; }
+            catch (Exception) { return double.MaxValue; }
+        }
+        public static void MarkLiveConfigChecked()
+        {
+            try { if (File.Exists(LivePath)) File.SetLastWriteTimeUtc(LivePath, DateTime.UtcNow); else File.WriteAllText(LivePath, ""); }
+            catch (Exception e) { Debug.LogWarning("[SaveService] Could not note the settings check: " + e.Message); }
+        }
         public static void SaveLiveConfig(string json)
         {
             try { File.WriteAllText(LivePath, json); }

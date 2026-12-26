@@ -103,12 +103,17 @@ namespace RoadBuilderGame
         public List<CatalogEntry> entries = new List<CatalogEntry>();
 
         private static AssetCatalog _cached;
+        private static bool _cachedPlaying;
 
         public static bool ShowUnreviewed => Application.isEditor || Debug.isDebugBuild;
 
+        /// <summary>The one shared instance. While the game runs it is a copy, because published prices are written into it and the asset must not change.</summary>
         public static AssetCatalog Load()
         {
-            if (_cached == null) _cached = Resources.Load<AssetCatalog>(ResourcePath);
+            if (_cached != null && _cachedPlaying == Application.isPlaying) return _cached;
+            _cachedPlaying = Application.isPlaying;
+            _cached = Resources.Load<AssetCatalog>(ResourcePath);
+            if (_cached != null && _cachedPlaying) _cached = Instantiate(_cached);
             return _cached;
         }
 

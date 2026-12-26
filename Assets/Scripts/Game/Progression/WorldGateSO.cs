@@ -12,7 +12,7 @@ namespace RoadBuilderGame
         public WorldGate[] gates = Defaults();
         private static WorldGateSO _cached;
         public static WorldGateSO Load() { if (_cached == null) { _cached = Resources.Load<WorldGateSO>("Progression/WorldGates"); if (_cached == null) _cached = CreateInstance<WorldGateSO>(); } return _cached; }
-        public bool TryGet(string id, out WorldGate g) { if (gates != null) for (int i = 0; i < gates.Length; i++) if (gates[i].worldId == id) { g = gates[i]; return true; } g = default; return false; }
+        public bool TryGet(string id, out WorldGate g) { if (gates != null) for (int i = 0; i < gates.Length; i++) if (gates[i].worldId == id) { g = gates[i]; g.coins = LiveCatalog.Price(id, g.coins); return true; } g = default; return false; }
         public static WorldGate[] Defaults()
         {
             return new[]

@@ -120,6 +120,7 @@ namespace RoadBuilderGame.Editor
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = scenes, locationPathName = file, target = BuildTarget.Android, targetGroup = BuildTargetGroup.Android,
+                extraScriptingDefines = aab ? new string[0] : new[] { "TEST_BUILD" },      // test builds ask for the published settings at every start (LiveConfig)
                 options = BuildOptions.CompressWithLz4HC | (cheats ? BuildOptions.Development : BuildOptions.None)
             });
             var s = report.summary;
