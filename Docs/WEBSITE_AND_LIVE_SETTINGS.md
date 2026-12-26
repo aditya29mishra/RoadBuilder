@@ -1,6 +1,6 @@
 # Website, admin page and live settings
 
-Status 2026-12-26: built and tested on this computer only. **Nothing is published yet.** The game uses its built-in settings until something is.
+Status 2026-12-26: the **website is live** at https://road-builder-racer.web.app (home, /privacy, /terms). The Firestore database and Google sign-in are **not set up yet**, so `/admin` opens but cannot be used, and the game uses its built-in settings.
 
 ## Parts
 - `Website/public/`: home page, `/privacy`, `/terms`, `/admin`, `app-ads.txt` (AdMob). Fonts and pictures are the game's own, reduced for the web. No tracking.
