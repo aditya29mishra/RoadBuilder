@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // An admin is a signed-in person whose user id has a document in /admins. Only the Firebase console can add one.
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validSettings(d) {
+      return d.keys().hasOnly(['payload', 'version', 'savedAt', 'note']) && d.keys().hasAll(['payload', 'version', 'savedAt', 'note'])
+        && d.payload is string && d.payload.size() > 0 && d.payload.size() < 20000
+        && d.version is int && d.version > 0 && d.savedAt == request.time
+        && d.note is string && d.note.size() <= 120;
+    }
+    // What the game downloads. Everyone may read this one document; it holds no personal data.
+    match /config/live {
+      allow get: if true;
+      // The version must go up by one, so two open admin pages cannot overwrite each other.
+      allow create: if isAdmin() && validSettings(request.resource.data) && request.resource.data.version == 1;
+      allow update: if isAdmin() && validSettings(request.resource.data) && request.resource.data.version == resource.data.version + 1;
+    }
+    // Every published version, for "bring back".
+    match /config_history/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && validSettings(request.resource.data) && id == string(request.resource.data.version);
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

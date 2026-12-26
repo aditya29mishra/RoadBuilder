@@ -1,0 +1,45 @@
+.admin{background:#eef5f9;font-size:1rem}
+[hidden]{display:none!important}
+.admin h2{font-size:1.75rem;margin:0 0 .25rem}
+button{font:700 1rem Baloo,sans-serif;border:0;border-radius:99px;padding:.65rem 1.4rem;min-height:44px;cursor:pointer;color:var(--ink)}
+.go{background:#c9430f;color:#fff}.go:hover{background:#a8370b}
+.quiet{background:#dce7ee}.quiet:hover{background:#cbdae3}
+button:disabled{opacity:.45;cursor:default}
+.gate{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:#1688ea;color:#fff}
+.gate img{width:min(420px,80vw)}.gate h1{font-size:1.8rem;margin:.6rem 0 0}.gate p{max-width:44ch;margin:0 0 .6rem;font-weight:600;color:#fff;background:rgba(20,40,75,.72);padding:.5rem 1rem;border-radius:12px;overflow-wrap:anywhere}
+.top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:var(--ink);color:#fff}
+.top h1{font-size:1.5rem;margin:0}.top p{margin:0;font-size:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#dirty{color:var(--sun);font-weight:700}
+.admin main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,48px);display:grid;gap:44px}
+.admin main section>p{margin:0 0 1rem;color:var(--soft);max-width:70ch}
+.gifts{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+#days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+#days li{display:flex}#days button{width:100%;min-height:116px;padding:7px 5px;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:.82rem;line-height:1.15;box-shadow:inset 0 0 0 1px #cddbe4}
+#days button:hover{background:var(--cream)}
+#days [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sea);background:var(--cream)}
+#days .changed{background:#fff1b8}
+#days small{font-size:.8rem;color:var(--soft);font-weight:600}
+#days img{height:34px;width:auto}#days button>:nth-child(2){flex:none}
+.dot{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(20,40,75,.45)}
+.dot.sticker{border-radius:8px;transform:rotate(-8deg)}.dot.trim{border-radius:4px;height:16px;margin:8px 0}
+#day{position:sticky;top:96px;background:#fff;border-radius:16px;padding:18px}
+#day h3{font:400 1.4rem Lilita;margin:0 0 .6rem}
+label{display:grid;gap:4px;font-weight:700}
+input:not([type=checkbox]),select{font:600 1rem Baloo,sans-serif;color:var(--ink);background:#fff;border:1px solid #7f93a6;border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+input:invalid{border-color:#c02525;background:#fff0ee}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.narrow{max-width:320px;margin-top:0}
+.hint{font-size:.92rem;color:var(--soft);margin:.8rem 0 0}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.switch input{width:24px;height:24px;accent-color:var(--sea)}
+.rows{list-style:none;padding:0;margin:0 0 14px;border-top:1px solid #c5d4de}
+.rows>*{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:10px 0;border-bottom:1px solid #c5d4de;font-weight:500}
+.rows b{display:block}.rows span span{color:var(--soft)}.rows input{width:92px!important}
+.off{opacity:.5}
+.who{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,48px);border-top:1px solid #c5d4de;overflow-wrap:anywhere}
+dialog{border:0;border-radius:20px;padding:26px;width:min(520px,calc(100vw - 32px));color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(20,40,75,.6)}
+dialog ul{max-height:38vh;overflow:auto;padding-left:1.2rem}dialog .acts{justify-content:flex-end;margin-top:16px}
+.error{color:#c02525;font-weight:700;margin:.8rem 0 0}.error:empty{display:none}
+@media(max-width:900px){.gifts{grid-template-columns:1fr}#day{position:static;order:-1}#days{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){#dirty{flex-basis:100%}#dirty:empty{display:none}}

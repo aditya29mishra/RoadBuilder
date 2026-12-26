@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Road Builder Racer</title>
+<link rel="icon" href="/img/icon-192.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+<section id="gate" class="gate">
+  <img src="/img/logo.webp" alt="Road Builder Racer" width="1000" height="199">
+  <h1>Game admin</h1>
+  <p id="gateText" role="status">Loading…</p>
+  <button id="signIn" class="go" hidden>Sign in with Google</button>
+  <button id="otherAccount" class="quiet" hidden>Use another account</button>
+</section>
+
+<div id="panel" hidden>
+  <header class="top">
+    <div><h1>Game admin</h1><p id="live"></p></div>
+    <div class="acts"><span id="dirty" role="status"></span><button id="undo" class="quiet">Undo changes</button><button id="publish" class="go">Publish</button></div>
+  </header>
+  <main>
+    <section>
+      <h2>Daily gifts</h2>
+      <p>A player opens one gift a day. After day 30 the calendar starts again. The game shows ten days at a time, one row here.</p>
+      <div class="gifts">
+        <ol id="days"></ol>
+        <form id="day" autocomplete="off">
+          <h3 id="dayTitle"></h3>
+          <label>Gift<select id="item"></select></label>
+          <div class="pair"><label>Coins<input id="coins" type="number" min="0" max="1000" inputmode="numeric"></label><label>Gems<input id="gems" type="number" min="0" max="5" inputmode="numeric"></label></div>
+          <p id="dayHint" class="hint"></p>
+        </form>
+      </div>
+    </section>
+    <section>
+      <h2>Ads</h2>
+      <p>Ads always stay the player's choice. Set how often each offer is available. 0 turns that offer off.</p>
+      <label class="switch"><input id="adsOn" type="checkbox"><span>Offer ads in the game</span></label>
+      <div id="ads" class="rows"></div>
+    </section>
+    <section>
+      <h2>Daily challenge</h2>
+      <p>The coins for finishing the challenge of the day. The game picks a number between these two.</p>
+      <div class="pair narrow"><label>Lowest<input id="cMin" type="number" min="0" max="1000" inputmode="numeric"></label><label>Highest<input id="cMax" type="number" min="0" max="1000" inputmode="numeric"></label></div>
+    </section>
+    <section>
+      <h2>Earlier versions</h2>
+      <p>Bringing one back loads it here first. Players get it only after you publish.</p>
+      <ul id="history" class="rows"></ul>
+      <button id="defaults" class="quiet">Load the game's built-in settings</button>
+    </section>
+  </main>
+  <footer class="who"><span id="who"></span><button id="signOut" class="quiet">Sign out</button></footer>
+</div>
+
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Publish to all players?</h2>
+  <ul id="changes"></ul>
+  <label>Note for yourself (optional)<input id="note" maxlength="120" placeholder="Holiday gifts"></label>
+  <p id="publishError" class="error" role="alert"></p>
+  <div class="acts"><button id="cancel" class="quiet">Keep editing</button><button id="confirmGo" class="go">Publish</button></div>
+</dialog>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

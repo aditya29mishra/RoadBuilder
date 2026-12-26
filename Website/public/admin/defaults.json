@@ -1,0 +1,289 @@
+{
+    "settings": {
+        "ads": {
+            "enabled": true,
+            "doubleCoinsPerDay": 2,
+            "revivePerRun": 1,
+            "doubleGiftPerDay": 5,
+            "extraDailyPerDay": 1
+        },
+        "dailyChallenge": {
+            "coinsMin": 100,
+            "coinsMax": 250
+        },
+        "calendar": [
+            {
+                "day": 1,
+                "coins": 50,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 2,
+                "coins": 50,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 3,
+                "coins": 50,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 4,
+                "coins": 50,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 5,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-trip-1"
+            },
+            {
+                "day": 6,
+                "coins": 75,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 7,
+                "coins": 75,
+                "gems": 1,
+                "item": ""
+            },
+            {
+                "day": 8,
+                "coins": 0,
+                "gems": 0,
+                "item": "sticker-trip-1"
+            },
+            {
+                "day": 9,
+                "coins": 75,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 10,
+                "coins": 100,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 11,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-trip-2"
+            },
+            {
+                "day": 12,
+                "coins": 100,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 13,
+                "coins": 100,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 14,
+                "coins": 0,
+                "gems": 0,
+                "item": "trim-trip"
+            },
+            {
+                "day": 15,
+                "coins": 125,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 16,
+                "coins": 125,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 17,
+                "coins": 0,
+                "gems": 0,
+                "item": "sticker-trip-2"
+            },
+            {
+                "day": 18,
+                "coins": 125,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 19,
+                "coins": 125,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 20,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-trip-3"
+            },
+            {
+                "day": 21,
+                "coins": 150,
+                "gems": 1,
+                "item": ""
+            },
+            {
+                "day": 22,
+                "coins": 150,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 23,
+                "coins": 0,
+                "gems": 0,
+                "item": "sticker-star"
+            },
+            {
+                "day": 24,
+                "coins": 150,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 25,
+                "coins": 175,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 26,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-sunset"
+            },
+            {
+                "day": 27,
+                "coins": 175,
+                "gems": 0,
+                "item": ""
+            },
+            {
+                "day": 28,
+                "coins": 175,
+                "gems": 1,
+                "item": ""
+            },
+            {
+                "day": 29,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-ocean"
+            },
+            {
+                "day": 30,
+                "coins": 0,
+                "gems": 0,
+                "item": "paint-gold"
+            }
+        ]
+    },
+    "items": [
+        {
+            "id": "paint-sunset",
+            "label": "Sunset paint",
+            "kind": "colour",
+            "color": "#FF8C40"
+        },
+        {
+            "id": "paint-ocean",
+            "label": "Ocean paint",
+            "kind": "colour",
+            "color": "#4CBFF2"
+        },
+        {
+            "id": "paint-lime",
+            "label": "Lime paint",
+            "kind": "colour",
+            "color": "#A6F24C"
+        },
+        {
+            "id": "paint-midnight",
+            "label": "Midnight paint",
+            "kind": "colour",
+            "color": "#5959B2"
+        },
+        {
+            "id": "paint-gold",
+            "label": "Gold paint",
+            "kind": "colour",
+            "color": "#FFD140"
+        },
+        {
+            "id": "sticker-flame",
+            "label": "Flame sticker",
+            "kind": "sticker",
+            "color": "#FF6633"
+        },
+        {
+            "id": "sticker-bolt",
+            "label": "Bolt sticker",
+            "kind": "sticker",
+            "color": "#FFE633"
+        },
+        {
+            "id": "sticker-star",
+            "label": "Star sticker",
+            "kind": "sticker",
+            "color": "#F2F2FF"
+        },
+        {
+            "id": "trim-chrome",
+            "label": "Chrome trim",
+            "kind": "trim",
+            "color": "#D9E6F2"
+        },
+        {
+            "id": "paint-trip-1",
+            "label": "Road trip green",
+            "kind": "colour",
+            "color": "#66D980"
+        },
+        {
+            "id": "paint-trip-2",
+            "label": "Road trip plum",
+            "kind": "colour",
+            "color": "#B266D9"
+        },
+        {
+            "id": "paint-trip-3",
+            "label": "Road trip coral",
+            "kind": "colour",
+            "color": "#FF8080"
+        },
+        {
+            "id": "sticker-trip-1",
+            "label": "Sunny sticker",
+            "kind": "sticker",
+            "color": "#FFD94C"
+        },
+        {
+            "id": "sticker-trip-2",
+            "label": "Wave sticker",
+            "kind": "sticker",
+            "color": "#4CCCFF"
+        },
+        {
+            "id": "trim-trip",
+            "label": "Road trip trim",
+            "kind": "trim",
+            "color": "#FFCC4C"
+        }
+    ]
+}

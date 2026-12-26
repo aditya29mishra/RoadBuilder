@@ -1,0 +1,59 @@
+@font-face{font-family:Lilita;src:url(/fonts/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Baloo;src:url(/fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--ink:#14284b;--soft:#4f5c75;--sky:#ddf0fa;--cream:#fffbf2;--sand:#f4e8d2;--coral:#ee5a24;--rust:#b8400e;--sun:#ffd23f;--sea:#1c6480;--road:#3f4753}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 1.125rem/1.6 Baloo,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+h1,h2,dt,.line,.cards b{font-family:Lilita,Baloo,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 .75rem}
+a{color:var(--rust);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:6px}
+
+.hero{position:relative;height:min(100svh,56.2vw);min-height:560px;overflow:hidden;background:#1688ea}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%}
+.car{position:absolute;width:clamp(230px,33vw,560px);left:34%;bottom:9%;animation:drive 1s cubic-bezier(.2,.8,.2,1) both}
+.pitch{position:absolute;left:clamp(20px,5vw,80px);top:clamp(28px,6vh,72px);max-width:min(560px,calc(100% - 40px))}
+.pitch h1{margin:0}
+.line{color:#fff;font-size:clamp(1.5rem,3vw,2.25rem);margin:1rem 0 1.25rem;text-shadow:0 2px 0 var(--ink),0 0 14px rgba(20,40,75,.55)}
+.soon{display:inline-block;margin:0;padding:.55rem 1.4rem;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:700;box-shadow:0 4px 0 #c99a10}
+@keyframes drive{from{transform:translate(-60vw,9vw) rotate(-3deg)}to{transform:none}}
+
+.band{padding:clamp(56px,9vw,112px) clamp(20px,5vw,80px)}
+.band>*{max-width:1180px;margin-inline:auto}
+.lead{font-size:1.25rem;color:var(--soft);margin-bottom:2.5rem}
+.how{background:var(--cream);padding-bottom:0}
+.how h2,.how .lead{max-width:1180px}
+.how .lead,.worlds .lead{padding-right:min(40%,460px)}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,3vw,40px);align-items:end}
+.how .road{max-width:none;margin:-14px calc(-1*clamp(20px,5vw,80px)) 0;height:84px;background:repeating-linear-gradient(90deg,#f3ead2 0 70px,transparent 70px 170px) 0 46px/170px 9px repeat-x,linear-gradient(#69717d 0 10px,var(--road) 10px)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.cards li{background:var(--cream);padding:10px 10px 0;border-radius:18px;box-shadow:0 5px 0 #cfc3a8}
+.cards img{border-radius:11px;width:100%}
+.cards b{display:block;padding:.65rem .4rem .8rem;font-size:1.35rem}
+.parents{background:var(--sea);color:#fff}
+.parents dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-block:2rem}
+.parents dt{font-size:1.6rem;color:var(--sun);margin-bottom:.4rem}
+.parents dd{margin:0}
+.more{color:#fff;font-weight:700}
+
+.foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:28px clamp(20px,5vw,80px);background:var(--ink);color:#fff}
+.foot p{margin:0}
+.foot nav,.bar nav{display:flex;gap:8px 24px}
+.foot a{color:#fff;padding:6px 0}
+
+.doc{background:var(--sky)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(20px,5vw,80px);background:#1688ea}
+.bar img{width:min(230px,46vw)}
+.bar nav a{color:#fff;font-weight:700;padding:8px 0;text-shadow:0 1px 2px rgba(20,40,75,.7)}
+.sheet{max-width:780px;margin:clamp(20px,5vw,56px) auto;padding:clamp(24px,6vw,64px);background:var(--cream);border-radius:22px;overflow-wrap:break-word}
+.sheet h1{font-size:clamp(2.2rem,6vw,3.2rem);margin:0 0 .5rem}
+.sheet h2{font-size:1.6rem;margin:2.2rem 0 .4rem}
+.sheet p,.sheet ul{margin:0 0 1rem}
+.sheet ul{padding-left:1.3rem}
+@media(max-width:760px){
+ .hero{height:86svh;max-height:760px}.scene{object-position:72% 100%}.car{left:4%;bottom:12%;width:66vw}
+ .cars{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.parents dl{grid-template-columns:1fr;gap:1.5rem}
+ .how .lead,.worlds .lead{padding-right:0}.cards b{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){.car{animation:none}}
